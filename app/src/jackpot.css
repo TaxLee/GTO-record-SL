@@ -1,0 +1,349 @@
+/* 爆金币 · The preview and app share the palette. Only the active skin animates. */
+[data-theme='jackpot'] {
+  color-scheme: dark;
+  --page: #120322;
+  --surface: #220939;
+  --layer: #381253;
+  --ink: #fff9ff;
+  --sub: #f5e7ff;
+  --muted: #d9b9f5;
+  --edge: #643789;
+  --blue: #ffdf45;
+  --hover: #fff69a;
+  --accent-ink: #321046;
+  --tint: #481775;
+  --tint-ink: #ffed94;
+  --hero: #41065b;
+  --hero-glow: #e9009c;
+  --hero-ink: #fffaff;
+  --trend: #36faff;
+  --track: #714591;
+  --mark: #2a0a23;
+  --green: #28f5ed;
+  --red: #ff74ae;
+  --ok-bg: #043c4b;
+  --bad-bg: #541634;
+  --warn-bg: #51340b;
+  --warn-ink: #ffed95;
+  --purple-bg: #531982;
+  --purple-ink: #f6d4ff;
+  --shadow: #100016aa;
+  --toast: #4a136b;
+  --toast-ink: #fff;
+  --toast-link: #ffef61;
+  --study-hero: linear-gradient(115deg, #391061, #921385);
+  --study-hero-muted: #ffdbfe;
+  --rainbow: repeating-linear-gradient(120deg, #ffbc00, #fffb78 6%, #00ffff 12%, #9515ff 18%, #ff25cf 24%, #fff 28%, #ffbc00 32%);
+  --gold: linear-gradient(#fffcc7 0%, #fff794 25%, #ffbf00 61%, #ffde0b 85%, #fff6ae);
+  --stars: radial-gradient(1px 1px at 13% 35%, #f7beff, transparent),
+    radial-gradient(1px 1px at 67% 60%, #ff92fe, transparent),
+    radial-gradient(1.5px 1.5px at 40% 84%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 14%, #8838fc, transparent);
+}
+:root[data-theme='jackpot'] {
+  background-image: var(--stars), radial-gradient(ellipse at 50% 112%, #780582, transparent 56%);
+  background-size: 113px 97px, 79px 107px, 177px 123px, 59px 69px, 100% 100%;
+  background-attachment: fixed;
+}
+:root[data-theme='jackpot'] #root {
+  isolation: isolate;
+}
+:root[data-theme='jackpot'] #root::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: min(14vh, 128px);
+  background: linear-gradient(#ff69f8 1px, transparent 1px) center / 100% 18px,
+    linear-gradient(90deg, #ec35f4 1px, transparent 1px) center / 32px 100%, #23022a;
+  border-top: 2px solid #fff;
+  box-shadow: 0 -5px 22px #ff36da, inset 0 4px 22px #e800b2;
+  transform-origin: center top;
+  transform: perspective(155px) rotateX(62deg);
+  opacity: .75;
+}
+[data-theme='jackpot'] .mast {
+  background: var(--stars), linear-gradient(#20022d, var(--page));
+  background-size: 101px 93px, 85px 57px, 173px 77px, 79px 66px, auto;
+  border-color: transparent;
+}
+[data-theme='jackpot'] .brand,
+[data-theme='jackpot'] .sumMoney {
+  font-style: italic;
+  font-weight: 950;
+  color: var(--blue);
+  background: var(--gold) text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px #a84400) drop-shadow(0 3px 2px #19001b) drop-shadow(0 0 6px #ff7a0066);
+  padding-right: .14em;
+}
+[data-theme='jackpot'] .brand {
+  font-size: 30px;
+  letter-spacing: -.045em;
+  gap: 7px;
+  position: relative;
+}
+[data-theme='jackpot'] .brandMark {
+  width: 38px;
+  height: 38px;
+  background: var(--gold);
+  border-radius: 24%;
+  border: 1px solid #fffabd;
+  box-shadow: inset 0 0 0 2px #ffaa03, inset 0 0 0 3px #fff2a2;
+}
+[data-theme='jackpot'] .brandMark rect {
+  fill: none;
+}
+[data-theme='jackpot'] .brand::after,
+[data-theme='jackpot'] .summary .sumBtns::after {
+  content: '';
+  width: 19px;
+  height: 19px;
+  position: absolute;
+  top: 0;
+  left: 17px;
+  background: white;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  pointer-events: none;
+}
+[data-theme='jackpot'] .settingsBtn,
+[data-theme='jackpot'] .settingsBtn svg {
+  color: var(--blue);
+  stroke-width: 2.4;
+}
+[data-theme='jackpot'] .settingsBtn svg {
+  width: 28px;
+  height: 28px;
+}
+[data-theme='jackpot'] .mast nav button {
+  font-weight: 750;
+}
+[data-theme='jackpot'] .mast nav::before {
+  position: absolute;
+  content: '';
+  inset: auto 8px 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff19c3, #ae46ff, #26ffff);
+  box-shadow: 0 1px 6px #a43bff;
+}
+[data-theme='jackpot'] .activeLine::after {
+  height: 4px;
+  background: white;
+  box-shadow: 0 0 3px 2px #ff43d4, 0 0 14px 3px #f02bad;
+}
+[data-theme='jackpot'] .summary {
+  container-type: inline-size;
+  border: 4px solid transparent;
+  border-radius: 24px;
+  padding: 15px 18px 21px;
+  background: radial-gradient(ellipse at 78% 52%, #e72fa0, #64006b 43%, #310346 76%) padding-box,
+    var(--rainbow) border-box;
+  box-shadow: 0 0 0 1px #fff0a4, 0 0 14px #f91b9b99, inset 0 0 0 1px #fff2bc, inset 0 0 18px #ff00b7;
+}
+[data-theme='jackpot'] .summary::before {
+  background: repeating-conic-gradient(from 18deg at 78% 48%, #ff00cc25 0deg, transparent 6deg, #ff8cff26 9deg, transparent 11deg);
+  mask-image: linear-gradient(100deg, #0001, #000 72%);
+}
+[data-theme='jackpot'] .summary::after,
+.sample[data-theme='jackpot'] .sampleHero::after {
+  content: '';
+  position: absolute;
+  background: url('./jackpot.webp') center / contain no-repeat;
+  pointer-events: none;
+  width: 35%;
+  height: 70%;
+  right: 2%;
+  top: 3%;
+  z-index: -1;
+  filter: drop-shadow(0 2px 2px #4c002f) drop-shadow(0 0 6px #ffac33a1);
+}
+[data-theme='jackpot'] .summary .sumBtns::after {
+  left: 8%;
+  top: -5px;
+}
+[data-theme='jackpot'] .sumBtns button {
+  font-weight: 750;
+  font-size: 17px;
+}
+[data-theme='jackpot'] .sumMoney {
+  font-size: clamp(28px, 12.6cqi, 52px);
+  max-width: 64%;
+  letter-spacing: -.055em;
+  line-height: 1.28;
+  margin: 4px 0 15px;
+}
+[data-theme='jackpot'] .sumMeta {
+  gap: 8px;
+  max-width: 69%;
+  font-weight: 600;
+}
+[data-theme='jackpot'] .homeTrend {
+  width: 30%;
+  height: 23%;
+  top: auto;
+  bottom: 3%;
+  right: 2%;
+  transform: none;
+  filter: drop-shadow(0 0 3px #00e9ff);
+}
+[data-theme='jackpot'] .summary[data-long]::after {
+  width: 27%;
+  height: 56%;
+}
+[data-theme='jackpot'] .summary[data-long] .sumMoney {
+  max-width: 74%;
+}
+[data-theme='jackpot'] .homeActions button,
+[data-theme='jackpot'] .q-save {
+  font-weight: 850;
+  font-style: italic;
+  border-radius: 99px;
+  min-height: 57px;
+  font-size: 20px;
+  border: 2px solid #fff3aa;
+  background: var(--gold);
+  box-shadow: inset 0 0 0 2px #ffaf00, inset 0 4px 1px #fff, inset 0 -4px 6px #e37800, 0 4px #ae4a00, 0 4px 14px #ffb00054;
+}
+[data-theme='jackpot'] .homeActions svg {
+  stroke-width: 3;
+}
+[data-theme='jackpot'] .homeActions .secondary {
+  color: white;
+  border-color: #ffa7ed;
+  background: linear-gradient(#ff91e8, #ee0080 35%, #b10061 84%, #ff2ea4);
+  text-shadow: 0 2px 3px #750045;
+  box-shadow: inset 0 0 0 2px #ff14a3, inset 0 4px 1px #ffe4ff, inset 0 -3px 5px #ff65dd, 0 4px #9f0054, 0 4px 16px #ff109d80;
+}
+[data-theme='jackpot'] .card,
+[data-theme='jackpot'] .latest .ledgerRows {
+  border-color: #9c32d8;
+  box-shadow: inset 0 1px 10px #bc00ff29, 0 4px 18px #0a011d55;
+}
+[data-theme='jackpot'] .latest .ledgerRows {
+  background: linear-gradient(125deg, #28063e, #170128);
+}
+[data-theme='jackpot'] .latest h3::after {
+  content: '✦';
+  margin-left: .35em;
+  color: var(--blue);
+  text-shadow: 0 0 9px #ff8800;
+}
+[data-theme='jackpot'] .rIcon {
+  background: linear-gradient(140deg, #652496, #280439);
+  color: #e4bdff;
+  border: 1px solid #ba38fc;
+  box-shadow: inset 0 0 6px #be2cff6e;
+}
+[data-theme='jackpot'] .link {
+  color: var(--trend);
+}
+[data-theme='jackpot'] .ledgerRows strong {
+  font-weight: 800;
+}
+.sample[data-theme='jackpot'] .sampleHero {
+  background: radial-gradient(ellipse at 80% 45%, #ff00c3, #41065b);
+  box-shadow: 0 0 0 1px #ffab19;
+}
+.sample[data-theme='jackpot'] .sampleHero::after {
+  height: 94%;
+  filter: none;
+}
+.sample[data-theme='jackpot'] .sampleHero i {
+  background: var(--blue);
+}
+.sample[data-theme='jackpot'] .samplePair i + i {
+  background: #ff1596;
+}
+@media (min-width: 381px) and (max-width: 815px) {
+  [data-theme='jackpot'] .homeActions {
+    margin-top: 19px;
+  }
+  [data-theme='jackpot'] .homeActions button {
+    font-size: 22px;
+    min-height: 61px;
+  }
+  [data-theme='jackpot'] .latest {
+    margin-top: 21px;
+  }
+  [data-theme='jackpot'] .latest .ledgerRows strong,
+  [data-theme='jackpot'] .latest .rName b {
+    font-size: 17px;
+  }
+  [data-theme='jackpot'] .latest .link {
+    font-size: 16px;
+  }
+}
+@media (max-width: 380px) {
+  [data-theme='jackpot'] .summary {
+    padding-inline: 12px;
+  }
+  [data-theme='jackpot'] .sumMeta {
+    font-size: 12px;
+    gap: 5px;
+  }
+  [data-theme='jackpot'] .homeActions button {
+    font-size: 17px;
+    min-height: 50px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme='jackpot'] .summary::after {
+    animation: coinPop .65s ease-out;
+  }
+  :root[data-theme='jackpot'] .brand::after {
+    animation: coinGlint 1.4s ease-in-out 2;
+  }
+  .coinBurst {
+    pointer-events: none;
+    position: fixed;
+    left: 50%;
+    top: 48%;
+    z-index: 16;
+    --radius: min(100vw, 680px);
+    animation: coinFade 1.15s both;
+  }
+  .coinBurst i {
+    position: absolute;
+    width: 23px;
+    height: 23px;
+    margin: -12px;
+    border-radius: 50%;
+    border: 2px solid #fff191;
+    color: #c96700;
+    background: var(--gold);
+    box-shadow: inset 0 0 0 2px orange, 0 2px #d76900, 0 0 10px #ff9a19;
+    animation: coinFly .96s both;
+  }
+  .coinBurst i::after {
+    content: '★';
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+  }
+}
+@keyframes coinFly {
+  0% { transform: translate(0, 0) rotateY(0) scale(.35); animation-timing-function: ease-out; }
+  40% { transform: translate(calc(var(--radius) * var(--travel) * .65), var(--peak)) rotateY(220deg) scale(1.15); animation-timing-function: ease-in; }
+  100% { transform: translate(calc(var(--radius) * var(--travel)), 35vh) rotateY(540deg) scale(.75); opacity: 0; }
+}
+@keyframes coinFade {
+  0%, 100% { opacity: 0; }
+  8%, 72% { opacity: 1; }
+}
+@keyframes coinPop {
+  0% { transform: scale(.45) rotate(-18deg); opacity: 0; }
+  65% { transform: scale(1.02) rotate(4deg); }
+}
+@keyframes coinGlint {
+  0%, 100% { transform: scale(.4) rotate(0deg); opacity: .35; }
+  50% { transform: scale(1.15) rotate(180deg); opacity: 1; }
+}
+
+@media (forced-colors: active) {
+  [data-theme='jackpot'] .brand,
+  [data-theme='jackpot'] .sumMoney {
+    -webkit-text-fill-color: currentColor;
+    filter: none;
+  }
+}

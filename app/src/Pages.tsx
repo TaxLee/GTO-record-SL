@@ -17,6 +17,7 @@ import {
   FileSpreadsheet,
   Smartphone,
   Database,
+  ScrollText,
   Eye,
   EyeOff,
   Layers3,
@@ -199,7 +200,7 @@ export function Home(p: Props & { goHistory: () => void }) {
   const val = money(r.total)
   return (
     <div className="home" data-quick={editing}>
-      <section className="summary">
+      <section className="summary" data-long={(!hide && val.length > 8) || undefined}>
         {!hide && val.length <= 10 && <HomeTrend values={r.days.map((day) => day.cumulative)} />}
         <div className="sumBtns">
           <button onClick={() => toggle(!all)}>
@@ -485,7 +486,11 @@ export function Detail(p: Props & { session: Session }) {
   )
 }
 export function Settings(
-  p: Props & { appearance: ReturnType<typeof useAppearance>; commit: (d: Data) => Promise<boolean> },
+  p: Props & {
+    appearance: ReturnType<typeof useAppearance>
+    commit: (d: Data) => Promise<boolean>
+    updates: () => void
+  },
 ) {
   const [preview, set] = useState<Data>(),
     [overwrite, replace] = useState(false)
@@ -498,6 +503,12 @@ export function Settings(
   return (
     <div className="stack">
       <AppearanceCard {...p.appearance} />
+      <button className="card updatesLink" onClick={p.updates} aria-label="更新日志">
+        <ScrollText size={20} />
+        更新日志
+        <small>v{version}</small>
+        <ChevronRight size={18} />
+      </button>
       <div className="card stack">
         <h3 className="row">
           <Database size={20} />

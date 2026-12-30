@@ -6,7 +6,7 @@
 
 [Netlify](https://gto-record-sl.netlify.app/) · [GitHub Pages](https://taxlee.github.io/GTO-record-SL/) · [深筹码训练](https://taxlee.github.io/GTO-record-SL/#depth) · [数值报告](https://taxlee.github.io/GTO-record-SL/Pocket-Depth-1.7.html) · [使用手册](app/README.md)
 
-首次打开默认使用蓝白配色「晴空蓝」。右上角的「数据与设置」可切换四款皮肤或开启跟随系统。五个主要入口位于顶部，Netlify 站点为底部贴片预留空间。
+首次打开默认使用蓝白配色「晴空蓝」。本地开发版在「数据与设置」提供五款皮肤、跟随系统和离线更新日志。五个主要入口位于顶部，Netlify 站点为底部贴片预留空间。
 
 **本地版本**　从 [v1.7.1](https://github.com/TaxLee/GTO-record-SL/tree/v1.7.1) 的 `4e41638` 移植[原开发分支](https://github.com/TaxLee/GTO-record-SL/tree/dev/v1.8-a-b1) 已完成的 A 和 B1。保留现有外观与题库，加入账本和练习的并发保护、草稿恢复及求解证据复核。[本地复验记录](docs/PLAN-v1.8.md#本地移植验收)说明移植范围和已知限制。本地已完成 B2 全局复核，历史页支持勾选、全选、批量删除和撤销。上方两个公开站点仍是 v1.7.1。
 
@@ -51,7 +51,7 @@ make frozen
 make pages
 ```
 
-- `make web` 运行 166 项单测、严格类型检查、根路径生产构建、题库断言、45 项主流程、13 项训练交互和离线缓存检查。
+- `make web` 运行 167 项单测、严格类型检查、根路径生产构建、题库断言、47 项主流程、13 项训练交互和离线缓存检查。
 - `make audit` 使用合成数据重现已知缺陷，输出用于诊断，不能作为通过标志。`make solver` 核对保存证据、适配器与逐路径贡献。`make frozen` 在临时目录重建固定续局的原生 OpenSpiel 翻牌核验。`make proof` 核对两份交接清单、800 份输入、B1 存档和反例。`make b2-check` 读取 B2 的公开路径和运行清单，核对 16 份策略的根结果与分街贡献。以上命令不启动全树求解。
 - `make pages` 先验收 Web，再为 GitHub Pages 的 `/GTO-record-SL/` 路径重新生成 `app/dist` 并模拟离线缓存。`make check` 合并 Pages、求解证据、A、B1、B2 复核和固定续局测试，仅做本地构建与验证。构建会清空 `app/dist/`，请将要保留的 ZIP 放在仓库顶层 `dist/`。两种构建依次执行，发布到 Netlify 前用根路径构建。
 - 本分支的 Pages 工作流使用 `make check`，只有 `main` 能上传站点产物和发布。单独的 B1 工作流随原运行记录保留，本地复核无需启动它。

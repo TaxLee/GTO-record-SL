@@ -7,7 +7,7 @@
   --pf-edge: var(--edge);
   --pf-bg: var(--layer);
 }
-:root[data-theme='night'] .pf15 {
+:root:is([data-theme='night'], [data-theme='jackpot']) .pf15 {
   --pf-raise: #145449;
   --pf-call: #754620;
 }

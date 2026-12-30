@@ -1230,7 +1230,7 @@ test('数据与设置展示当前版本、作者的 GitHub 和联系邮箱', asy
   assert.equal(footer.querySelector('a[href="mailto:shuijinli@outlook.com"]').textContent, 'shuijinli@outlook.com')
 })
 
-test('1.7.1 四套皮肤、实时系统切换、重新打开与跨标签同步', async (t) => {
+test('五套皮肤、实时系统切换、重新打开与跨标签同步', async (t) => {
   const a = await openApp(t)
   const root = a.w.document.documentElement
   assert.equal(a.initialTheme, 'blue')
@@ -1240,6 +1240,7 @@ test('1.7.1 四套皮肤、实时系统切换、重新打开与跨标签同步',
   assert.equal(a.btn('晴空蓝').getAttribute('aria-pressed'), 'true')
   for (const [label, id] of [
     ['深夜蓝', 'night'],
+    ['爆金币', 'jackpot'],
     ['松石绿', 'jade'],
     ['晴空蓝', 'blue'],
     ['暖沙金', 'sand'],
@@ -1286,4 +1287,48 @@ test('1.7.1 减弱动态效果、损坏的存储与数据隐私', async (t) => {
   await a.click('隐藏金额')
   assert.equal(a.all('.homeTrend').length, 0)
   assert.doesNotMatch(a.one('.home').textContent, /25\.00/)
+})
+
+test('更新日志 · 显示当前版本，按版本展开，返回保留草稿，支持直接打开', async (t) => {
+  const a = await openApp(t)
+  await a.input('[aria-label="输赢金额"]', '18')
+  await a.click('数据与设置')
+  await a.click('更新日志')
+  assert.equal(a.one('h1').textContent, '更新日志')
+  assert.equal(a.all('.releases details[open]').length, 1)
+  assert.equal(a.one('.releases details[open] b').textContent, 'v' + require('../package.json').version)
+  assert.match(a.one('.releases details[open]').textContent, /全选.*爆金币/)
+  await a.click(a.one('.releases summary', 1))
+  assert.equal(a.all('.releases details[open]').length, 2)
+  assert.match(a.one('.releases details[open]', 1).textContent, /1\.7\.1.*晴空蓝/)
+  await a.click('返回')
+  assert.equal(a.one('h1').textContent, '数据与设置')
+  await a.click('返回')
+  assert.equal(a.one('[aria-label="输赢金额"]').value, '18')
+  a.w.location.hash = '#updates'
+  await a.tick()
+  assert.equal(a.one('h1').textContent, '更新日志')
+  assert.deepEqual((await a.data()).sessions, [])
+})
+
+test('爆金币 · 首屏、快速保存、撤销与减少动态效果', async (t) => {
+  const pref = { 'pocket:appearance:1': JSON.stringify({ mode: 'jackpot', day: 'sand' }) }
+  for (const reduce of [false, true]) {
+    // Let React listen for the standard animationend event in the simulated DOM.
+    const a = await openApp(t, undefined, pref, w => { w.AnimationEvent ??= w.Event }, { reduce })
+    assert.equal(a.initialTheme, 'jackpot')
+    assert.equal(a.all('.coinBurst').length, 0)
+    await a.input('[aria-label="输赢金额"]', '88')
+    await a.click('保存记录')
+    assert.equal((await a.data()).sessions[0].quick, 8800)
+    assert.equal(a.all('.coinBurst i').length, reduce ? 0 : 15)
+    if (!reduce) {
+      a.one('.coinBurst').dispatchEvent(new a.w.Event('animationend', { bubbles: true }))
+      await a.tick()
+      assert.equal(a.all('.coinBurst').length, 0)
+    }
+    await a.click('撤销')
+    assert.deepEqual((await a.data()).sessions, [])
+    assert.equal(a.all('.coinBurst').length, 0)
+  }
 })

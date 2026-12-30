@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect } from 'react'
-import { Check, Palette, Moon, Sun } from 'lucide-react'
+import { Check, Palette, Moon, Sun, Coins } from 'lucide-react'
 import {
   chooseTheme,
   fallback,
@@ -73,6 +73,7 @@ export function useAppearance() {
 
 export function AppearanceCard({ pref, selected, select, volatile }: ReturnType<typeof useAppearance>) {
   const auto = pref.mode === 'system'
+  const Icon = selected === 'jackpot' ? Coins : selected === 'night' ? Moon : Sun
   return (
     <section className="card appearance" aria-labelledby="appearance-title">
       <div className="between">
@@ -81,7 +82,7 @@ export function AppearanceCard({ pref, selected, select, volatile }: ReturnType<
           主题外观
         </h3>
         <span className="themeStatus" aria-live="polite" aria-atomic="true">
-          {selected === 'night' ? <Moon size={15} /> : <Sun size={15} />}
+          <Icon size={15} />
           {themeNames[selected]}
         </span>
       </div>

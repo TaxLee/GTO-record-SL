@@ -122,16 +122,16 @@
   color: #056b49;
 }
 /* Only the picker keys use a dark surface. The playing cards stay white. */
-[data-theme='night'] .pc-deck .pc-s[aria-pressed='false'] {
+:is([data-theme='night'], [data-theme='jackpot']) .pc-deck .pc-s[aria-pressed='false'] {
   color: var(--ink);
 }
-[data-theme='night'] .pc-deck .pc-h[aria-pressed='false'] {
+:is([data-theme='night'], [data-theme='jackpot']) .pc-deck .pc-h[aria-pressed='false'] {
   color: var(--red);
 }
-[data-theme='night'] .pc-deck .pc-c[aria-pressed='false'] {
+:is([data-theme='night'], [data-theme='jackpot']) .pc-deck .pc-c[aria-pressed='false'] {
   color: var(--green);
 }
-[data-theme='night'] .pc-deck .pc-d[aria-pressed='false'] {
+:is([data-theme='night'], [data-theme='jackpot']) .pc-deck .pc-d[aria-pressed='false'] {
   color: var(--blue);
 }
 .pc-deck button:disabled {

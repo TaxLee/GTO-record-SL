@@ -1,0 +1,71 @@
+.updatesLink {
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  padding-block: 16px;
+}
+.updatesLink svg:first-child,
+.releases summary b,
+.releases li::marker {
+  color: var(--blue);
+}
+.updatesLink small {
+  margin-left: auto;
+}
+.updatesLink svg:last-child,
+.releases summary svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.releases {
+  padding-block: 2px;
+}
+.releases details + details {
+  border-top: 1px solid var(--edge);
+}
+.releases summary {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.releases summary::-webkit-details-marker {
+  display: none;
+}
+.releases summary b {
+  min-width: 54px;
+  white-space: nowrap;
+}
+.releases summary span {
+  font-weight: 550;
+  font-size: 15px;
+  flex: 1;
+}
+.releases [open] svg {
+  transform: rotate(180deg);
+}
+.releases ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  font-size: 15px;
+  color: var(--sub);
+  line-height: 1.65;
+}
+.releases li + li {
+  margin-top: 8px;
+}
+@media (max-width: 365px) {
+  .updatesLink, .releases summary {
+    gap: 6px;
+  }
+  .updatesLink {
+    font-size: 16px;
+  }
+  .updatesLink small, .releases summary b {
+    font-size: 13px;
+  }
+}

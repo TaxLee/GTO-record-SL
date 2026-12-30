@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PW_DIR || 'playwright')
 const current = resolve(__dirname, '../app/dist')
 let root = current
 const prefix = '/GTO-record-SL/'
-const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml',
+const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.webp': 'image/webp',
   '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname
@@ -219,6 +219,52 @@ async function skins(browser, url, stable, errors) {
   console.log('OK four skins on mobile and desktop, default, reload and 16 identical screenshots covering all five tabs')
 }
 
+async function jackpot(browser, url, errors) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 845 }, reducedMotion: 'no-preference' })
+  ctx.setDefaultTimeout(6000)
+  const p = await ctx.newPage()
+  p.on('pageerror', e => errors.push(e.message))
+  await p.goto(url + '#settings')
+  await button(p, '爆金币').click()
+  await button(p, '更新日志').click()
+  await p.locator('.releases details[open]').waitFor()
+  await p.locator('.releases summary').nth(1).click()
+  assert.equal(await p.locator('.releases details[open]').count(), 2)
+  await button(p, '记账').click()
+  await button(p, '快速记账').click()
+  await input(p).fill('88')
+  await button(p, '保存记录').click()
+  await p.locator('.coinBurst').waitFor({ state: 'attached' })
+  assert.equal(await p.locator('.coinBurst i').count(), 15)
+  await p.locator('.coinBurst').waitFor({ state: 'detached' })
+  await p.goto(url + '#history')
+  await p.locator('.historyTools input').check()
+  assert.equal(await p.locator('.historyRow input:checked').count(), 1)
+  p.once('dialog', d => d.accept())
+  await p.locator('.historyDelete').click()
+  await p.locator('.toast').filter({ hasText: '已删除 1 场记录' }).waitFor()
+  assert.equal((await ledger(p)).data.sessions.length, 0)
+  await button(p, '撤销').click()
+  await p.locator('.historyRow').waitFor()
+  assert.equal((await ledger(p)).data.sessions[0].quick, 8800)
+  await p.goto(url + '#updates')
+  await p.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await ctx.setOffline(true)
+  await p.reload()
+  await p.locator('.releases').waitFor()
+  assert.equal(await p.locator('html').getAttribute('data-theme'), 'jackpot')
+  await button(p, '记账').click()
+  assert(await p.locator('.summary').evaluate(async el => {
+    const img = new Image()
+    img.src = getComputedStyle(el, '::after').backgroundImage.split('"')[1]
+    await img.decode()
+    return img.naturalWidth > 0
+  }))
+  assert.deepEqual(errors, [])
+  await ctx.close()
+  console.log('OK jackpot effect, history selection, delete, undo and offline updates with artwork')
+}
+
 async function run() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const url = 'http://127.0.0.1:' + server.address().port + prefix
@@ -227,6 +273,7 @@ async function run() {
   try {
     console.log('Chromium', browser.version())
     await mobileNavigation(browser, url, errors)
+    await jackpot(browser, url, errors)
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
     context.setDefaultTimeout(6000)
     context.on('page', p => p.on('pageerror', e => errors.push(e.message)))

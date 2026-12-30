@@ -1,0 +1,80 @@
+import { ChevronDown } from 'lucide-react'
+import { version } from '../package.json'
+import './updates.css'
+
+// Newest first. Keep these notes in the app bundle so they work offline too.
+const releases = [
+  {
+    number: version,
+    title: '本地开发版',
+    changes: [
+      '历史记录支持勾选和全选。全选只针对当前筛选结果，删除后可在 5 秒内整批撤销。',
+      '新增「爆金币」皮肤。打开「数据与设置」即可切换，首次使用仍为晴空蓝。',
+      '更新日志可离线查看，点开版本即可回顾改动。',
+      '多个窗口同时记账或练习时，会检查是否已有新进度，遇到冲突会提示保留当前内容。',
+      '完成 200 BB 主树的全局复核。逐题验证仍待完成，主树题目继续只供观察。',
+    ],
+  },
+  {
+    number: '1.7.1',
+    title: '主题与导航',
+    changes: [
+      '五个常用入口移至顶部。手机上的快速记账可以收起，未保存的草稿会在下次进入时展开。',
+      '提供晴空蓝、松石绿、暖沙金和深夜蓝四套主题，支持跟随系统。首页可隐藏金额和盈亏曲线。',
+    ],
+  },
+  {
+    number: '1.7',
+    title: '深筹码三街训练',
+    changes: ['新增 100 BB 和 200 BB 对照练习。可以比较不同筹码深度下的下注、过牌加注和河牌权益。'],
+  },
+  {
+    number: '1.6',
+    title: '完整范围三街训练',
+    changes: ['新增 40 BB 完整范围练习，可以对照两套模型的行动频率和预期收益。'],
+  },
+  {
+    number: '1.5',
+    title: '翻前位置与范围',
+    changes: ['支持按位置和筹码深度查看六人桌翻前范围。EV 练习可按位置、决策类型和街次筛选。'],
+  },
+  {
+    number: '1.4',
+    title: 'EV 实战训练',
+    changes: ['按行动的预期收益损失评分。每轮最多 6 题，可暂停、继续和重做错题，观察题不计分。'],
+  },
+  {
+    number: '1.3',
+    title: '统计与复习',
+    changes: ['个人统计支持按大盲换算。回放时可隐藏后续信息、重做决策并标记难点，私人教练会安排复习。'],
+  },
+  {
+    number: '1.2',
+    title: '手牌复盘与权益',
+    changes: ['新增独立复盘、逐步回放和摊牌权益计算。账本备份开始包含手牌和已记录的行动。'],
+  },
+  {
+    number: '1.1',
+    title: '筹码与盲注',
+    changes: ['支持自定义筹码兑换比例和每局盲注。新增基础课程、起手牌矩阵及河牌实验。'],
+  },
+]
+
+export function Updates() {
+  return (
+    <section className="card releases" aria-label="按版本查看更新">
+      {releases.map(({ number, title, changes }, i) => (
+        <details key={number} open={i === 0}>
+          <summary>
+            <b>v{number}</b>
+            <span>{title}</span>
+            <ChevronDown size={18} aria-hidden="true" />
+          </summary>
+          <ul>
+            {changes.map((change) => <li key={change}>{change}</li>)}
+          </ul>
+        </details>
+      ))}
+    </section>
+  )
+}

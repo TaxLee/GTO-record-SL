@@ -1,9 +1,10 @@
 import { scrollPageTop } from './viewport'
 import { Preflop15 } from './Preflop15.tsx'
-import { useState, useRef, useEffect, type ReactNode } from 'react'
+import { useState, useRef, useEffect, type CSSProperties, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChevronLeft, Settings as Gear, X, Undo2 } from 'lucide-react'
 import './style.css'
+import { Updates } from './Updates'
 import { Quick } from './Quick'
 import { clearOwnDrafts, confirmDiscard, DraftPage } from './ledgerDraft'
 import { Home, History, Detail, Settings } from './Pages'
@@ -33,6 +34,7 @@ import { type Props, type Data, type Rule, type Session } from './model'
 import { backupJSON, validate, loadDB, persist, download } from './storage'
 import { useAppearance } from './ThemePicker'
 import './skins.css'
+import './jackpot.css'
 const tabs = ['记账', '历史', '复盘', '统计', '学习']
 const pages = [0, 1, 9, 2, 3]
 const titles = [
@@ -55,6 +57,7 @@ const titles = [
   '多街实验室',
   'EV 实战训练',
   '翻前位置与范围',
+  '更新日志',
 ]
 type Page = {
   reload?: number
@@ -69,8 +72,10 @@ type Page = {
 }
 const pageKey = (pg: Page, i: number) => [i, pg.kind, pg.id, pg.reload].join('-')
 function entryPath(): Page[] {
+  if (location.hash === '#updates') return [{ kind: 0 }, { kind: 4 }, { kind: 19 }]
   if (location.hash === '#settings') return [{ kind: 0 }, { kind: 4 }]
   const to: Record<string, number> = {
+    '#history': 1,
     '#review': 9,
     '#stats': 2,
     '#learn': 3,
@@ -120,6 +125,29 @@ function reloadEditors(path: Page[], before: Data, next: Data, undo: boolean) {
   return pages
 }
 
+function CoinBurst({ done }: { done: () => void }) {
+  return (
+    <div
+      className="coinBurst"
+      aria-hidden="true"
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget) done()
+      }}
+    >
+      {Array.from({ length: 15 }, (_, i) => (
+        <i
+          key={i}
+          style={{
+            '--travel': (i - 7) * 0.06,
+            '--peak': -48 - ((i * 79) % 126) + 'px',
+            animationDelay: (i % 4) * 40 + 'ms',
+          } as CSSProperties}
+        />
+      ))}
+    </div>
+  )
+}
+
 function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
   const appearance = useAppearance()
   const [data, set] = useState(initial.data),
@@ -130,9 +158,14 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
     timer = useRef(0)
   const [failure, fail] = useState<Data>()
   const [saving, setSaving] = useState(false)
+  const [burst, setBurst] = useState(0)
+  useEffect(() => {
+    if (appearance.selected !== 'jackpot') setBurst(0)
+  }, [appearance.selected])
   const locked = useRef(false)
   const base = path[0].kind,
     page = path.at(-1)!
+  const inSettings = page.kind === 4 || page.kind === 19
 
   function notify(msg: string, action = false) {
     clearTimeout(timer.current)
@@ -199,14 +232,23 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
     if (!(await commit(prev, '已撤销', false))) return
     route(pages)
   }
-  function save(s: Session, msg?: string) {
+  async function save(s: Session, msg?: string) {
     const d = current.current.data,
       exists = d.sessions.some((x) => x.id === s.id)
     const sessions = exists ? d.sessions.map((x) => (x.id === s.id ? s : x)) : [s, ...d.sessions]
     const templates = !exists
       ? d.templates.map((t) => (t.id === s.rule.id ? { ...t, used: Date.now() } : t))
       : d.templates
-    return commit({ ...d, sessions, templates }, msg ?? '已保存')
+    const saved = await commit({ ...d, sessions, templates }, msg ?? '已保存')
+    if (
+      saved &&
+      !exists &&
+      appearance.selected === 'jackpot' &&
+      !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+    ) {
+      setBurst(n => n + 1)
+    }
+    return saved
   }
   async function importLedger(next: Data) {
     const pages = reloadEditors(path, data, next, false)
@@ -304,7 +346,9 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
       case 3:
         return <Learn {...p} go={go} train={() => push({ kind: 12 })} />
       case 4:
-        return <Settings {...p} appearance={appearance} commit={importLedger} />
+        return <Settings {...p} appearance={appearance} commit={importLedger} updates={() => go(19)} />
+      case 19:
+        return <Updates />
       case 5:
         return s && (s.players ? <Table {...p} session={s} /> : <Detail {...p} session={s} />)
       case 6:
@@ -398,7 +442,7 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
             {tabs.map((t, i) => (
               <button
                 key={t}
-                aria-current={pages[i] === base && page.kind !== 4 ? 'page' : undefined}
+                aria-current={pages[i] === base && !inSettings ? 'page' : undefined}
                 onClick={() => tab(pages[i])}
               >
                 {t}
@@ -409,16 +453,16 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
               aria-hidden="true"
               style={{
                 transform: 'translateX(' + 100 * Math.max(0, pages.indexOf(base)) + '%)',
-                opacity: page.kind === 4 ? 0 : 1,
+                opacity: inSettings ? 0 : 1,
               }}
             />
           </nav>
           <button
             aria-label="数据与设置"
             title="主题外观与数据设置"
-            aria-current={page.kind === 4 ? 'page' : undefined}
+            aria-current={inSettings ? 'page' : undefined}
             className="settingsBtn"
-            onClick={() => (page.kind === 4 ? back() : push({ kind: 4 }))}
+            onClick={() => (inSettings ? back() : push({ kind: 4 }))}
           >
             <Gear size={22} />
           </button>
@@ -444,6 +488,9 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
           <DraftPage.Provider value={pageKey(pg, i)}>{content(pg)}</DraftPage.Provider>
         </main>
       ))}
+      {burst > 0 && appearance.selected === 'jackpot' && (
+        <CoinBurst key={burst} done={() => setBurst(0)} />
+      )}
       {saving && <div className="toast" role="status">正在保存…</div>}
       {!saving && !failure && toast && (
         <div className="toast" role="status">

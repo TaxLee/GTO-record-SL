@@ -16,7 +16,7 @@ test('已启用跟随系统时，缺省日间用晴空蓝，保留选过的日�
   assert.equal(resolveTheme(p, true), 'night')
   assert.equal(resolveTheme(parseAppearance('{"mode":"system","day":"jade"}'), false), 'jade')
 })
-test('四套手动选择均跨刷新保留，不受系统深浅色影响', () => {
+test('五套手动选择均跨刷新保留，不受系统深浅色影响', () => {
   for (const t of themes) {
     const p = parseAppearance(JSON.stringify(chooseTheme(fallback, t)))
     assert.equal(resolveTheme(p, false), t)
@@ -29,4 +29,12 @@ test('手动选用深夜蓝不丢失之前的日间主题', () => {
   const p = chooseTheme(parseAppearance(JSON.stringify(manual)), 'system')
   assert.equal(resolveTheme(p, false), 'sand')
   assert.equal(resolveTheme(p, true), 'night')
+})
+
+test('爆金币仅供手动选择，跟随系统保留最近一次日间皮肤', () => {
+  const pref = chooseTheme(chooseTheme(fallback, 'jade'), 'jackpot')
+  assert.deepEqual(parseAppearance(JSON.stringify(pref)), { mode: 'jackpot', day: 'jade' })
+  assert.equal(resolveTheme(chooseTheme(pref, 'system'), false), 'jade')
+  assert.equal(resolveTheme(chooseTheme(pref, 'system'), true), 'night')
+  assert.equal(parseAppearance('{"mode":"system","day":"jackpot"}').day, 'blue')
 })

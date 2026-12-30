@@ -325,16 +325,16 @@
   outline: 2px solid var(--blue);
   background: var(--tint);
 }
-[data-theme='night'] .ac-cards .pc-s {
+:is([data-theme='night'], [data-theme='jackpot']) .ac-cards .pc-s {
   color: var(--ink);
 }
-[data-theme='night'] .ac-cards .pc-d {
+:is([data-theme='night'], [data-theme='jackpot']) .ac-cards .pc-d {
   color: var(--blue);
 }
-[data-theme='night'] .ac-cards .pc-c {
+:is([data-theme='night'], [data-theme='jackpot']) .ac-cards .pc-c {
   color: var(--green);
 }
-[data-theme='night'] .ac-cards .pc-h {
+:is([data-theme='night'], [data-theme='jackpot']) .ac-cards .pc-h {
   color: var(--red);
 }
 @media (hover: hover) {

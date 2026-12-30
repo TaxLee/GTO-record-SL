@@ -1,4 +1,4 @@
-/* The theme scopes also render the four live previews in Settings. */
+/* The theme scopes also render the live previews in Settings. */
 :root,
 [data-theme='jade'] {
   color-scheme: light;
@@ -383,7 +383,7 @@ html[data-netlify] body:has(.pc-shade) #root {
 }
 .skins {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
 }
 .skin {
@@ -615,7 +615,7 @@ html[data-netlify] body:has(.pc-shade) #root {
     gap: 17px;
   }
   .skins {
-    gap: 10px;
+    gap: 8px;
   }
   .skin {
     font-size: 13px;
