@@ -20,6 +20,8 @@ import {
 import { money, presets, today, type Props, type Session } from './model'
 import { stats, result } from './logic'
 import { matrix, seats, lessons } from './lessons'
+import { beginnerLessons } from './beginnerCourse'
+import { Segments } from './Segments'
 import { createStudyProgress, useStudyProgress } from './studyProgress'
 import { blindKey, rateLabel, rateKey, autoRule } from './stakes'
 import { RiverLab } from './RiverLab'
@@ -64,27 +66,6 @@ const capOptions = [
   ['12000', '12000 封顶'],
   ['null', '未记录规则'],
 ]
-function Segments({
-  items,
-  onSelect,
-  value,
-  name,
-}: {
-  items: string[]
-  value: number
-  onSelect: (v: number) => void
-  name: string
-}) {
-  return (
-    <div className="in-seg" role="group" aria-label={name}>
-      {items.map((item, i) => (
-        <button key={item} aria-pressed={value === i} onClick={() => onSelect(i)}>
-          {item}
-        </button>
-      ))}
-    </div>
-  )
-}
 function Entries({ rows, open }: { rows: Session[]; open: Props['open'] }) {
   return (
     <div className="in-entries">
@@ -542,7 +523,7 @@ export function Stats({ data, open }: Props) {
   )
 }
 
-const topics = ['基础入门', '翻前决策', '翻后读牌', '河牌均衡']
+const topics = ['策略基础', '翻前决策', '翻后读牌', '河牌均衡']
 const courseKey = 'pocket:study:answers:v1'
 type Answers = Record<string, number>
 function loadAnswers(raw: string | null): Answers {
@@ -759,6 +740,16 @@ export function Learn(_props: Props & { train?: () => void; go?: (id: number, qu
         value={section}
         onSelect={setSection}
       />
+      {section === 0 && (
+        <button className="ev-promo" onClick={() => _props.go?.(20)}>
+          <BookOpen size={23} />
+          <span>
+            <b>零基础入门</b>
+            <small>{beginnerLessons.length} 节短课 · 规则、牌型、位置与英文缩写</small>
+          </span>
+          <EvMore size={20} />
+        </button>
+      )}
       {section === 0 && (
         <div className="learn-pair">
           <button onClick={() => _props.go?.(14)}>

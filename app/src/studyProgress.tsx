@@ -81,10 +81,18 @@ export function createStudyProgress<T>(
     void write(state, base)
     return true
   }
+  // An opt-in edit of the unsaved copy only. Retry still checks the original
+  // storage snapshot, even after more answers or a route change.
+  function editFailed(expected: T, state: T) {
+    const previous = snapshot()
+    if (previous.status !== 'failed' || previous.state !== expected) return false
+    publish({ ...previous, state })
+    return true
+  }
   function retry() {
     if (snapshot().status === 'failed' && base !== undefined) void write(snapshot().state, base)
   }
-  return { key, snapshot, subscribe, save, reload, retry }
+  return { key, snapshot, subscribe, save, editFailed, reload, retry }
 }
 
 function Saving() {
@@ -145,7 +153,7 @@ export function useStudyProgress<T>(store: ReturnType<typeof createStudyProgress
       )}
     </div>
   ) : null
-  return { state, save: (next: T) => store.save(state, next), notice, blocked: status !== 'ready', error, revision }
+  return { state, status, save: (next: T) => store.save(state, next), notice, blocked: status !== 'ready', error, revision }
 }
 
 export const academyProgress = createStudyProgress(academyKey, readAcademy)

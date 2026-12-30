@@ -162,3 +162,75 @@ test('随堂练习读失败时仍能阅读课程，恢复后保存失败可重�
   await a.click('重试保存')
   assert.deepEqual(JSON.parse(a.w.localStorage.getItem(course)), { [bluffQuiz]: 0, [positionQuiz]: 2 })
 })
+
+const beginner = 'pocket:beginner:v1'
+const first = JSON.stringify({ current: 'goal', answers: { goal: 0 } })
+const later = JSON.stringify({ current: 'streets', answers: { goal: 0, streets: 1 } })
+
+test('入门课旧页答题和重置都拒绝覆盖，重载失败保留未保存副本和游标', async (t) => {
+  const a = await openApp(t, undefined, { [beginner]: first })
+  const storage = a.w.localStorage
+  await a.click('学习')
+  await a.click(/零基础入门/)
+  storage.setItem(beginner, later)
+  await a.click('1 张')
+  assert.equal(storage.getItem(beginner), later)
+  assert.match(a.text(), /零基础入门.*另一窗口更改/)
+  assert.ok(a.btn('导出未保存进度'))
+  const proto = a.w.Storage.prototype
+  const get = proto.getItem
+  proto.getItem = function (key) {
+    if (key === beginner) throw new Error('denied')
+    return get.call(this, key)
+  }
+  await a.click('载入最新进度')
+  assert.match(a.text(), /读取失败/)
+  assert.ok(a.btn('导出未保存进度'))
+  proto.getItem = get
+  await a.click('载入最新进度')
+  assert.match(a.text(), /公共牌分几次发/)
+  await a.click('课程目录')
+  storage.setItem(beginner, first)
+  await a.click('重新练习')
+  assert.equal(storage.getItem(beginner), first)
+  assert.match(a.text(), /另一窗口更改/)
+  await a.click('课程目录')
+  assert.ok(a.btn('重新练习').disabled)
+  await a.click('载入最新进度')
+  assert.match(a.text(), /一手牌怎么赢/)
+  assert.equal(storage.getItem(beginner), first)
+})
+
+test('入门课首次读取失败可浏览和查词，重读恢复旧课次，跨窗口清除后不写回', async (t) => {
+  let denied = true
+  const a = await openApp(t, undefined, { [beginner]: later }, (w) => {
+    const get = w.Storage.prototype.getItem
+    w.Storage.prototype.getItem = function (key) {
+      if (key === beginner && denied) throw new Error('denied')
+      return get.call(this, key)
+    }
+  })
+  await a.click('学习')
+  await a.click(/零基础入门/)
+  assert.match(a.text(), /零基础入门.*无法读取本机进度/)
+  await a.click('课程目录')
+  assert.ok(a.btn('重新练习').disabled)
+  await a.click(/六人桌谁先行动/)
+  assert.ok(a.one('.in-quiz').hasAttribute('inert'))
+  await a.click('术语速查')
+  assert.equal(a.all('.basic-lines dt').length, 50)
+  denied = false
+  await a.click('重新读取进度')
+  assert.match(a.text(), /公共牌分几次发/)
+  assert.equal(a.w.localStorage.getItem(beginner), later)
+  a.w.localStorage.removeItem(beginner)
+  a.w.dispatchEvent(new a.w.StorageEvent('storage', { key: beginner, oldValue: later }))
+  await a.tick()
+  assert.match(a.text(), /另一窗口更改/)
+  await a.click('下一课')
+  assert.ok(a.one('.in-quiz').hasAttribute('inert'))
+  assert.equal(a.w.localStorage.getItem(beginner), null)
+  await a.click('载入最新进度')
+  assert.match(a.text(), /一手牌怎么赢/)
+  assert.equal(a.w.localStorage.getItem(beginner), null)
+})

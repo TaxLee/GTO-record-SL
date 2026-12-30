@@ -65,3 +65,25 @@ test('另一标签页已经写入时保留待保存副本，重载最新进度�
   await tick()
   assert.equal(saved(), '{"n":10}')
 })
+
+test('写失败后只能编辑当前未保存副本，重试仍按原快照检查其他窗口的更改', async () => {
+  const { store, external, allowWrites, saved } = progress()
+  external(1)
+  const old = store.snapshot().state
+  assert.equal(store.editFailed(old, { n: 2 }), false)
+  assert.ok(store.save(old, { n: 2 }))
+  await tick()
+  const pending = store.snapshot().state
+  assert.equal(store.editFailed(old, { n: 3 }), false)
+  assert.ok(store.editFailed(pending, { n: 3 }))
+  assert.equal(store.snapshot().unsaved, true)
+  assert.equal(saved(), '{"n":1}')
+  external(4)
+  allowWrites()
+  store.retry()
+  await tick()
+  assert.equal(store.snapshot().status, 'conflict')
+  assert.equal(store.snapshot().state.n, 3)
+  assert.equal(store.editFailed(store.snapshot().state, { n: 5 }), false)
+  assert.equal(saved(), '{"n":4}')
+})

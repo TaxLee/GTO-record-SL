@@ -384,6 +384,131 @@ test('学习分组、答题进度、错题重练和实验均可操作且不写�
   assert.equal((await a.data()).sessions.length, 0)
 })
 
+test('零基础入门从学习中心进入，能逐街发牌、切换座位顺序、查词和重试', async (t) => {
+  const a = await openApp(t)
+  await a.click('学习')
+  await a.click(/零基础入门/)
+  assert.match(a.text(), /一手牌怎么赢/)
+  await a.click('看看哪五张最大')
+  assert.match(a.text(), /组成一对 A/)
+  await a.click('2 张')
+  assert.match(a.text(), /再试一次/)
+  await a.click('0 张')
+  assert.match(a.text(), /答对了/)
+  await a.click('下一课')
+  for (const [name, remaining] of [['翻牌前', 5], ['翻牌', 2], ['转牌', 1], ['河牌', 0]]) {
+    await a.click(name)
+    assert.equal(a.all('.basic-deal .pc-back').length, remaining)
+  }
+  await a.click('课程目录')
+  assert.equal(a.all('.basic-chapter').length, 8)
+  await a.click(/六人桌谁先行动/)
+  for (const [label, order] of [
+    ['翻牌前', ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB']],
+    ['翻牌后', ['SB', 'BB', 'UTG', 'HJ', 'CO', 'BTN']],
+  ]) {
+    await a.click(label)
+    for (const [i, seat] of order.entries()) {
+      const button = a.one('.seat-' + seat)
+      assert.match(button.getAttribute('aria-label'), new RegExp('第 ' + (i + 1) + ' 位行动'))
+      await a.click(button)
+      assert.ok(a.one('.basic-explain').textContent.includes(seat))
+    }
+  }
+  await a.click('术语速查')
+  await a.input('input[type=search]', 'btn')
+  assert.match(a.text(), /庄位.*Button/)
+  await a.input('input[type=search]', 'qqqqq')
+  assert.match(a.text(), /没有找到这个词/)
+  await a.click('当前课程')
+  assert.equal(a.one('.seat-BTN').getAttribute('aria-pressed'), 'true')
+  await a.click('下一课')
+  await a.click('对手下注 20')
+  assert.match(a.text(), /Fold.*Call.*Raise/)
+  await a.click('返回')
+  assert.equal(a.one('h1').textContent, '学习中心')
+  assert.equal((await a.data()).sessions.length, 0)
+})
+
+test('入门课直达、续学、补练和重置与原课程进度及账本隔离', async (t) => {
+  const db = new IDBFactory()
+  const a = await openApp(t, db)
+  await a.input('[aria-label="输赢金额"]', '35')
+  await a.click('保存记录')
+  const ledger = await a.data()
+  assert.equal(ledger.sessions[0].quick, 3500)
+  a.w.location.hash = '#depth'
+  await a.tick()
+  await a.click(a.one('.depth17 .ev-pair button'))
+  await a.click(a.one('.ev-choices button'))
+  assert.equal(JSON.parse(a.w.localStorage.getItem('pocket:decision:1.4')).log.length, 1)
+  await a.click('学习')
+  assert.ok(a.btn('策略基础'))
+  await a.click('河牌均衡')
+  await a.click(/价值牌和诈唬怎么配/)
+  await a.click('6 种')
+  const old = Object.fromEntries(Object.entries(a.w.localStorage))
+  a.w.location.hash = '#beginner'
+  await a.tick()
+  assert.equal(a.one('nav [aria-current]').textContent, '学习')
+  await a.click('1 张')
+  await a.click('下一课')
+  const b = await openApp(t, db, Object.fromEntries(Object.entries(a.w.localStorage)))
+  await b.click('学习')
+  await b.click(/零基础入门/)
+  assert.match(b.text(), /公共牌分几次发/)
+  for (const label of ['4 张', '我的同花', '大盲 BB', '跟注 20', 'JTo', '85', '我赢']) {
+    await b.click(label)
+    assert.match(b.text(), /答对了/)
+    if (label !== '我赢') await b.click('下一课')
+  }
+  await b.click('补练剩余题目')
+  assert.match(b.text(), /一手牌怎么赢/)
+  await b.click('0 张')
+  assert.match(b.text(), /8 道题全部答对/)
+  await b.click('课程目录')
+  assert.equal(b.one('[aria-label="入门课答对题数"]').getAttribute('aria-valuenow'), '8')
+  b.w.confirm = () => false
+  await b.click('重新练习')
+  assert.equal(b.one('[aria-label="入门课答对题数"]').getAttribute('aria-valuenow'), '8')
+  b.w.confirm = () => true
+  await b.click('重新练习')
+  assert.equal(b.one('[aria-label="入门课答对题数"]').getAttribute('aria-valuenow'), '0')
+  await b.click('返回')
+  assert.equal(b.one('[aria-label="答对题数"]').getAttribute('aria-valuenow'), '1')
+  const { ['pocket:beginner:v1']: beginner, ...remaining } = Object.fromEntries(Object.entries(b.w.localStorage))
+  assert.deepEqual(JSON.parse(beginner), { current: 'goal', answers: {} })
+  assert.deepEqual(remaining, old)
+  assert.deepEqual(await b.data(), ledger)
+})
+
+test('入门进度写入失败仍可继续答题和阅读', async (t) => {
+  const a = await openApp(t)
+  await a.click('学习')
+  await a.click(/零基础入门/)
+  const proto = a.w.Storage.prototype
+  const write = proto.setItem
+  proto.setItem = () => { throw new Error('quota exceeded') }
+  await a.click('0 张')
+  assert.match(a.text(), /无法保存到本机/)
+  await a.click('下一课')
+  assert.equal(a.one('[aria-label="入门课答对题数"]').getAttribute('aria-valuenow'), '1')
+  assert.match(a.text(), /公共牌分几次发/)
+  await a.click('4 张')
+  await a.click('返回')
+  const canClose = () => a.w.dispatchEvent(new a.w.Event('beforeunload', { cancelable: true }))
+  assert.equal(canClose(), false)
+  await a.click(/零基础入门/)
+  assert.ok(a.btn('导出未保存进度'))
+  assert.equal(a.w.localStorage.getItem('pocket:beginner:v1'), null)
+  proto.setItem = write
+  await a.click('重试保存')
+  assert.equal(canClose(), true)
+  assert.deepEqual(JSON.parse(a.w.localStorage.getItem('pocket:beginner:v1')), {
+    current: 'streets', answers: { goal: 2, streets: 1 },
+  })
+})
+
 test('独立复盘、可视选牌、行动编辑与撤销，刷新后不改变账目', async (t) => {
   const db = new IDBFactory(),
     a = await openApp(t, db)
@@ -1297,10 +1422,12 @@ test('更新日志 · 显示当前版本，按版本展开，返回保留草稿�
   assert.equal(a.one('h1').textContent, '更新日志')
   assert.equal(a.all('.releases details[open]').length, 1)
   assert.equal(a.one('.releases details[open] b').textContent, 'v' + require('../package.json').version)
-  assert.match(a.one('.releases details[open]').textContent, /全选.*爆金币/)
+  assert.match(a.one('.releases details[open]').textContent, /零基础入门.*8 节.*50 个词条/)
   await a.click(a.one('.releases summary', 1))
   assert.equal(a.all('.releases details[open]').length, 2)
-  assert.match(a.one('.releases details[open]', 1).textContent, /1\.7\.1.*晴空蓝/)
+  assert.match(a.one('.releases details[open]', 1).textContent, /1\.8\.0-alpha\.2.*全选.*爆金币/)
+  await a.click(a.one('.releases summary', 2))
+  assert.match(a.one('.releases details[open]', 2).textContent, /1\.7\.1.*晴空蓝/)
   await a.click('返回')
   assert.equal(a.one('h1').textContent, '数据与设置')
   await a.click('返回')

@@ -10,6 +10,7 @@ import { clearOwnDrafts, confirmDiscard, DraftPage } from './ledgerDraft'
 import { Home, History, Detail, Settings } from './Pages'
 import { Table, Setup, Hands } from './Table'
 import { Learn, Stats } from './Insights'
+import { Beginner } from './Beginner'
 import './stakes.css'
 import './river.css'
 import './cards.css'
@@ -58,6 +59,7 @@ const titles = [
   'EV 实战训练',
   '翻前位置与范围',
   '更新日志',
+  '零基础入门',
 ]
 type Page = {
   reload?: number
@@ -79,6 +81,7 @@ function entryPath(): Page[] {
     '#review': 9,
     '#stats': 2,
     '#learn': 3,
+    '#beginner': 20,
     '#solver': 13,
     '#academy': 14,
     '#coach': 15,
@@ -93,7 +96,7 @@ function entryPath(): Page[] {
   const k = to[location.hash] ?? 0
   return k > 9
     ? [
-        { kind: k === 14 || k === 15 || k === 12 || k === 17 || k === 18 ? 3 : 9 },
+        { kind: [12, 14, 15, 17, 18, 20].includes(k) ? 3 : 9 },
         {
           kind: k,
           question: location.hash === '#full' ? 'F40' : location.hash === '#depth' ? 'D100' : undefined,
@@ -349,6 +352,8 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
         return <Settings {...p} appearance={appearance} commit={importLedger} updates={() => go(19)} />
       case 19:
         return <Updates />
+      case 20:
+        return <Beginner back={back} />
       case 5:
         return s && (s.players ? <Table {...p} session={s} /> : <Detail {...p} session={s} />)
       case 6:
