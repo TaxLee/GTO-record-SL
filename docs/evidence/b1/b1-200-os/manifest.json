@@ -1,0 +1,337 @@
+{
+  "format": "pocket.b1.v1",
+  "commit": "f81101994b740272ce1638b88f7b61246e500419",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "threads": 4,
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "depth": 200,
+  "engine": "os",
+  "versions": [
+    "absl-py==2.5.1",
+    "attrs==26.1.0",
+    "eval7==0.1.11",
+    "future==1.0.0",
+    "ml_collections==1.1.0",
+    "numpy==2.3.5",
+    "open-spiel==2.0.2",
+    "pyparsing==3.3.4",
+    "PyYAML==6.0.5",
+    "scipy==1.17.0",
+    "treys==0.1.8"
+  ],
+  "checkpointPlan": {
+    "ts": [
+      150,
+      300,
+      450,
+      600,
+      800
+    ],
+    "os": [
+      200,
+      400,
+      600,
+      800,
+      1000,
+      1200
+    ]
+  },
+  "selected": [
+    800,
+    1000,
+    1200
+  ],
+  "parents": {
+    "ts": "ts800",
+    "os": "os1200"
+  },
+  "average": "own-reach * t",
+  "solverBaseline": "6b405e13ecf403dc54937ab8051fce100abf195969297be7f852dea5bc1fef7f",
+  "flags": [
+    "-std=c++17",
+    "-Ofast",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-fopenmp",
+    "-funroll-loops"
+  ],
+  "evaluatorFlags": [
+    "-O3",
+    "-std=c++17",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-ffp-contract=off",
+    "-fopenmp"
+  ],
+  "timings": {
+    "prepare": {
+      "seconds": 1.3715,
+      "peakKiB": 62076
+    },
+    "compile": {
+      "seconds": 3.3324,
+      "peakKiB": 156948
+    },
+    "compileEV": {
+      "seconds": 1.2481,
+      "peakKiB": 141588
+    },
+    "small": {
+      "seconds": 0.1554,
+      "peakKiB": 49240
+    },
+    "smallEV": {
+      "seconds": 0.1018,
+      "peakKiB": 15668
+    },
+    "solve": {
+      "seconds": 773.7356,
+      "peakKiB": 1921196
+    },
+    "evaluate200": {
+      "seconds": 1.799,
+      "peakKiB": 664228
+    },
+    "evaluate400": {
+      "seconds": 1.7917,
+      "peakKiB": 664352
+    },
+    "evaluate600": {
+      "seconds": 1.8626,
+      "peakKiB": 664344
+    },
+    "evaluate800": {
+      "seconds": 1.8197,
+      "peakKiB": 664392
+    },
+    "evaluate1000": {
+      "seconds": 1.8516,
+      "peakKiB": 664328
+    },
+    "evaluate1200": {
+      "seconds": 1.8524,
+      "peakKiB": 664384
+    },
+    "inspect": {
+      "seconds": 0.2897,
+      "peakKiB": 94548
+    },
+    "frozen": {
+      "seconds": 13.2961,
+      "peakKiB": 700416
+    }
+  },
+  "profiles": {
+    "os200": {
+      "ip": 43.24691363995374,
+      "lower": 41.88715948099379,
+      "upper": 43.9986784041218,
+      "nash": 2.1115189231280107,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.319536792939238,
+          0.18864851294415025,
+          0.24357945828467156
+        ],
+        [
+          0.8370579931674506,
+          0.25176374217695957,
+          0.27093242361547026
+        ]
+      ],
+      "ratio": 0.023461321368089007,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "05eb738232880aed0ddbfdf065dfdf469c667cd2a7a36f65e65710466f1a63bf",
+        ".txt": "75cb83e2c0accc6a73ea07cb6291109faeb425e91d1f63c6e08ad58e16ef634b",
+        ".rows": "db3c1fec4dcb5c42eae1a6d054e1669b1a2ef13601883d44ff52b60c1681c304"
+      },
+      "rowBytes": 22590960
+    },
+    "os400": {
+      "ip": 43.15761423587689,
+      "lower": 42.74655639300075,
+      "upper": 43.44828290998879,
+      "nash": 0.7017265169880398,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.11759310182198941,
+          0.07044339685941442,
+          0.10263217543047973
+        ],
+        [
+          0.22777217883004014,
+          0.06921924058510626,
+          0.11406642346094367
+        ]
+      ],
+      "ratio": 0.007796961299867108,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "cc49d557b7030a553bd18470866c5928aef10ad9c5b335aa19979d6ab983ae5d",
+        ".txt": "692728b48e48b9688086b394806d1750fbf6391d7a0d98ae0acec7f650a07c67",
+        ".rows": "5141e6d18b5c02131e25fbfd7b6b6e3184f5fe284ba90a4e12a436e15226e3e1"
+      },
+      "rowBytes": 22590960
+    },
+    "os600": {
+      "ip": 43.15087378299949,
+      "lower": 42.943284044706154,
+      "upper": 43.32401549144708,
+      "nash": 0.38073144674092796,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.0763448408011157,
+          0.03893042310318817,
+          0.057866444543295516
+        ],
+        [
+          0.10915566882435224,
+          0.034568170891355124,
+          0.06386589857753244
+        ]
+      ],
+      "ratio": 0.004230349408232533,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "c07cb70ed3741d8e3a0f85da200cea03fb5d757bcfa91d55c1da2df9c0c293c7",
+        ".txt": "d10bc4dbb24629007cfc969c6c3f5f56243e911d5b7e985f861b11883e451bec",
+        ".rows": "6e64c3ec7e13a48f575d10ec2b2a467eadf506835dbce3825d1b479f6942cac6"
+      },
+      "rowBytes": 22590960
+    },
+    "os800": {
+      "ip": 43.15216832506297,
+      "lower": 43.02090792885095,
+      "upper": 43.277294079584394,
+      "nash": 0.2563861507334413,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.06024197182752081,
+          0.026098998349838975,
+          0.03878478434402083
+        ],
+        [
+          0.06778725642557383,
+          0.021531592890633267,
+          0.041941546895631
+        ]
+      ],
+      "ratio": 0.0028487350081493478,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "a6fc8bebcf0f66b16d13eafa35f0c3cb60f76767135d1339bfb5d2ceb40288e0",
+        ".txt": "65fb8ce296a649db8eb570917ffcc34ea7989e10089d01504a823c311ea185cc",
+        ".rows": "e2aca312d4d5d1758343972e62a59fac1a25dd68c23f7df366eaf0b51f502d90"
+      },
+      "rowBytes": 22590960
+    },
+    "os1000": {
+      "ip": 43.15433879487531,
+      "lower": 43.063643703926566,
+      "upper": 43.24879291266653,
+      "nash": 0.18514920873996932,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.04680046107658288,
+          0.01928898726568722,
+          0.028364669448936362
+        ],
+        [
+          0.04595293154289478,
+          0.014811475101559848,
+          0.029930684304090863
+        ]
+      ],
+      "ratio": 0.0020572134304441035,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "872f1acc03a45022b5dd9729befe1dfabf5667d7ba08c8e5736bf219484a040b",
+        ".txt": "af5fd8991d6a74de250468024fbbfe9764ea122d2625fda2353c8a23eaf39b3f",
+        ".rows": "f0209e4041362c84475d24a92943a5610897dfc40c73ca7c257f98ae0151aba0"
+      },
+      "rowBytes": 22590960
+    },
+    "os1200": {
+      "ip": 43.15624074860946,
+      "lower": 43.089206334397296,
+      "upper": 43.22935605851694,
+      "nash": 0.140149724119649,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.03597771537590412,
+          0.01510782721104306,
+          0.022029767320486428
+        ],
+        [
+          0.03341889269293869,
+          0.01101201363332806,
+          0.022603507885756262
+        ]
+      ],
+      "ratio": 0.0015572191568849888,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "2b6adc362161aeded90a4df3cc9e39b19a7a5ca1a8b95fb5d5008ada9343dcff",
+        ".txt": "5b9000ac10914140cc0458180b54c80bf2da7e86fcd655ddd8256879d39f9f59",
+        ".rows": "84e40909432e25074834c718b28920d548b5a6e21c3ee032643d59bfd7ee16a7"
+      },
+      "rowBytes": 22590960
+    }
+  },
+  "status": "evaluated",
+  "inputs": {
+    "case.json": "a81988421f374385bb571ae30d2a1b3b03a8dafc2399c49590f487c9db810e25",
+    "meta.json": "fd595ccb0e32c21ac0020340ea182747a669e6e9fdacc0885334f43c81c257fa",
+    "public.bin": "fad9f8ebae9f32c331ce9e51534bbaae2c9970065cc11c76bdb2d1d49d018ad7",
+    "map.npz": "0a7b327e80a787d9c0dad8d7f2ff8208cd9ec632a43d670b1b6d732c37f3ba10"
+  },
+  "policyBytes": 639042320,
+  "availableBytes": 90438864896,
+  "binaries": {
+    "solve": "e5c19f0ea5c939c144244fb85102524c2f0a6757aac60abe7ddf9d90a1630f99",
+    "ev": "858b9a60d70409e492863e420a1f327dbb254a02d1d8d394f30dff09f274ae8b"
+  },
+  "small4": {
+    "ip": -65.52987424188632,
+    "lower": -437.66483034868423,
+    "upper": 52.91736051754664,
+    "nash": 490.58219086623086,
+    "mass": 0.8211,
+    "gains": [
+      [
+        44.67496105328286,
+        59.11487130444766,
+        14.657402401704863
+      ],
+      [
+        279.11464326064834,
+        56.50053814929545,
+        36.519774696852174
+      ]
+    ],
+    "ratio": 5.45091323184701,
+    "passesGlobalOnly": false
+  },
+  "files": {
+    "os1200.txt": "5b9000ac10914140cc0458180b54c80bf2da7e86fcd655ddd8256879d39f9f59",
+    "os800.txt": "65fb8ce296a649db8eb570917ffcc34ea7989e10089d01504a823c311ea185cc",
+    "os1200.json": "970962fcc02739dfb14d444debe503a9427b26ae7b14ccac31a122f72d1113c3",
+    "os400.txt": "692728b48e48b9688086b394806d1750fbf6391d7a0d98ae0acec7f650a07c67",
+    "os1000.json": "45f2e0e42812edc2dcf5de4de577718213cd74e4c82d5fe2efc961c5199e48ca",
+    "os600.txt": "d10bc4dbb24629007cfc969c6c3f5f56243e911d5b7e985f861b11883e451bec",
+    "os200.txt": "75cb83e2c0accc6a73ea07cb6291109faeb425e91d1f63c6e08ad58e16ef634b",
+    "os800.json": "d763815f42ac8a8e842bfc9668b380b564b52840813c3eb12c5be1399aec1aa9",
+    "os1000.txt": "af5fd8991d6a74de250468024fbbfe9764ea122d2625fda2353c8a23eaf39b3f",
+    "agreement.json": "f75c30c550f561d4ce9103dd1788d2f016a46ffe820632ec11cf2861a8b8b41f"
+  }
+}

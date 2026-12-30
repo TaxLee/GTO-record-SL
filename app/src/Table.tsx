@@ -38,6 +38,7 @@ import {
   type StakesDraft,
 } from './stakes'
 import { dateOK } from './storage'
+import { useDraft } from './ledgerDraft'
 import './table.css'
 
 const fmt = (v: number) => v.toLocaleString('zh-CN')
@@ -77,49 +78,6 @@ const integer = (v: string) => /^\d+$/.test(v) && validChips(Number(v))
 const sameName = (a: string, b: string) => a.trim() === b.trim()
 const player = (name: string): Player => ({ id: uid(), name, buys: [], out: null })
 const top = () => scrollPageTop()
-
-// Keep unfinished forms across tab changes without saving incomplete values to the ledger.
-function useDraft<T>(suffix: string, initial: () => T) {
-  const key = 'pocket:v1:' + suffix
-  const [value, set] = useState<T>(() => {
-    try {
-      const raw = localStorage.getItem(key)
-      if (raw) return JSON.parse(raw) as T
-    } catch {
-      /* return a clean form */
-    }
-    return initial()
-  })
-  const [warning, failed] = useState(false)
-  function put(next: T) {
-    set(next)
-    try {
-      localStorage.setItem(key, JSON.stringify(next))
-      failed(false)
-    } catch {
-      failed(true)
-    }
-  }
-  function clear(next?: T) {
-    try {
-      localStorage.removeItem(key)
-    } catch {
-      /* storage unavailable */
-    }
-    failed(false)
-    set(next === undefined ? initial() : next)
-  }
-  return {
-    value,
-    put,
-    clear,
-    warning: warning ? (
-      <div role="alert" className="tl-alert">
-        设备存储不可用，未提交的输入无法在刷新后保留。
-      </div>
-    ) : null,
-  }
-}
 
 type SetupProps = Props & { rule?: Rule; existing?: Session }
 type DetailProps = Props & { session: Session }
@@ -173,6 +131,7 @@ function SetupForm({
   existing: s,
   rule: source,
   data,
+  ledgerVersion,
   save,
   open,
   setTemplates,
@@ -188,7 +147,7 @@ function SetupForm({
     minutes: String(s?.minutes ?? ''),
     store: false,
     details: edit,
-  }))
+  }), s || source ? ledgerVersion : undefined)
   const v = draft.value
   // Older drafts have only a rule snapshot, including the original text for the blinds.
   const base = edit ? s!.rule : v.rule
@@ -209,6 +168,7 @@ function SetupForm({
   const configured = !stakeError && r.rate && (custom || automatic(r)) ? autoRule(r) : r
   const saved = useRef(false)
   const [error, setError] = useState('')
+  if (draft.conflict) return draft.conflict
   const fail = (text: string) => {
     setError(text)
     notify(text)
@@ -265,7 +225,7 @@ function SetupForm({
       used: Date.now(),
     }
   }
-  function storeTemplate(overwrite: boolean) {
+  async function storeTemplate(overwrite: boolean) {
     const current = snapshot()
     if (!current) return
     const name = v.template.trim()
@@ -275,19 +235,20 @@ function SetupForm({
       return fail('已有同名模板，请换一个名称')
     if (overwrite && !confirm('更新「' + active?.name + '」的配置和常用名单？已开牌局不受影响。')) return
     const savedRule = { ...current, id, name }
-    setTemplates([savedRule, ...templates.filter((o) => o.id !== id)])
+    if (!(await setTemplates(
+      [savedRule, ...templates.filter((o) => o.id !== id)],
+      overwrite ? '已更新模板' : '已保存模板',
+    ))) return
     patch({ ...defaults(savedRule), me: v.me, store: false })
     setError('')
-    notify(overwrite ? '已更新模板' : '已保存模板')
   }
-  function dropTemplate() {
+  async function dropTemplate() {
     if (!active || !confirm('删除模板「' + active.name + '」？已开牌局和历史记录会保留。')) return
-    setTemplates(templates.filter((o) => o.id !== active.id))
+    if (!(await setTemplates(templates.filter((o) => o.id !== active.id), '已删除模板，本页配置仍可使用'))) return
     patch({ template: '', store: false, rule: { ...r, id: 'unknown', name: '未记录' } })
     setError('')
-    notify('已删除模板，本页配置仍可使用')
   }
-  function launch() {
+  async function launch() {
     if (saved.current) return
     if (!dateOK(v.date) || v.date > today()) return fail('请选择今天或更早的日期')
     if (v.minutes && (!integer(v.minutes) || Number(v.minutes) < 1 || Number(v.minutes) > 999999))
@@ -355,9 +316,7 @@ function SetupForm({
     const actionIssue = next.hands.map((h) => validateTimeline(h, next.rule)).find(Boolean)
     if (actionIssue) return fail('本局已有行动与新规则不符。' + actionIssue)
     saved.current = true
-    try {
-      save(next, edit ? '已更新牌局' : s ? '已补充为整桌记录' : '已开局')
-    } catch {
+    if (!(await save(next, edit ? '已更新牌局' : s ? '已补充为整桌记录' : '已开局'))) {
       saved.current = false
       return fail('牌局未保存，请核对输入和金额范围')
     }
@@ -661,8 +620,8 @@ export function Table(p: DetailProps) {
   return <TableView {...p} key={p.session.id} />
 }
 
-function TableView({ session: s, save, remove, start, hands, notify, data }: DetailProps) {
-  const draft = useDraft<TableDraft>('table:' + s.id, emptyTable)
+function TableView({ session: s, save, remove, start, hands, notify, data, ledgerVersion }: DetailProps) {
+  const draft = useDraft<TableDraft>('table:' + s.id, emptyTable, ledgerVersion)
   const { settle, tx, outs } = draft.value,
     players = s.players ?? []
   const [error, setError] = useState('')
@@ -671,6 +630,7 @@ function TableView({ session: s, save, remove, start, hands, notify, data }: Det
     setError(e)
   }
   const lock = useRef(false)
+  if (draft.conflict) return draft.conflict
   const pid = tx?.pid,
     selected = players.find((p) => p.id === pid)
   const total = ledgerTotals(players)
@@ -733,12 +693,10 @@ function TableView({ session: s, save, remove, start, hands, notify, data }: Det
     if (tx) draft.put({ ...draft.value, tx: { ...tx, ...part } })
     setError('')
   }
-  function commit(next: Session, message: string) {
+  async function commit(next: Session, message: string) {
     if (lock.current) return
     lock.current = true
-    try {
-      save(next, message)
-    } catch {
+    if (!(await save(next, message))) {
       lock.current = false
       return fail('账目未保存，请核对输入和金额范围')
     }
@@ -825,7 +783,7 @@ function TableView({ session: s, save, remove, start, hands, notify, data }: Det
     if (close && !checkDuplicate(next)) return
     commit(next, close ? '已核平并结束本场' : '已保存待核对账目')
   }
-  function mark(p: Player) {
+  async function mark(p: Player) {
     const id = s.me === p.id ? undefined : p.id
     const next = { ...s, me: id }
     if (s.closed) {
@@ -839,9 +797,7 @@ function TableView({ session: s, save, remove, start, hands, notify, data }: Det
         return
       if (!checkDuplicate(next)) return
     } else if (id && me && !confirm('将“我”从 ' + me.name + ' 改为 ' + p.name + '？')) return
-    try {
-      save(next, id ? '已标记为我' : '已取消标记')
-    } catch {
+    if (!(await save(next, id ? '已标记为我' : '已取消标记'))) {
       return fail('标记失败，请核对个人累计金额范围')
     }
   }
@@ -1309,14 +1265,15 @@ export function Hands(p: ReviewProps) {
   return <HandReview {...p} key={p.session.id} />
 }
 
-function HandReview({ session: s, save, notify, independent, replay }: ReviewProps) {
+function HandReview({ session: s, save, notify, independent, replay, ledgerVersion }: ReviewProps) {
   const names = s.players?.map((p) => p.name) ?? []
   const firstName = s.players?.find((p) => p.id === s.me)?.name ?? '我'
-  const draft = useDraft<HandDraft | null>(independent ? 'study-draft' : 'hand:' + s.id, () => null)
+  const draft = useDraft<HandDraft | null>(independent ? 'study-draft' : 'hand:' + s.id, () => null, ledgerVersion)
   const hand = draft.value
   const cap = independent && hand ? (hand.capped ? 12000 : 0) : s.rule.cap
   const [error, setError] = useState('')
   const lock = useRef(false)
+  if (draft.conflict) return draft.conflict
   const patch = (change: Partial<HandDraft>) => {
     if (hand) draft.put({ ...hand, ...change })
     setError('')
@@ -1360,7 +1317,7 @@ function HandReview({ session: s, save, notify, independent, replay }: ReviewPro
     top()
   }
   const checks = hand?.rows.map((row) => checkHand(chips(row), cap, row.last)) ?? []
-  function persistHand(play = false) {
+  async function persistHand(play = false) {
     if (!hand || lock.current) return
     const rows = hand.rows.map((r, i) => ({
       name: r.name.trim() || '玩家 ' + (i + 1),
@@ -1423,15 +1380,14 @@ function HandReview({ session: s, save, notify, independent, replay }: ReviewPro
       }
     }
     lock.current = true
-    try {
-      save(
-        {
-          ...s,
-          hands: hand.id ? s.hands.map((h) => (h.id === hand.id ? entry : h)) : [...s.hands, entry],
-        },
-        '已保存复盘',
-      )
-    } catch {
+    const ok = await save(
+      {
+        ...s,
+        hands: hand.id ? s.hands.map((h) => (h.id === hand.id ? entry : h)) : [...s.hands, entry],
+      },
+      '已保存复盘',
+    )
+    if (!ok) {
       lock.current = false
       return setError('手牌未保存，请核对输入')
     }

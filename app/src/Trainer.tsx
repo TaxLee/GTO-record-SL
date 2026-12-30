@@ -24,25 +24,17 @@ import {
   clearTraining,
   drill,
   nextDrill,
-  readTraining,
   topics,
-  trainingKey,
   type Drill,
   type Mode,
   type Training,
 } from './trainerEngine'
+import { trainerProgress, useStudyProgress } from './studyProgress'
 
 const icons = [Grid2X2, Calculator, ScanEye, SlidersHorizontal]
 const label = (mode: Mode) =>
   mode === 'retry' ? '错题重练' : mode === 'mixed' ? '综合训练' : topics[mode].title
 const rate = (hits: number, seen: number) => (seen ? Math.round((100 * hits) / seen) + '%' : '—')
-function load() {
-  try {
-    return readTraining(localStorage.getItem(trainingKey))
-  } catch {
-    return clearTraining()
-  }
-}
 
 function Deal({ q }: { q: Drill }) {
   return (
@@ -222,24 +214,27 @@ function Results({ state, home, start }: { state: Training; home: () => void; st
 }
 
 export function Trainer({ ev }: { ev?: () => void } = {}) {
-  const [state, setState] = useState(load)
+  const { state, save, notice, blocked, revision } = useStudyProgress(trainerProgress, '专项训练')
+  return (
+    <>
+      {notice}
+      <Practice key={revision} state={state} save={save} blocked={blocked} ev={ev} />
+    </>
+  )
+}
+function Practice({ state, save, blocked, ev }: {
+  state: Training
+  save: (next: Training) => boolean
+  blocked: boolean
+  ev?: () => void
+}) {
   const [active, setActive] = useState(false)
-  const [saveError, setSaveError] = useState(false)
   const top = useRef<HTMLDivElement>(null)
   const r = state.round
   const unfinished = r && r.index < r.items.length
   const seen = state.counts.reduce((sum, c) => sum + c.seen, 0)
   const hits = state.counts.reduce((sum, c) => sum + c.hits, 0)
   const remaining = state.missed.length
-  function save(next: Training) {
-    setState(next)
-    try {
-      localStorage.setItem(trainingKey, JSON.stringify(next))
-      setSaveError(false)
-    } catch {
-      setSaveError(true)
-    }
-  }
   function move(on: boolean) {
     setActive(on)
     // Keep the parent page header visible unless the training panel has scrolled away.
@@ -249,11 +244,10 @@ export function Trainer({ ev }: { ev?: () => void } = {}) {
   function start(mode: Mode) {
     if (unfinished && !window.confirm('开始新一轮将替换未完成的题目。已答成绩和错题仍然保留，继续吗？'))
       return
-    save(beginTraining(state, mode))
-    move(true)
+    if (save(beginTraining(state, mode))) move(true)
   }
   function answer(n: number) {
-    save(chooseAnswer(state, n))
+    if (!save(chooseAnswer(state, n))) return
     window.requestAnimationFrame?.(() =>
       top.current?.querySelector('.tr-next')?.scrollIntoView?.({ block: 'nearest' }),
     )
@@ -325,8 +319,7 @@ export function Trainer({ ev }: { ev?: () => void } = {}) {
             <button
               className="primary tr-next"
               onClick={() => {
-                save(nextDrill(state))
-                move(true)
+                if (save(nextDrill(state))) move(true)
               }}
             >
               {index === items.length - 1 ? '查看本轮结果' : '下一题'}
@@ -438,12 +431,7 @@ export function Trainer({ ev }: { ev?: () => void } = {}) {
     )
   }
   return (
-    <div ref={top} className="stack tr-root">
-      {saveError && (
-        <small role="alert" className="neg">
-          无法保存到本机，离开本页可能丢失进度。
-        </small>
-      )}
+    <div ref={top} className="stack tr-root" inert={blocked}>
       {active && r ? (
         unfinished ? (
           question(r)

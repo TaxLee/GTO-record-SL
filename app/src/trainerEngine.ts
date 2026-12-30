@@ -498,37 +498,36 @@ export function clearTraining(): Training {
   return { counts: topics.map(() => ({ seen: 0, hits: 0 })), missed: [] }
 }
 export function readTraining(raw: string | null): Training {
+  const state = clearTraining()
   try {
     const t: Training = JSON.parse(raw || 'null')
-    if (
-      !t ||
-      !Array.isArray(t.counts) ||
-      t.counts.length !== topics.length ||
-      !t.counts.every((c) => bounded(c.seen, Number.MAX_SAFE_INTEGER) && bounded(c.hits, c.seen + 1)) ||
-      !Array.isArray(t.missed) ||
-      t.missed.length > 100 ||
-      !t.missed.every(validKey)
-    )
-      return clearTraining()
+    if (!t) return state
+    if (Array.isArray(t.counts)) {
+      for (const i of topics.keys()) {
+        const c = t.counts[i]
+        if (c && bounded(c.seen, Number.MAX_SAFE_INTEGER) && bounded(c.hits, c.seen + 1))
+          state.counts[i] = { seen: c.seen, hits: c.hits }
+      }
+    }
+    if (Array.isArray(t.missed)) state.missed = t.missed.filter(validKey).slice(-100)
     const r = t.round
     if (
-      r !== undefined &&
-      (!(r.mode === 'retry' || r.mode === 'mixed' || bounded(r.mode, topics.length)) ||
-        !Array.isArray(r.items) ||
-        !r.items.length ||
-        r.items.length > 8 ||
-        !Array.isArray(r.choices) ||
-        !bounded(r.index, r.items.length + 1) ||
-        r.choices.length < r.index ||
-        r.choices.length > Math.min(r.index + 1, r.items.length) ||
-        !r.items.every(validKey) ||
-        !r.choices.every((n, i) => bounded(n, drill(r.items[i]).options.length)))
-    )
-      return clearTraining()
-    return t
+      r &&
+      (r.mode === 'retry' || r.mode === 'mixed' || bounded(r.mode, topics.length)) &&
+      Array.isArray(r.items) &&
+      r.items.length > 0 &&
+      r.items.length <= 8 &&
+      Array.isArray(r.choices) &&
+      bounded(r.index, r.items.length + 1) &&
+      r.choices.length >= r.index &&
+      r.choices.length <= Math.min(r.index + 1, r.items.length) &&
+      r.items.every(validKey) &&
+      r.choices.every((n, i) => bounded(n, drill(r.items[i]).options.length))
+    ) state.round = r
   } catch {
-    return clearTraining()
+    // Keep any independently validated history if the round is unreadable.
   }
+  return state
 }
 
 export function beginTraining(state: Training, mode: Mode, rng = Math.random): Training {

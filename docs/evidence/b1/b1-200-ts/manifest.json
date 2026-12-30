@@ -1,0 +1,303 @@
+{
+  "format": "pocket.b1.v1",
+  "commit": "f81101994b740272ce1638b88f7b61246e500419",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "threads": 4,
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "depth": 200,
+  "engine": "ts",
+  "versions": [
+    "absl-py==2.5.1",
+    "attrs==26.1.0",
+    "eval7==0.1.11",
+    "future==1.0.0",
+    "ml_collections==1.1.0",
+    "numpy==2.3.5",
+    "open-spiel==2.0.2",
+    "pyparsing==3.3.4",
+    "PyYAML==6.0.5",
+    "scipy==1.17.0",
+    "treys==0.1.8"
+  ],
+  "checkpointPlan": {
+    "ts": [
+      150,
+      300,
+      450,
+      600,
+      800
+    ],
+    "os": [
+      200,
+      400,
+      600,
+      800,
+      1000,
+      1200
+    ]
+  },
+  "selected": [
+    450,
+    600,
+    800
+  ],
+  "parents": {
+    "ts": "ts800",
+    "os": "os1200"
+  },
+  "average": "own-reach * t^2",
+  "solverBaseline": "6b405e13ecf403dc54937ab8051fce100abf195969297be7f852dea5bc1fef7f",
+  "flags": [
+    "-O3",
+    "-std=c++17",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-ffp-contract=off",
+    "-fopenmp"
+  ],
+  "evaluatorFlags": [
+    "-O3",
+    "-std=c++17",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-ffp-contract=off",
+    "-fopenmp"
+  ],
+  "timings": {
+    "prepare": {
+      "seconds": 1.2802,
+      "peakKiB": 62140
+    },
+    "compile": {
+      "seconds": 3.6271,
+      "peakKiB": 147372
+    },
+    "compileEV": {
+      "seconds": 1.2883,
+      "peakKiB": 141456
+    },
+    "small": {
+      "seconds": 0.0986,
+      "peakKiB": 44556
+    },
+    "smallEV": {
+      "seconds": 0.1143,
+      "peakKiB": 15656
+    },
+    "solve": {
+      "seconds": 316.2489,
+      "peakKiB": 1911184
+    },
+    "evaluate150": {
+      "seconds": 2.0285,
+      "peakKiB": 664384
+    },
+    "evaluate300": {
+      "seconds": 2.0277,
+      "peakKiB": 664384
+    },
+    "evaluate450": {
+      "seconds": 2.0291,
+      "peakKiB": 664392
+    },
+    "evaluate600": {
+      "seconds": 2.025,
+      "peakKiB": 664352
+    },
+    "evaluate800": {
+      "seconds": 2.0382,
+      "peakKiB": 664388
+    },
+    "inspect": {
+      "seconds": 0.2852,
+      "peakKiB": 94532
+    },
+    "frozen": {
+      "seconds": 13.2551,
+      "peakKiB": 700448
+    }
+  },
+  "profiles": {
+    "ts150": {
+      "ip": 43.159792624554846,
+      "lower": 42.60314047355739,
+      "upper": 43.5722335109416,
+      "nash": 0.9690930373842106,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.1343284824479488,
+          0.1144018409787448,
+          0.16371056295957093
+        ],
+        [
+          0.3003991217186526,
+          0.09706969994223157,
+          0.1591833293360313
+        ]
+      ],
+      "ratio": 0.010767700415380117,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "984efc57975368cd693b3357f7b2dca149691978d6f546e384208bde83cdd1e5",
+        ".txt": "48f770f8a357a2f73c7fa3ea812d8902189cbc2f766b91de879afff20db5965c",
+        ".rows": "865d9f8970c89f2ad87e4e5eb374b10ef570baeb12c9324e96f3f28fec2408d3"
+      },
+      "rowBytes": 22590960
+    },
+    "ts300": {
+      "ip": 43.15262486191644,
+      "lower": 42.99896987042042,
+      "upper": 43.305434945557195,
+      "nash": 0.30646507513677723,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.06404109916061075,
+          0.03515020188105606,
+          0.05361878259903331
+        ],
+        [
+          0.07676206770581753,
+          0.028688394526457,
+          0.04820452926360363
+        ]
+      ],
+      "ratio": 0.003405167501519747,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "c1e209c81e3381a1b6560f0261db67fbbeca78f937d7a0e84b0d36b25b11094c",
+        ".txt": "b3be4c1f5f3be3997c35de2252dc392ac574e20274f0fe275180c55809c534aa",
+        ".rows": "44dd5055871cb1a3855d88fd3baa122d09e3eab528d8f1310f44ab19d3d232d4"
+      },
+      "rowBytes": 22590960
+    },
+    "ts450": {
+      "ip": 43.15727501243351,
+      "lower": 43.072144029216695,
+      "upper": 43.271964597816016,
+      "nash": 0.19982056859932218,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.05950508490863701,
+          0.022158263034985998,
+          0.03302623743880664
+        ],
+        [
+          0.042404886123661896,
+          0.01520102773002811,
+          0.027525069362906673
+        ]
+      ],
+      "ratio": 0.0022202285399924686,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "0a0710a03ceb6044977dafe061a2afa96cecf1f9dab8625d02c65007005ce72c",
+        ".txt": "ffa8dbe40886477167bf9f81c972ad001d78bed4749b470c354dc43548ffa51e",
+        ".rows": "c54dfe15369f9af81b41f1cef2893bc17cdc6a98d4b3bd2664ac9c7b671e4c1e"
+      },
+      "rowBytes": 22590960
+    },
+    "ts600": {
+      "ip": 43.158828237006624,
+      "lower": 43.104700035140006,
+      "upper": 43.23074240057614,
+      "nash": 0.12604236543614045,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.03885659017259124,
+          0.012881709323472747,
+          0.020175864073381403
+        ],
+        [
+          0.02900935492249401,
+          0.008809077469781332,
+          0.01630976947410469
+        ]
+      ],
+      "ratio": 0.0014004707270682273,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "374a4fe5d7845878f5f99f602e5c8d0b393f871d5583032643fedfbd76d86495",
+        ".txt": "e69c50f2b9012a765db770e4f3c0fef95d55f432fe36b1b2aa286acca88161cd",
+        ".rows": "bf9ce44364057e81938dd363427a4c90ce0fea2ac275839050616ba1e64a1352"
+      },
+      "rowBytes": 22590960
+    },
+    "ts800": {
+      "ip": 43.16038976762018,
+      "lower": 43.13088357594075,
+      "upper": 43.197512422651,
+      "nash": 0.06662884671025315,
+      "mass": 6058.864400000603,
+      "gains": [
+        [
+          0.016276678020731104,
+          0.008171555860297025,
+          0.012674421149764893
+        ],
+        [
+          0.015057443306151275,
+          0.005395429931542604,
+          0.009053318441574955
+        ]
+      ],
+      "ratio": 0.0007403205190028128,
+      "passesGlobalOnly": true,
+      "digests": {
+        ".bin": "ab4c4a1717ed231ddf4319411099a8908d6629db1817f9f77deba80a2a9ea8cc",
+        ".txt": "1b1c88710e247b5ba2cdc80767011954e167023b75075539a4e7f094c7d59c89",
+        ".rows": "2649d3cbeeef7b9c8c375ef72cf32f6c0b8e6d1cb2271868bcff106f1c7df924"
+      },
+      "rowBytes": 22590960
+    }
+  },
+  "status": "evaluated",
+  "inputs": {
+    "case.json": "a81988421f374385bb571ae30d2a1b3b03a8dafc2399c49590f487c9db810e25",
+    "meta.json": "fd595ccb0e32c21ac0020340ea182747a669e6e9fdacc0885334f43c81c257fa",
+    "public.bin": "fad9f8ebae9f32c331ce9e51534bbaae2c9970065cc11c76bdb2d1d49d018ad7",
+    "map.npz": "0a7b327e80a787d9c0dad8d7f2ff8208cd9ec632a43d670b1b6d732c37f3ba10"
+  },
+  "policyBytes": 639042320,
+  "availableBytes": 90438946816,
+  "binaries": {
+    "solve": "79027289a07e95714417a28c65fd24b732c90013169cd7f5b89cdf34512aa046",
+    "ev": "858b9a60d70409e492863e420a1f327dbb254a02d1d8d394f30dff09f274ae8b"
+  },
+  "small4": {
+    "ip": -64.80899488858567,
+    "lower": -454.07763962629167,
+    "upper": 60.78127679407511,
+    "nash": 514.8589164203668,
+    "mass": 0.8211,
+    "gains": [
+      [
+        57.30978386051599,
+        54.00192554064928,
+        14.27856228149876
+      ],
+      [
+        300.3168979986431,
+        45.89533663374599,
+        43.05641010531554
+      ]
+    ],
+    "ratio": 5.720654626892964,
+    "passesGlobalOnly": false
+  },
+  "files": {
+    "ts300.txt": "b3be4c1f5f3be3997c35de2252dc392ac574e20274f0fe275180c55809c534aa",
+    "ts450.txt": "ffa8dbe40886477167bf9f81c972ad001d78bed4749b470c354dc43548ffa51e",
+    "ts600.txt": "e69c50f2b9012a765db770e4f3c0fef95d55f432fe36b1b2aa286acca88161cd",
+    "ts800.txt": "1b1c88710e247b5ba2cdc80767011954e167023b75075539a4e7f094c7d59c89",
+    "ts450.json": "1b6f9b838f2e6672fce6579587cbf60005a6479fdebfc55e8addcdf4ac390a8f",
+    "ts600.json": "ab1e729b65f95713b62c23ea4c47290f06f42d8acd42a6e25e1f5f1ce5d7573d",
+    "ts800.json": "1f5a65d36f766bd00cc2f99b80695e4d26da199de4f35538757daf31323fcfce",
+    "ts150.txt": "48f770f8a357a2f73c7fa3ea812d8902189cbc2f766b91de879afff20db5965c",
+    "agreement.json": "12dabf50c9edcb47f9a12c5ac4ff7a01ab46e10ce7d3ce29744f41c531c2efef"
+  }
+}

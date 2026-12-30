@@ -1,8 +1,14 @@
-# Pocket 1.7.1
+# Pocket 1.8.0-alpha.2 · 本地开发版
 
 **作者**　[Shuijin Li (@TaxLee)](https://github.com/TaxLee) · [shuijinli@outlook.com](mailto:shuijinli@outlook.com)
 
 [Netlify](https://gto-record-sl.netlify.app/) · [GitHub Pages](https://taxlee.github.io/GTO-record-SL/) · [开发与发布](../README.md#复验与发布)
+
+## 保存与恢复
+
+- 看到“已保存”后，记录已写入本机账本。如果另一窗口已更新账本，当前窗口会停止写入。先点“导出当前内容”保留 `Pocket-recovery.json`，重新打开后在“数据与设置”预览导入，仔细核对同 ID 冲突。恢复文件包含该窗口的整份候选账本。
+- 移动端速记保存成功后才收起。有历史草稿会自动展开。如果存储空间不足或另一窗口改动了同一草稿，按页面提示核对并保存，避免刷新丢失仅存在本页的输入。
+- 练习出现进度冲突时可载入最新进度。若本页仍有未保存进度，先导出留存。练习导出仅供核对，目前无法自动导入。历史 200 BB 主树仍只供观察。详见[本地复验记录](../docs/PLAN-v1.8.md#本地移植验收)。
 
 ## 顶部导航与主题
 

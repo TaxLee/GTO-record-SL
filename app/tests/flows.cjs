@@ -8,98 +8,8 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { setTimeout: delay } = require('node:timers/promises')
-const { JSDOM, VirtualConsole } = require('jsdom')
 const { IDBFactory } = require('fake-indexeddb')
-const dist = path.resolve(__dirname, '../dist')
-const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-const bundle = fs.readFileSync(path.join(dist, html.match(/src="([^"]+\.js)"/)[1]), 'utf8')
-
-async function openApp(t, factory = new IDBFactory(), draft = {}, media = {}) {
-  const errors = [],
-    dialogs = []
-  const vc = new VirtualConsole()
-  vc.on('jsdomError', (error) => errors.push(error.cause || error))
-  vc.on('error', (...msg) => errors.push(msg.join(' ')))
-  const { window: w } = new JSDOM(html, {
-    url: 'https://pocket.test/',
-    runScripts: 'outside-only',
-    pretendToBeVisual: true,
-    virtualConsole: vc,
-  })
-  Object.assign(w, {
-    indexedDB: factory,
-    scrollTo() {},
-    structuredClone,
-    confirm(msg) {
-      dialogs.push(msg)
-      return true
-    },
-  })
-  for (const [k, v] of Object.entries(draft)) w.localStorage.setItem(k, v)
-  const appearance = new w.EventTarget()
-  appearance.matches = !!media.dark
-  const motion = new w.EventTarget()
-  motion.matches = !!media.reduce
-  const compact = new w.EventTarget()
-  compact.matches = !!media.compact
-  w.matchMedia = (q) => q.includes('color-scheme') ? appearance : q.includes('reduced-motion') ? motion : compact
-  const boot = w.document.querySelector('head script:not([src])')
-  if (boot) w.eval(boot.textContent)
-  const initialTheme = w.document.documentElement.dataset.theme
-  const all = (css) => [...w.document.querySelectorAll(css)].filter((el) => !el.closest('[hidden]'))
-  const one = (css, i = 0) => {
-    const el = all(css)[i]
-    assert.ok(el, 'Missing ' + css + ' on ' + all('main')[0]?.textContent)
-    return el
-  }
-  const text = () => one('main').textContent
-  const btn = (label) => {
-    const el = all('button').find((b) =>
-      label instanceof RegExp
-        ? label.test(b.textContent)
-        : b.textContent.trim() === label || b.getAttribute('aria-label') === label,
-    )
-    assert.ok(el, 'Missing ' + label + ' on ' + text())
-    return el
-  }
-  async function tick() {
-    await delay(30)
-    if (errors.length) throw errors[0]
-    assert.equal(all('.fail').length, 0, 'IndexedDB transaction failed')
-  }
-  async function click(label) {
-    const el = typeof label === 'object' && label.nodeType ? label : btn(label)
-    assert.ok(!el.disabled, 'Disabled control ' + el.textContent)
-    el.click()
-    await tick()
-  }
-  async function input(css, value, index) {
-    const el = one(css, index)
-    const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set
-    setter.call(el, String(value))
-    el.dispatchEvent(new w.Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }))
-    await tick()
-  }
-  async function data() {
-    const request = (r) =>
-      new Promise((resolve, reject) => {
-        r.onsuccess = () => resolve(r.result)
-        r.onerror = () => reject(r.error)
-      })
-    const db = await request(factory.open('pocket-log', 1))
-    const snapshot = await request(db.transaction('ledger').objectStore('ledger').get('main'))
-    db.close()
-    return snapshot?.data || { sessions: [], templates: [] }
-  }
-  t.after(() => {
-    w.close()
-    assert.deepEqual(errors, [])
-  })
-  w.eval(bundle)
-  for (let i = 0; i < 100 && !all('.quick').length; i++) await tick()
-  one('.quick')
-  return { one, all, input, text, btn, click, data, dialogs, w, tick, appearance, initialTheme }
-}
+const { dist, openApp } = require('./open-app.cjs')
 
 test('个人金额草稿恢复、输赢统计、历史更正、撤销和重新读取 IndexedDB', async (t) => {
   const db = new IDBFactory()
@@ -926,8 +836,248 @@ test('1.7 深度切换、三类指标、证据查看、按街作答与观察隔�
   assert.deepEqual((await a.data()).sessions,[])
 })
 
+async function previewLedger(app, data, version = 3) {
+  const field = app.one('input[type="file"]')
+  const file = JSON.stringify({ format: 'pocket-log', data, version })
+  Object.defineProperty(field, 'files', { configurable: true, value: [new File([file], 'ledger.json')] })
+  field.dispatchEvent(new app.w.Event('change', { bubbles: true }))
+  await app.tick()
+}
+
+test('账本安全 · 两窗同读，保存未提交时不得撤销，冲突后保留草稿和恢复副本', async (t) => {
+  const db = new IDBFactory()
+  const a = await openApp(t, db)
+  const b = await openApp(t, db)
+  await a.input('[aria-label="输赢金额"]', '10')
+  await a.click('保存记录')
+  await b.input('[aria-label="输赢金额"]', '20')
+  b.btn('保存记录').click()
+  await Promise.resolve()
+  const earlyUndo = b.all('.toast button').find(el => el.textContent === '撤销')
+  earlyUndo?.click()
+  await delay(70)
+  const after = await openApp(t, db)
+  assert.deepEqual((await after.data()).sessions.map(s => s.quick), [1000])
+  assert.equal(earlyUndo, undefined)
+  assert.ok(b.one('.fail'))
+  assert.equal(JSON.parse(b.w.localStorage.getItem('pocket:v1:quick:new')).value, '20')
+  let recovery
+  b.w.Blob = Blob
+  b.w.URL.createObjectURL = (blob) => { recovery = blob; return 'blob:pocket.test/recovery' }
+  b.w.HTMLAnchorElement.prototype.click = () => {}
+  b.btn('导出当前内容').click()
+  assert.deepEqual(JSON.parse(await recovery.text()).data.sessions.map(s => s.quick), [2000])
+})
+
+for (const failure of ['abort', 'quota']) {
+  test('账本安全 · ' + failure + ' 后刷新可恢复输入，账本和撤销不前移', async (t) => {
+    const db = new IDBFactory()
+    const mobile = { compact: true }
+    const a = await openApp(t, db, {}, undefined, mobile)
+    await a.click('快速记账')
+    await a.input('[aria-label="输赢金额"]', '7.25')
+    const { IDBObjectStore } = require('fake-indexeddb')
+    const method = t.mock.method(IDBObjectStore.prototype, 'put', function () {
+      if (failure === 'quota') throw new DOMException('空间不足', 'QuotaExceededError')
+      this.transaction.abort()
+    })
+    a.btn('保存记录').click()
+    await delay(70)
+    method.mock.restore()
+    assert.ok(a.one('.fail'))
+    assert.equal(a.all('.toast button').length, 0)
+    assert.equal(a.one('.home').dataset.quick, 'true')
+    const fresh = await openApp(t, db, { ...a.w.localStorage }, undefined, mobile)
+    assert.equal(fresh.one('.home').dataset.quick, 'true')
+    assert.equal(fresh.one('[aria-label="输赢金额"]').value, '7.25')
+    assert.equal((await fresh.data()).sessions.length, 0)
+    await fresh.click('保存记录')
+    assert.equal((await fresh.data()).sessions[0].quick, 725)
+    assert.equal(fresh.one('.home').dataset.quick, 'false')
+    assert.equal(fresh.w.localStorage.getItem('pocket:v1:quick:new'), null)
+    await fresh.click('撤销')
+    assert.equal((await fresh.data()).sessions.length, 0)
+  })
+}
+
+for (const dirty of [false, true]) {
+  test('账本安全 · 覆盖同 ID 备份时' + (dirty ? '保留草稿并提示冲突' : '重载旧表单'), async (t) => {
+    const a = await openApp(t)
+    await a.input('[aria-label="输赢金额"]', '10')
+    await a.click('保存记录')
+    await a.click(a.one('.ledgerRows button'))
+    await a.click('修改')
+    if (dirty) await a.input('[aria-label="输赢金额"]', '15')
+    await a.click('数据与设置')
+    const backup = await a.data()
+    const row = backup.sessions[0]
+    row.quick = 2000
+    await previewLedger(a, backup)
+    await a.input('select[aria-label="冲突处理"]', 1)
+    await a.click('确认导入')
+    await a.click('返回')
+    if (dirty) {
+      assert.match(a.text(), /草稿.*核对/)
+      assert.equal(JSON.parse(a.w.localStorage.getItem('pocket:v1:quick:' + row.id)).value, '15')
+      await a.click('放弃草稿，载入最新记录')
+    }
+    assert.equal(a.one('[aria-label="输赢金额"]').value, '20')
+    await a.click('保存修改')
+    assert.equal((await a.data()).sessions[0].quick, 2000)
+  })
+}
+
+test('账本安全 · 旧文件超限盲注可预览和修复，保留原始记录', async (t) => {
+  const a = await openApp(t)
+  const rule = { id: 'r', name: '旧规则', rate: 100, cap: 12000, sb: 5000, bb: 12500 }
+  const row = { id: 's', date: '2024-01-01', created: 1, title: '', note: '', hands: [], quick: 10, rule }
+  await a.click('数据与设置')
+  await previewLedger(a, { sessions: [row], templates: [rule] }, 2)
+  assert.match(a.one('.importPreview').textContent, /大盲超过.*上限/)
+  await a.click('确认导入')
+  assert.deepEqual((await a.data()).sessions[0].rule, rule)
+  await a.click('返回')
+  assert.match(a.text(), /大盲超过.*上限/)
+  await a.click(a.one('.ledgerRows button'))
+  await a.click('修改')
+  await a.click('保存修改')
+  assert.equal((await a.data()).sessions[0].rule.bb, 12500)
+  await a.input('[aria-label="大盲"]', '12000')
+  await a.click('保存修改')
+  assert.equal((await a.data()).sessions[0].rule.bb, 12000)
+})
+
+test('账本安全 · localStorage 被禁用时首页可降级，仍能保存并导出账本', async (t) => {
+  const a = await openApp(t)
+  await a.click('历史')
+  Object.defineProperty(a.w, 'localStorage', {
+    get() { throw new a.w.DOMException('blocked', 'SecurityError') },
+  })
+  await a.click('记账')
+  assert.match(a.text(), /草稿.*偏好/)
+  await a.input('[aria-label="输赢金额"]', '12')
+  await a.click('保存记录')
+  assert.equal((await a.data()).sessions[0].quick, 1200)
+  await a.click('数据与设置')
+  assert.ok(a.btn(/导出完整备份/))
+})
+
+test('账本安全 · 速记和整桌保存时不清除另一窗口较新的草稿', async (t) => {
+  const a = await openApp(t)
+  const storage = a.w.localStorage
+  const quick = 'pocket:v1:quick:new'
+  await a.input('[aria-label="输赢金额"]', '21')
+  const other = JSON.stringify({ ...JSON.parse(storage.getItem(quick)), value: '31' })
+  storage.setItem(quick, other)
+  await a.input('[aria-label="输赢金额"]', '22')
+  await a.click('保存记录')
+  assert.equal(storage.getItem(quick), other)
+  assert.equal((await a.data()).sessions[0].quick, 2200)
+  await a.click('新开一局')
+  await a.input('[aria-label="添加玩家"]', '甲,乙')
+  await a.click('添加')
+  await a.click('确认开局')
+  await a.click(a.one('.tl-name'))
+  await a.input('.tl-amount', 100)
+  const key = 'pocket:v1:table:' + (await a.data()).sessions[0].id
+  const draft = JSON.parse(storage.getItem(key))
+  draft.tx.amount = '300'
+  storage.setItem(key, JSON.stringify(draft))
+  await a.click('确认首次买入')
+  assert.equal(JSON.parse(storage.getItem(key)).tx.amount, '300')
+  assert.equal((await a.data()).sessions[0].players[0].buys[0].chips, 100)
+})
+
+test('账本安全 · 撤销备份覆盖后仍需加载正确的编辑金额', async (t) => {
+  const a = await openApp(t)
+  await a.input('[aria-label="输赢金额"]', '10')
+  await a.click('保存记录')
+  await a.click(a.one('.ledgerRows button'))
+  await a.click('修改')
+  await a.click('数据与设置')
+  const backup = await a.data()
+  backup.sessions[0].quick = 2000
+  await previewLedger(a, backup)
+  await a.input('select[aria-label="冲突处理"]', 1)
+  await a.click('确认导入')
+  await a.click('撤销')
+  await a.click('返回')
+  assert.equal(a.one('[aria-label="输赢金额"]').value, '10')
+  assert.equal((await a.data()).sessions[0].quick, 1000)
+})
+
+test('内存草稿 · 第二窗更新后第一窗不再输入，切页、刷新仍检测冲突，设置和导出不拦截', async (t) => {
+  const db = new IDBFactory()
+  const a = await openApp(t, db)
+  const field = '[aria-label="输赢金额"]'
+  await a.input(field, '21')
+  const b = await openApp(t, db, {}, (w) => {
+    Object.defineProperty(w, 'localStorage', { value: a.w.localStorage })
+  })
+  assert.equal(b.one(field).value, '21')
+  await b.input(field, '31')
+  const prompts = []
+  a.w.confirm = msg => { prompts.push(msg); return false }
+  await a.click('数据与设置')
+  let exported
+  a.w.URL.createObjectURL = blob => { exported = blob; return 'blob:pocket.test/ledger' }
+  a.w.HTMLAnchorElement.prototype.click = () => {}
+  await a.click(/导出完整备份/)
+  assert.ok(exported)
+  await a.click('返回')
+  await a.click('记账')
+  assert.deepEqual(prompts, [])
+  await a.click('历史')
+  assert.equal(prompts.length, 1)
+  assert.match(prompts[0], /草稿/)
+  assert.equal(a.one(field).value, '21')
+  assert.equal(a.w.dispatchEvent(new a.w.Event('beforeunload', { cancelable: true })), false)
+  a.w.confirm = () => true
+  await a.click('历史')
+  await a.click('记账')
+  assert.equal(a.one(field).value, '31')
+})
+
+test('内存草稿 · 本地存储受限时返回、导入和撤销可取消，保存成功不再拦截', async (t) => {
+  const a = await openApp(t)
+  const field = '[aria-label="输赢金额"]'
+  await a.input(field, '10')
+  await a.click('保存记录')
+  await a.click(a.one('.ledgerRows button'))
+  await a.click('修改')
+  Object.defineProperty(a.w, 'localStorage', {
+    get() { throw new a.w.DOMException('blocked', 'SecurityError') },
+  })
+  await a.input(field, '15')
+  const prompts = []
+  a.w.confirm = msg => { prompts.push(msg); return false }
+  await a.click('返回')
+  assert.equal(prompts.length, 1)
+  assert.equal(a.one(field).value, '15')
+  await a.click('撤销')
+  assert.equal(prompts.length, 2)
+  assert.equal((await a.data()).sessions[0].quick, 1000)
+  await a.click('数据与设置')
+  const data = await a.data()
+  await previewLedger(a, data)
+  await a.click('确认导入')
+  assert.equal(prompts.length, 2)
+  data.sessions[0].quick = 2000
+  await previewLedger(a, data)
+  await a.input('select[aria-label="冲突处理"]', 1)
+  await a.click('确认导入')
+  assert.equal(prompts.length, 3)
+  assert.equal((await a.data()).sessions[0].quick, 1000)
+  await a.click('返回')
+  assert.equal(a.one(field).value, '15')
+  await a.click('保存修改')
+  assert.equal((await a.data()).sessions[0].quick, 1500)
+  await a.click('历史')
+  assert.equal(prompts.length, 3)
+})
+
 test('1.7.1 五个页签共享滑动指示条，设置返回保持选中页，草稿不丢失', async (t) => {
-  const a = await openApp(t, undefined, {}, { compact: true })
+  const a = await openApp(t, undefined, {}, undefined, { compact: true })
   assert.deepEqual(
     a.all('.mast nav button').map((x) => x.textContent.trim()),
     ['记账', '历史', '复盘', '统计', '学习'],
@@ -988,7 +1138,7 @@ test('1.7.1 四套皮肤、实时系统切换、重新打开与跨标签同步',
   a.appearance.dispatchEvent(new a.w.Event('change'))
   await a.tick()
   assert.equal(root.dataset.theme, 'sand')
-  const b = await openApp(t, undefined, Object.fromEntries(Object.entries(a.w.localStorage)), { dark: true })
+  const b = await openApp(t, undefined, Object.fromEntries(Object.entries(a.w.localStorage)), undefined, { dark: true })
   assert.equal(b.initialTheme, 'sand')
   assert.equal(b.w.document.documentElement.dataset.theme, 'sand')
   await a.click('跟随系统')
@@ -1005,7 +1155,7 @@ test('1.7.1 四套皮肤、实时系统切换、重新打开与跨标签同步',
 })
 
 test('1.7.1 减弱动态效果、损坏的存储与数据隐私', async (t) => {
-  const a = await openApp(t, undefined, { 'pocket:appearance:1': 'oops' }, { dark: true, reduce: true })
+  const a = await openApp(t, undefined, { 'pocket:appearance:1': 'oops' }, undefined, { dark: true, reduce: true })
   const root = a.w.document.documentElement
   assert.equal(a.initialTheme, 'blue')
   await a.click('数据与设置')

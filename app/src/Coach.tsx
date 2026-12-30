@@ -1,20 +1,13 @@
-import { restore as readEV, summarize as summarizeEV, storageKey as evKey } from './evPractice'
+import { summarize as summarizeEV } from './evPractice'
+import { evProgress } from './evProgress'
 import { LocalTutor } from './LocalTutor'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { BookOpen, Check, ClipboardCopy, Search, MessagesSquare } from 'lucide-react'
 import { matchTopic, reviewDecisions, studyPlan } from './coachEngine'
-import { academyKey, readAcademy } from './academyEngine'
-import { readTraining, trainingKey } from './trainerEngine'
+import { academyProgress, trainerProgress, useStudyProgress } from './studyProgress'
 import { exampleHand, exampleRule } from './examples'
 import { download } from './storage'
 import type { Data, Session, Hand } from './model'
-function local(k: string) {
-  try {
-    return localStorage.getItem(k)
-  } catch {
-    return null
-  }
-}
 type Props = { data: Data; go: (n: number, q?: string) => void; replay: (h: Hand, s?: Session) => void }
 export function Coach({ data, go, replay }: Props) {
   const [mode, tab] = useState(0),
@@ -30,13 +23,15 @@ export function Coach({ data, go, replay }: Props) {
   ].filter((v) => v.h.timeline?.actions.length)
   const { h, s } = hands[ix] ?? hands[0],
     rule = ix === 0 ? exampleRule : { ...(s?.rule ?? exampleRule), ...h.study }
-  const training = readTraining(local(trainingKey)),
-    plan = studyPlan(readAcademy(local(academyKey)), training),
+  const academy = useStudyProgress(academyProgress, '进阶课'),
+    training = useStudyProgress(trainerProgress, '专项训练'),
+    practice = useStudyProgress(evProgress),
+    plan = studyPlan(academy.state, training.state),
     next = plan.next
   const steps = reviewDecisions(h, rule),
     scene = steps[step] ?? steps.at(-1)
   const matches = matchTopic(query)
-  const ev = summarizeEV(readEV(local(evKey)).log)
+  const ev = useMemo(() => summarizeEV(practice.state.log), [practice.state.log])
   const evLine = ev.count
     ? 'EV 实战近期 ' +
       ev.count +
@@ -48,6 +43,7 @@ export function Coach({ data, go, replay }: Props) {
       ev.redo.length +
       ' 题。'
     : 'EV 实战尚未有计分记录。'
+  const reportUnavailable = mode === 0 && (academy.error || training.error || practice.error)
   const report = [
     'Pocket 1.7 · 本机学习报告',
     evLine,
@@ -140,7 +136,14 @@ export function Coach({ data, go, replay }: Props) {
           </button>
         ))}
       </div>
-      {mode === 0 && (
+      {reportUnavailable && (
+        <>
+          {academy.notice}
+          {training.notice}
+          {practice.notice}
+        </>
+      )}
+      {mode === 0 && !reportUnavailable && (
         <>
           <section className="card stack">
             <h3>EV 实战</h3>
@@ -342,8 +345,8 @@ export function Coach({ data, go, replay }: Props) {
           <small>本机按关键词和字词组合检索课程，结果仅限教材中的例题。</small>
         </section>
       )}
-      {aiContext && <LocalTutor key={aiContext} context={aiContext} />}
-      {(mode !== 1 || scene) && (
+      {aiContext && !reportUnavailable && <LocalTutor key={aiContext} context={aiContext} />}
+      {!reportUnavailable && (mode !== 1 || scene) && (
         <details className="card" key={mode}>
           <summary>
             <MessagesSquare size={16} /> 用 ChatGPT 深入讨论

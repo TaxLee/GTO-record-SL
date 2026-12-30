@@ -98,6 +98,15 @@ export function markAcademy(state: AcademyState, choice: number): AcademyState {
   const mark = { seen: (prev?.seen ?? 0) + 1, hits: (prev?.hits ?? 0) + Number(correct), correct }
   return { answers: { ...state.answers, [q.id]: mark }, round: { ...r, choices: [...r.choices, choice] } }
 }
+// The coach owns only the temporary question. The active course, including
+// an answered question awaiting feedback, stays in the v1 progress record.
+export function answerCoach(state: AcademyState, round: Round, choice: number) {
+  if (!round.retry || round.ids.length !== 1 || round.cursor !== 0) return
+  const attempt = { answers: state.answers, round }
+  const next = markAcademy(attempt, choice)
+  if (next === attempt) return
+  return { progress: { ...state, answers: next.answers }, round: next.round! }
+}
 export function advanceAcademy(state: AcademyState): AcademyState {
   const r = state.round
   if (!r || r.choices.length <= r.cursor) return state

@@ -2,7 +2,7 @@ import { scrollPageTop } from './viewport'
 import { Depth17 } from './Depth17'
 import { Full16 } from './Full16'
 import { parseScenario, geometry, comboWeight } from './preflop15.ts'
-import { useState, useRef } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Activity,
   CheckCircle2,
@@ -44,14 +44,14 @@ import {
   bank,
   reference,
   summarize,
-  storageKey,
-  restore,
   planned,
   nextSet,
   answer,
   advanceEv,
   type Progress,
 } from './evPractice'
+import { evProgress } from './evProgress'
+import { useStudyProgress } from './studyProgress'
 import { download } from './storage'
 import './decision.css'
 const f = (n: number, d = 2) =>
@@ -61,13 +61,6 @@ const pct = (n: number, d = 2) =>
 const symbols = (cards: string[]) => cards.map((c) => c[0] + signs[c[1] as keyof typeof signs]).join(' ')
 const hand = (h: string) => symbols(two(h))
 const model = (g: Match) => (g.tsEngine === 'dcfr' ? 'DCFR · 二次加权' : 'CFR+ · 线性加权')
-const read = () => {
-  try {
-    return restore(localStorage.getItem(storageKey))
-  } catch {
-    return { log: [] } as Progress
-  }
-}
 const tags: Record<string, string> = {
   anchor: '原例 · 收敛反例',
   flopQ: 'Q 高两同花',
@@ -681,7 +674,8 @@ function Evidence({ g, start }: { g: Match; start: (title: string, src: Exercise
       {g.reviewed && (
         <p>
           已检查 {g.reviewed.total.toLocaleString()} 个候选节点，{g.reviewed.passed.toLocaleString()}{' '}
-          个符合判分条件。本组收录 {ready.length} 道计分题和 {other.length} 道观察题。
+          {g.mode === 'depth' ? '个通过初筛。代表题还须核对对手后验。' : '个符合判分条件。'}
+          本组收录 {ready.length} 道计分题和 {other.length} 道观察题。
         </p>
       )}
       <div className="ev-ribbon">
@@ -797,10 +791,7 @@ function Evidence({ g, start }: { g: Match; start: (title: string, src: Exercise
     </details>
   )
 }
-function Totals({ progress, roundOnly = false }: { progress: Progress; roundOnly?: boolean }) {
-  const r = progress.round,
-    log = roundOnly && r ? r.choices.map((choice, i) => ({ id: r.ids[i], choice })) : progress.log
-  const st = summarize(log)
+function Totals({ stats: st }: { stats: ReturnType<typeof summarize> }) {
   return (
     <div className="ev-totals">
       <div>
@@ -820,15 +811,31 @@ function Totals({ progress, roundOnly = false }: { progress: Progress; roundOnly
 }
 const modelKey = (g: Match) =>
   ['full', 'conditional', 'resolve', 'depth'].includes(g.mode || '') ? g.id : g.scenario
-export function Decision({ initial, go }: { initial?: string; go: (n: number, q?: string) => void }) {
+type DecisionProps = { initial?: string; go: (n: number, q?: string) => void }
+export function Decision(props: DecisionProps) {
+  const { state, save, notice, blocked, revision } = useStudyProgress(evProgress)
+  // #ev, #full and #depth share a route. Reset only the local filters and
+  // dashboard on a new entry, while nested pages share the same round.
+  return (
+    <div className="stack">
+      {notice}
+      <Practice
+        key={revision + '/' + (props.initial ?? 'all')}
+        {...props}
+        saved={state}
+        save={save}
+        blocked={blocked}
+      />
+    </div>
+  )
+}
+type PracticeProps = DecisionProps & { saved: Progress; save: (next: Progress) => boolean; blocked: boolean }
+function Practice({ initial, go, saved, save, blocked }: PracticeProps) {
   const [path, pickPath] = useState(initial && games.some((g) => modelKey(g) === initial) ? initial : 'all')
   const [streetAction, setStreetAction] = useState('all')
-  const [saved, set] = useState(read),
-    [home, showHome] = useState(true),
-    [failed, warn] = useState(false)
+  const [home, showHome] = useState(true)
   const [filter, choose] = useState(initial === 'retry' ? '重练' : '全部')
-  const active = useRef(false)
-  const stats = summarize(saved.log),
+  const stats = useMemo(() => summarize(saved.log), [saved.log]),
     r = saved.round,
     finished = r && r.cursor === r.ids.length
   const high = stats.redo.map((v) => v.e)
@@ -865,32 +872,21 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
         (streetAction === 'facing' && situation(e).due > 0)),
   )
   const inspect = (key: string) => go(18, key)
-  function store(next: Progress) {
-    set(next)
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(next))
-      warn(false)
-    } catch {
-      warn(true)
-    }
-  }
   function move(toHome = false) {
-    active.current = false
     showHome(toHome)
     scrollPageTop()
   }
   function begin(title: string, src: Exercise[], inOrder = false) {
     if (!src.length) return
+    if (blocked) return scrollPageTop()
     if (
       r &&
       !finished &&
-      r.choices.length &&
       !confirm('当前一轮尚未结束。换题会保留已答记录，替换本轮进度。继续吗？')
     )
       return
     const ids = inOrder ? src.slice(0, 6).map((e) => e.id) : planned(src, saved)
-    store(nextSet(saved, title, ids))
-    move()
+    if (save(nextSet(saved, title, ids))) move()
   }
   function ask() {
     if (!r) return null
@@ -901,7 +897,7 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
       done = choice != null
     const lev = audit(ex).level
     return (
-      <section className="card stack ev-ask" key={r.cursor}>
+      <section className="card stack ev-ask" key={ex.id}>
         <div className="between">
           <b>
             {street(s)} · 第 {r.cursor + 1} / {r.ids.length} 题
@@ -937,13 +933,12 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
             <button
               key={name}
               className={j === choice ? 'pick' : ''}
-              disabled={done}
-              onClick={() => {
-                if (done || active.current) return
-                active.current = true
-                store(answer(saved, j))
+              disabled={done || blocked}
+              onClick={(event) => {
+                const panel = event.currentTarget.closest('.ev-ask')
+                if (done || !save(answer(saved, j))) return
                 requestAnimationFrame(() =>
-                  document.querySelector('.ev-ask .ev-outcome')?.scrollIntoView?.({ block: 'nearest' }),
+                  panel?.querySelector('.ev-outcome')?.scrollIntoView?.({ block: 'nearest' }),
                 )
               }}
             >
@@ -962,9 +957,9 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
             <Feedback ex={ex} choice={choice} />
             <button
               className="primary"
+              disabled={blocked}
               onClick={() => {
-                store(advanceEv(saved))
-                move()
+                if (save(advanceEv(saved))) move()
               }}
             >
               {r.cursor + 1 === r.ids.length ? '查看本轮小结' : '下一题'}
@@ -985,7 +980,7 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
             返回题库
           </button>
         </div>
-        <Totals progress={saved} roundOnly />
+        <Totals stats={summarize(r.choices.map((choice, i) => ({ id: r.ids[i], choice })))} />
         <small>观察题不计入均分。展开每一手可复查决策和求解精度。</small>
         {ids.map((e, i) => {
           const choice = r.choices[i],
@@ -1031,7 +1026,7 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
               <PlayingCard card="Qh" />
             </span>
           </div>
-          <Totals progress={saved} />
+          <Totals stats={stats} />
           <div className="ev-dash">
             <span>
               {stats.distinct} / {graded.length} 题已练
@@ -1369,10 +1364,10 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
               </button>
               <button
                 className="link"
+                disabled={blocked}
                 onClick={() => {
                   if (confirm('清空 EV 实战的记录和本轮进度？其他练习与账本保持不变。')) {
-                    store({ log: [] })
-                    choose('全部')
+                    if (save({ log: [] })) choose('全部')
                   }
                 }}
               >
@@ -1385,8 +1380,7 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
     )
   }
   return (
-    <div className="stack ev14">
-      {failed && <p role="alert">未能写入本机。离开前请导出记录。</p>}
+    <div className="stack ev14" inert={blocked}>
       {home || !r ? dashboard() : finished ? summary() : ask()}
     </div>
   )

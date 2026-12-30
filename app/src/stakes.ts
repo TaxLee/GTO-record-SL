@@ -73,6 +73,10 @@ export function blindKey(r: Rule) {
   const pair = blindsOf(r)
   return pair ? pair.join('/') : r.blinds?.trim() || ''
 }
+// Legacy backups can carry either a text pair or numeric fields.
+export function exceedsBlindCap(r: Rule) {
+  return !!r.cap && (blindsOf(r)?.[1] ?? 0) > r.cap
+}
 export function bbLabel(chips: number, r: Rule) {
   const bb = blindsOf(r)?.[1]
   if (!bb || !Number.isFinite(chips)) return ''
@@ -147,7 +151,7 @@ export function resolveStakes(d: StakesDraft, base: Rule): { rule: Rule; error: 
       bb = parseChips(d.big)
     if (!sb || !bb) error ||= '请将大小盲都填为正整数，或同时留空'
     else if (sb > bb) error ||= '小盲不能高于大盲'
-    else if (base.cap && bb > base.cap) error ||= '大盲不能高于每人每手的投入上限'
+    else if (exceedsBlindCap({ ...base, sb, bb })) error ||= '大盲不能高于每人每手的投入上限'
     else if (rule.rate && !Number.isSafeInteger(convert(bb, rule))) error ||= '大盲的换算金额过大'
     else Object.assign(rule, { sb, bb, blinds: sb + ' / ' + bb })
   } else if (d.legacy) rule.blinds = d.legacy

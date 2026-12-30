@@ -309,6 +309,9 @@ html[data-netlify] body:has(.pc-shade) #root {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
+.homeActions > [role='alert'] {
+  grid-column: 1 / -1;
+}
 .homeActions button {
   padding-inline: 6px;
   min-height: 50px;

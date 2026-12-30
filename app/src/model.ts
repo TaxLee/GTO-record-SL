@@ -48,9 +48,10 @@ export type Session = {
 export type Data = { studies?: Hand[]; sessions: Session[]; templates: Rule[] }
 export type Props = {
   data: Data
-  save: (s: Session, message?: string) => void
+  ledgerVersion: number
+  save: (s: Session, message?: string) => Promise<boolean>
   remove: (id: string) => void
-  setTemplates: (t: Rule[]) => void
+  setTemplates: (t: Rule[], message?: string) => Promise<boolean>
   open: (s: Session) => void
   edit: (s: Session) => void
   start: (rule?: Rule, existing?: Session) => void

@@ -23,7 +23,7 @@ import {
 } from 'lucide-react'
 import { type Data, type Props, type Session, money, today } from './model'
 import { result, stats } from './logic'
-import { backupJSON, csv, download, mergeData, readBackup } from './storage'
+import { backupJSON, cappedBlindWarnings, csv, download, mergeData, readBackup } from './storage'
 import { rateLabel, bbLabel, blindKey } from './stakes'
 import { Quick } from './Quick'
 
@@ -124,8 +124,25 @@ function HomeTrend({ values }: { values: number[] }) {
     </svg>
   )
 }
+
+function BlindWarning({ data }: { data: Data }) {
+  const count = cappedBlindWarnings(data)
+  return count ? (
+    <div role="alert" className="neg">
+      {count} 项历史记录或模板的大盲超过每手 12,000 分上限。原值已保留，请修改盲注或核对封顶规则。
+    </div>
+  ) : null
+}
+
 export function Home(p: Props & { goHistory: () => void }) {
-  const [hide, priv] = useState(() => localStorage.getItem('pocket:v1:hide') === 'yes')
+  const [privacy, priv] = useState(() => {
+    try {
+      return { hide: localStorage.getItem('pocket:v1:hide') === 'yes', blocked: false }
+    } catch {
+      return { hide: true, blocked: true }
+    }
+  })
+  const { hide, blocked } = privacy
   const [all, toggle] = useState(false)
   const quick = useRef<HTMLDivElement>(null)
   const [editing, expand] = useState(() => {
@@ -166,8 +183,12 @@ export function Home(p: Props & { goHistory: () => void }) {
           <button
             aria-label={hide ? '显示金额' : '隐藏金额'}
             onClick={() => {
-              priv(!hide)
-              localStorage.setItem('pocket:v1:hide', hide ? 'no' : 'yes')
+              try {
+                localStorage.setItem('pocket:v1:hide', hide ? 'no' : 'yes')
+                priv({ hide: !hide, blocked: false })
+              } catch {
+                priv({ hide: !hide, blocked: true })
+              }
             }}
           >
             {hide ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -199,6 +220,12 @@ export function Home(p: Props & { goHistory: () => void }) {
         </div>
       </section>
       <div className="homeActions">
+        {blocked && (
+          <div role="alert" className="neg">
+            浏览器限制了本地存储，草稿和显示偏好可能无法保留。仍可保存账本并在设置中导出备份。
+          </div>
+        )}
+        <BlindWarning data={p.data} />
         <button className="primary" onClick={enterQuick} aria-controls="quick-entry">
           <Plus size={19} />
           快速记账
@@ -210,10 +237,13 @@ export function Home(p: Props & { goHistory: () => void }) {
       <div className="homeForm" ref={quick} id="quick-entry">
         <Quick
           {...p}
-          save={(s, msg) => {
-            p.save(s, msg)
-            expand(false)
-            scrollPageTop()
+          save={async (s, msg) => {
+            const saved = await p.save(s, msg)
+            if (saved) {
+              expand(false)
+              scrollPageTop()
+            }
+            return saved
           }}
         />
       </div>
@@ -384,7 +414,7 @@ export function Detail(p: Props & { session: Session }) {
   )
 }
 export function Settings(
-  p: Props & { appearance: ReturnType<typeof useAppearance>; commit: (d: Data, msg: string) => void },
+  p: Props & { appearance: ReturnType<typeof useAppearance>; commit: (d: Data) => Promise<boolean> },
 ) {
   const [preview, set] = useState<Data>(),
     [overwrite, replace] = useState(false)
@@ -439,6 +469,7 @@ export function Settings(
         </div>
         {merged && preview && (
           <div className="stack importPreview">
+            <BlindWarning data={preview} />
             <b>
               备份含 {preview.sessions.length} 场记录、{preview.templates.length} 个模板和{' '}
               {preview.studies?.length ?? 0} 手独立复盘
@@ -462,13 +493,8 @@ export function Settings(
               </button>
               <button
                 className="primary"
-                onClick={() => {
-                  try {
-                    p.commit(merged.data, '备份已合并')
-                    set(undefined)
-                  } catch {
-                    p.notify('合并后数据超出范围，原账本未改变')
-                  }
+                onClick={async () => {
+                  if (await p.commit(merged.data)) set(undefined)
                 }}
               >
                 确认导入

@@ -2,7 +2,8 @@ import depthData from './evData17.json'
 import fullData from './evData16.json'
 import newData from './evData15.json'
 import source from './evData.json'
-import { two, audit, canGrade, pool, score, street, validMatch, type Exercise, type Match } from './evLogic'
+import { inputGames, posterior } from './evInputs'
+import { audit, canGrade, pool, score, street, validMatch, type Exercise, type Match } from './evLogic'
 function expand(g: Match) {
   if (
     g.mode !== 'closed' &&
@@ -12,23 +13,19 @@ function expand(g: Match) {
     g.mode !== 'resolve'
   )
     return g
-  // A single public-history vector is shared. Conditioning on the actor's actual cards is exact.
-  const spots = g.spots.map((s) => {
-    const w = g.basePost?.[(g.mode === 'closed' ? '' : s.board.join('') + ':') + s.history.join('/')]
-    const hands = s.seat === 'IP' ? g.oop : g.ip
-    if (!w || w.length !== hands.length || w.some((v) => !Number.isFinite(v) || v < 0))
-      return { ...s, post: undefined }
-    const blocked = new Set([...s.board, ...two(s.hand)])
-    const post = w.map((x, i) => (two(hands[i]).some((c) => blocked.has(c)) ? 0 : x))
-    const total = post.reduce((a, b) => a + b, 0)
-    return { ...s, post: total > 0 ? post.map((x) => x / total) : undefined }
+  const spots = g.spots.flatMap((s) => {
+    const post = posterior(g, s)
+    return post ? { ...s, post } : []
   })
   return { ...g, spots }
 }
-export const deepGames = (depthData as unknown as Match[]).map(expand)
-export const fullGames = (fullData as unknown as Match[]).map(expand)
-export const additions = [...(newData as unknown as Match[]).map(expand), ...fullGames, ...deepGames]
-export const games = [...(source as Match[]), ...additions].filter(validMatch)
+export function prepareGames(raw: unknown) {
+  return inputGames(raw).filter(validMatch).map(expand)
+}
+export const deepGames = prepareGames(depthData)
+export const fullGames = prepareGames(fullData)
+export const additions = [...prepareGames(newData), ...fullGames, ...deepGames]
+export const games = [...prepareGames(source), ...additions]
 export const exercises = pool(games).filter((e) => audit(e).level !== 'invalid')
 export const bank = new Map(exercises.map((e) => [e.id, e]))
 // Keep original log scores but redirect later visits to the equivalent upgraded decision.

@@ -232,3 +232,42 @@ test('同一记录仅字段顺序不同，重复导入不产生冲突', () => {
   imported.sessions[0] = Object.fromEntries(Object.entries(imported.sessions[0]).reverse()) as Session
   assert.equal(mergeData(current, imported, false).conflicts, 0)
 })
+
+test('写入队列仅从已提交版本前进，失败后禁止后续操作误认其他窗口的版本', async () => {
+  const { ledgerWriter } = await import('./storage')
+  const attempts: number[] = []
+  const write = ledgerWriter(0, async ({ version }) => {
+    attempts.push(version)
+    if (version === 2) throw Error('其他窗口已修改')
+  })
+  const results = await Promise.allSettled([1, 2, 3].map(version => write({ version, data: fixture() })))
+  assert.deepEqual(results.map(r => r.status), ['fulfilled', 'rejected', 'rejected'])
+  assert.deepEqual(attempts, [1, 2])
+  await assert.rejects(write({ version: 2, data: fixture() }))
+  assert.deepEqual(attempts, [1, 2])
+  const fresh = ledgerWriter(2, async ({ version }) => { attempts.push(version) })
+  await fresh({ version: 3, data: fixture() })
+  await assert.rejects(fresh({ version: 5, data: fixture() }))
+  assert.deepEqual(attempts, [1, 2, 3])
+})
+
+test('旧版封顶盲注异常保留历史，模板和场次共用规则，正常边界不报警', async () => {
+  const { cappedBlindWarnings } = await import('./storage')
+  const original = fixture()
+  for (const version of [1, 2, 3]) {
+    const source = structuredClone(original)
+    const oversize = version === 1 ? { blinds: '5000 / 12500' } : { sb: 5000, bb: 12500, blinds: '5000 / 12500' }
+    Object.assign(source.templates[0], oversize)
+    Object.assign(source.sessions[0].rule, oversize, { cap: 12000 })
+    Object.assign(source.sessions[1].rule, oversize)
+    const data = readBackup(JSON.stringify({ format: 'pocket-log', version, data: source }))
+    assert.deepEqual(data, source)
+    assert.equal(cappedBlindWarnings(data), 3)
+    for (const r of [data.templates[0], ...data.sessions.map(s => s.rule)]) {
+      r.sb = 5000
+      r.bb = 12000
+      r.blinds = '5000 / 12000'
+    }
+    assert.equal(cappedBlindWarnings(data), 0)
+  }
+})
