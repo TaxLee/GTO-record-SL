@@ -1,4 +1,4 @@
-# Pocket 1.8.0-beta.2 · 本地开发版
+# Pocket 1.8.0 · 本地正式版
 
 **作者**　[Shuijin Li (@TaxLee)](https://github.com/TaxLee) · [shuijinli@outlook.com](mailto:shuijinli@outlook.com)
 

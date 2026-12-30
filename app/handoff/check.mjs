@@ -56,4 +56,4 @@ function solver(){
 if(mode==='integrity'||mode==='all') integrity()
 if(mode==='web'||mode==='all') web()
 if(mode==='solver'||mode==='all') solver()
-console.log('Pocket v1.7.1 OK',mode)
+console.log('Pocket',JSON.parse(fs.readFileSync('package.json','utf8')).version,'OK',mode)
