@@ -23,7 +23,7 @@ import { matrix, seats, lessons } from './lessons'
 import { blindKey, rateLabel, rateKey, autoRule } from './stakes'
 import { RiverLab } from './RiverLab'
 import './insights.css'
-import { Personal } from './Personal'
+import { Personal } from './Personal.tsx'
 import { GraduationCap, MessagesSquare } from 'lucide-react'
 
 type Report = ReturnType<typeof stats>

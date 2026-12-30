@@ -2,14 +2,19 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { chooseTheme, parseAppearance, fallback, resolveTheme, themes } from './appearance'
 
-test('缺省或损坏的偏好回到松石绿 / 深夜蓝自动模式', () => {
+test('缺省或损坏的偏好在深浅色系统都默认晴空蓝', () => {
   for (const raw of [null, 'not json', '{}', 'null', '{"mode":"legacy"}']) {
     const p = parseAppearance(raw)
     assert.deepEqual(p, fallback)
-    assert.equal(resolveTheme(p, false), 'jade')
-    assert.equal(resolveTheme(p, true), 'night')
+    assert.equal(resolveTheme(p, false), 'blue')
+    assert.equal(resolveTheme(p, true), 'blue')
   }
-  assert.equal(parseAppearance('{"mode":"system","day":"night"}').day, 'jade')
+})
+test('已启用跟随系统时，缺省日间用晴空蓝，保留选过的日间皮肤', () => {
+  const p = parseAppearance('{"mode":"system","day":"night"}')
+  assert.equal(resolveTheme(p, false), 'blue')
+  assert.equal(resolveTheme(p, true), 'night')
+  assert.equal(resolveTheme(parseAppearance('{"mode":"system","day":"jade"}'), false), 'jade')
 })
 test('四套手动选择均跨刷新保留，不受系统深浅色影响', () => {
   for (const t of themes) {

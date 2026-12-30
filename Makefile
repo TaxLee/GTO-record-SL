@@ -12,6 +12,7 @@ install:
 
 web:
 	cd app && node handoff/check.mjs web
+	node scripts/check-pages.mjs --root
 
 solver:
 	cd app && PYTHON="$(PYTHON)" node handoff/check.mjs solver

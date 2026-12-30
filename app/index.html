@@ -2,6 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <meta name="author" content="Shuijin Li (@TaxLee)" />
     <meta
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
@@ -13,7 +14,7 @@
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <style>
       html {
-        background: #f3faf7;
+        background: #f4f7fe;
       }
       html[data-theme='night'] {
         color-scheme: dark;
@@ -22,8 +23,8 @@
       html[data-theme='sand'] {
         background: #fcf8f2;
       }
-      html[data-theme='blue'] {
-        background: #f4f7fe;
+      html[data-theme='jade'] {
+        background: #f3faf7;
       }
     </style>
     <script>
@@ -36,12 +37,11 @@
           p = JSON.parse(localStorage.getItem('pocket:appearance:1'))
         } catch {}
         const day = ['blue', 'jade', 'sand']
-        const auto = window.matchMedia?.('(prefers-color-scheme: dark)')?.matches
-          ? 'night'
-          : day.includes(p?.day)
-            ? p.day
-            : 'jade'
-        const theme = [...day, 'night'].includes(p?.mode) ? p.mode : auto
+        let theme = 'blue'
+        if (p?.mode === 'system') {
+          if (window.matchMedia?.('(prefers-color-scheme: dark)')?.matches) theme = 'night'
+          else if (day.includes(p.day)) theme = p.day
+        } else if ([...day, 'night'].includes(p?.mode)) theme = p.mode
         root.dataset.theme = theme
         if (theme === 'night') document.querySelector('meta[name="theme-color"]').content = '#192336'
       })()

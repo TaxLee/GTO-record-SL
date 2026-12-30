@@ -1,6 +1,11 @@
 {
   "name": "pocket-log",
   "version": "1.7.1",
+  "author": {
+    "name": "Shuijin Li",
+    "email": "shuijinli@outlook.com",
+    "url": "https://github.com/TaxLee"
+  },
   "private": true,
   "type": "module",
   "scripts": {

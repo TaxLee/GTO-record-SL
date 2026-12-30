@@ -19,8 +19,8 @@ import './solver.css'
 import './personal.css'
 import { exampleHand, exampleRule } from './examples'
 import { ReviewHub } from './ReviewHub'
-import { Replay } from './Replay'
-import { Equity } from './Equity'
+import { Replay } from './Replay.tsx'
+import { Equity } from './Equity.tsx'
 import { SolverLab } from './SolverLab'
 import { Academy } from './Academy'
 import { Coach } from './Coach'
@@ -450,4 +450,4 @@ loadDB()
     ),
   )
 if (import.meta.env.PROD && 'serviceWorker' in navigator)
-  navigator.serviceWorker.register('/sw.js').catch(() => console.warn('离线缓存暂不可用'))
+  navigator.serviceWorker.register('./sw.js').catch(() => console.warn('离线缓存暂不可用'))

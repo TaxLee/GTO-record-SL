@@ -114,7 +114,7 @@
 }
 :root {
   --top-space: env(safe-area-inset-top, 0px);
-  --bottom-clear: calc(76px + env(safe-area-inset-bottom, 0px));
+  --bottom-clear: env(safe-area-inset-bottom, 0px);
   --page-bottom: calc(var(--bottom-clear) + 22px);
   --header-size: calc(74px + var(--top-space));
   --side: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
@@ -143,6 +143,7 @@ textarea::placeholder {
 /* Netlify static export and *.netlify.app reserve the full bottom strip, even
    as content scrolls. Never modify the host's own badge or hit target. */
 html[data-netlify] {
+  --bottom-clear: calc(76px + env(safe-area-inset-bottom, 0px));
   --page-bottom: 24px;
   scroll-padding: 0;
 }
@@ -344,6 +345,20 @@ html[data-netlify] body:has(.pc-shade) #root {
 }
 .repeat {
   flex-wrap: wrap;
+}
+.authorCredit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 20px;
+  text-align: center;
+}
+.authorCredit a {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--blue);
+  text-underline-offset: 3px;
 }
 .appearance {
   display: grid;

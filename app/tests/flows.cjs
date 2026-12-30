@@ -954,12 +954,24 @@ test('1.7.1 五个页签共享滑动指示条，设置返回保持选中页，�
   assert.deepEqual(await a.data(), { sessions: [], templates: [] })
 })
 
+test('数据与设置展示当前版本、作者的 GitHub 和联系邮箱', async (t) => {
+  const a = await openApp(t)
+  await a.click('数据与设置')
+  assert.ok(a.text().includes('Pocket ' + require('../package.json').version))
+  const footer = a.one('main footer')
+  assert.match(footer.textContent, /Shuijin Li/)
+  assert.equal(footer.querySelector('a[href="https://github.com/TaxLee"]').textContent, '@TaxLee')
+  assert.equal(footer.querySelector('a[href="mailto:shuijinli@outlook.com"]').textContent, 'shuijinli@outlook.com')
+})
+
 test('1.7.1 四套皮肤、实时系统切换、重新打开与跨标签同步', async (t) => {
   const a = await openApp(t)
   const root = a.w.document.documentElement
-  assert.equal(a.initialTheme, 'jade')
+  assert.equal(a.initialTheme, 'blue')
+  assert.equal(root.dataset.theme, 'blue')
   await a.click('数据与设置')
-  assert.equal(a.one('[role=switch]').getAttribute('aria-checked'), 'true')
+  assert.equal(a.one('[role=switch]').getAttribute('aria-checked'), 'false')
+  assert.equal(a.btn('晴空蓝').getAttribute('aria-pressed'), 'true')
   for (const [label, id] of [
     ['深夜蓝', 'night'],
     ['松石绿', 'jade'],
@@ -995,8 +1007,10 @@ test('1.7.1 四套皮肤、实时系统切换、重新打开与跨标签同步',
 test('1.7.1 减弱动态效果、损坏的存储与数据隐私', async (t) => {
   const a = await openApp(t, undefined, { 'pocket:appearance:1': 'oops' }, { dark: true, reduce: true })
   const root = a.w.document.documentElement
-  assert.equal(a.initialTheme, 'night')
+  assert.equal(a.initialTheme, 'blue')
   await a.click('数据与设置')
+  await a.click('跟随系统')
+  assert.equal(root.dataset.theme, 'night')
   await a.click('晴空蓝')
   assert.equal(root.hasAttribute('data-transition'), false)
   await a.click('返回')

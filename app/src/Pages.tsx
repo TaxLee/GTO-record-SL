@@ -1,4 +1,5 @@
 import { scrollPageTop } from './viewport'
+import { author, version } from '../package.json'
 import { AppearanceCard, type useAppearance } from './ThemePicker'
 import { useEffect, useState, useRef } from 'react'
 import {
@@ -399,7 +400,7 @@ export function Settings(
       <div className="card stack">
         <h3 className="row">
           <Database size={20} />
-          我的数据 <small>Pocket 1.7.1</small>
+          我的数据 <small>Pocket {version}</small>
         </h3>
         <div className="muted">
           共 {p.data.sessions.length} 场记录，{p.data.templates.length}{' '}
@@ -487,6 +488,13 @@ export function Settings(
           {cached ? '离线缓存已就绪' : '请保持联网，等待离线缓存就绪。内置浏览器可能不支持安装。'}
         </small>
       </div>
+      <footer className="authorCredit muted">
+        <span>
+          作者　{author.name}{' '}
+          <a href={author.url} target="_blank" rel="noopener noreferrer">@TaxLee</a>
+        </span>
+        <a href={'mailto:' + author.email}>{author.email}</a>
+      </footer>
     </div>
   )
 }

@@ -1,10 +1,10 @@
 # Pocket | Codex 接手说明
 
-此目录是 Pocket v1.7.1 的独立开发副本。请使用中文沟通。先读 HANDOFF.md，按用户当前指示工作。默认从本目录继续，保留已有功能和历史证据。收到“接手”时先完成基线验收并报告结果。下个版本的候选任务见 HANDOFF.md，用户确定后再进入开发。
+此目录是 Pocket v1.7.1 晴空蓝版的开发起点。请使用中文沟通。先读 HANDOFF.md，按用户当前指示工作。后续从 main 最新源码继续，保留已有功能和历史证据。收到“接手”时先完成基线验收并报告结果。下个版本的候选任务见 HANDOFF.md，用户确定后再进入开发。
 
 ## 启动与测试
 
-- 根目录运行 `node handoff/check.mjs integrity` 可离线校验 919 份基线文件。它用于首次交接，开发后的差异需要解释，不要覆盖工作区或修改校验表来消除差异。
+- 原始交接提交 `461e155` 的 app 目录运行 `node handoff/check.mjs integrity` 可离线校验 919 份基线文件。当前版本运行仓库根目录的 `make check`。开发后的差异需要解释，不要覆盖工作区或修改校验表来消除差异。
 - Node 24，`npm ci` 后 `npm start`。主程序使用 React、TypeScript 和 Vite。生产构建用 `npm run build`。练习入口是本地地址加 `/#depth`。
 - `npm ci --prefix handoff/qa` 安装隔离测试依赖，`node handoff/check.mjs web` 执行单测、构建、v1.7 题库复查、模拟交互。新版本若合法增减题目，将 1.7 断言保留作历史基准，单独建立新版本期望值。
 - 具备 Python 3.12 及数值依赖时，执行 `node handoff/check.mjs solver` 校验已保存的证据。首次接手不用跑全树。实际运行了哪些命令、哪些未运行要写清楚。
