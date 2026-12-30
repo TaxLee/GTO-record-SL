@@ -1,0 +1,303 @@
+{
+  "format": "pocket.b1.v1",
+  "commit": "f81101994b740272ce1638b88f7b61246e500419",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "threads": 4,
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "depth": 100,
+  "engine": "os",
+  "versions": [
+    "absl-py==2.5.1",
+    "attrs==26.1.0",
+    "eval7==0.1.11",
+    "future==1.0.0",
+    "ml_collections==1.1.0",
+    "numpy==2.3.5",
+    "open-spiel==2.0.2",
+    "pyparsing==3.3.4",
+    "PyYAML==6.0.5",
+    "scipy==1.17.0",
+    "treys==0.1.8"
+  ],
+  "checkpointPlan": {
+    "ts": [
+      150,
+      300,
+      450,
+      600
+    ],
+    "os": [
+      200,
+      400,
+      600,
+      800,
+      1000
+    ]
+  },
+  "selected": [
+    600,
+    800,
+    1000
+  ],
+  "parents": {
+    "ts": "ts600",
+    "os": "os1000"
+  },
+  "average": "own-reach * t",
+  "solverBaseline": "6b405e13ecf403dc54937ab8051fce100abf195969297be7f852dea5bc1fef7f",
+  "flags": [
+    "-std=c++17",
+    "-Ofast",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-fopenmp",
+    "-funroll-loops"
+  ],
+  "evaluatorFlags": [
+    "-O3",
+    "-std=c++17",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-ffp-contract=off",
+    "-fopenmp"
+  ],
+  "timings": {
+    "prepare": {
+      "seconds": 1.2471,
+      "peakKiB": 60600
+    },
+    "compile": {
+      "seconds": 2.8174,
+      "peakKiB": 157412
+    },
+    "compileEV": {
+      "seconds": 1.2883,
+      "peakKiB": 141592
+    },
+    "small": {
+      "seconds": 0.0848,
+      "peakKiB": 29900
+    },
+    "smallEV": {
+      "seconds": 0.0666,
+      "peakKiB": 11384
+    },
+    "solve": {
+      "seconds": 325.4264,
+      "peakKiB": 1009988
+    },
+    "evaluate200": {
+      "seconds": 1.1224,
+      "peakKiB": 354976
+    },
+    "evaluate400": {
+      "seconds": 1.1285,
+      "peakKiB": 355032
+    },
+    "evaluate600": {
+      "seconds": 1.1171,
+      "peakKiB": 355032
+    },
+    "evaluate800": {
+      "seconds": 1.116,
+      "peakKiB": 355032
+    },
+    "evaluate1000": {
+      "seconds": 1.1189,
+      "peakKiB": 355032
+    },
+    "inspect": {
+      "seconds": 0.2689,
+      "peakKiB": 77748
+    },
+    "frozen": {
+      "seconds": 9.3656,
+      "peakKiB": 393820
+    }
+  },
+  "profiles": {
+    "os200": {
+      "ip": 39.66117687367504,
+      "lower": 39.07104515441962,
+      "upper": 39.950231327187744,
+      "nash": 0.8791861727681258,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.09406253362519593,
+          0.10236184176006505,
+          0.09263007812744886
+        ],
+        [
+          0.4681889818970883,
+          0.05076537474133204,
+          0.07117736261700028
+        ]
+      ],
+      "ratio": 0.009768735252979176,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "866589d7a53a29850a5798e4c43dd0c86ad5e274f69b6fa5752823cfa794c8e0",
+        ".txt": "ddcb286780662ab343edf5df4cee93db3297a1c6b92d590834c1a45651667c37",
+        ".rows": "65d2c9163c95d626fd9b681199071fb7e7e09be784069e8d84d408795de89b86"
+      },
+      "rowBytes": 14458320
+    },
+    "os400": {
+      "ip": 39.68515650007391,
+      "lower": 39.50449909328263,
+      "upper": 39.78342915533246,
+      "nash": 0.27893006204983006,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.026665468467475226,
+          0.03500119316284438,
+          0.0366059936282365
+        ],
+        [
+          0.13595380445105013,
+          0.01717140344791272,
+          0.027532198892321297
+        ]
+      ],
+      "ratio": 0.0030992229116647784,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "35a63ceabca982822e8524c94d3bd839e054c726121c7f95e6f392caa2f25286",
+        ".txt": "b71e1091c55877f7362d0e3b1b003dbd13a658a3ba1c3de54cd015033ef9fb92",
+        ".rows": "5ee81a2fd9725e13df97642d92a9f25d4c4320c7aab677a1211a4cd7b3ac7248"
+      },
+      "rowBytes": 14458320
+    },
+    "os600": {
+      "ip": 39.69243630847092,
+      "lower": 39.60872225434456,
+      "upper": 39.74450851527931,
+      "nash": 0.1357862609347471,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.013397943720600786,
+          0.018330075062471758,
+          0.020344188025317414
+        ],
+        [
+          0.06025048138815663,
+          0.008621936559559833,
+          0.014841636178644748
+        ]
+      ],
+      "ratio": 0.0015087362326083012,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "1eee9d2d634bfbd3fce63c72eb7b47630a14ca409031cadb5bf893ce2950da53",
+        ".txt": "c6a900bdb3f66cf0012e974a9702cbb6ca09e981125af5ec44203a11e05ed2e5",
+        ".rows": "2fb62a1731b4d6b501fdd9de4069645eb775bf14913e8f58dcd9f9dbc2addf3e"
+      },
+      "rowBytes": 14458320
+    },
+    "os800": {
+      "ip": 39.69579474130971,
+      "lower": 39.647517843398795,
+      "upper": 39.72786383213014,
+      "nash": 0.08034598873134513,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.00772503224317964,
+          0.011324891954754076,
+          0.013019166622492431
+        ],
+        [
+          0.03373863668652901,
+          0.00518576806716205,
+          0.009352493157228256
+        ]
+      ],
+      "ratio": 0.000892733208126057,
+      "passesGlobalOnly": true,
+      "digests": {
+        ".bin": "e163ac6024423ee8041bf420097d5573a1d3732305b7db13299f3aacd5a7cd8b",
+        ".txt": "c3f7555c7c5c64d9866d39176b44c45ecfb5373c56a75853fd079f4333414fdd",
+        ".rows": "0757b0d99066de8df40eaaf464c3df35164058d54484189529ff8903481f8e73"
+      },
+      "rowBytes": 14458320
+    },
+    "os1000": {
+      "ip": 39.69750279901746,
+      "lower": 39.66580277347447,
+      "upper": 39.71954895824517,
+      "nash": 0.05374618477070037,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.005079062366433567,
+          0.007814445419225066,
+          0.009152651442052134
+        ],
+        [
+          0.02179936112921764,
+          0.003433052460083095,
+          0.006467611953673122
+        ]
+      ],
+      "ratio": 0.0005971798307855597,
+      "passesGlobalOnly": true,
+      "digests": {
+        ".bin": "69e12df1bc2966a50f050b7b277d66b1ba045fd5b039fd597778f308c2b8edf6",
+        ".txt": "65f3cbd4807501af7c44a636d939505174d6693f7759407f277464888b9a9cc0",
+        ".rows": "62d8b0ad6d833253af7d5f317f4c97c6991aa6245de1a53ec2474b4ceeb73af1"
+      },
+      "rowBytes": 14458320
+    }
+  },
+  "status": "evaluated",
+  "inputs": {
+    "case.json": "22f7f8e2cf9bec6de1df43a558ba62e03cefdd62ac99b3d489dcdcf751ad7042",
+    "meta.json": "bf1b37db8f6c74512c076dddf8797102c5680017766088e56628904b933a4ffd",
+    "public.bin": "1e1c108298412928a8f4a1c4741dd4268ce5cba42f15cc8f50e18ed7932ec404",
+    "map.npz": "f2ba30bb8efb9ec116fcb071fc21f7147635533111501c5a75d54eb8aa52ca50"
+  },
+  "policyBytes": 331237496,
+  "availableBytes": 90434416640,
+  "binaries": {
+    "solve": "e5c19f0ea5c939c144244fb85102524c2f0a6757aac60abe7ddf9d90a1630f99",
+    "ev": "858b9a60d70409e492863e420a1f327dbb254a02d1d8d394f30dff09f274ae8b"
+  },
+  "small4": {
+    "ip": -46.64152284460543,
+    "lower": -219.75654936940157,
+    "upper": 24.395674080042703,
+    "nash": 244.15222344944428,
+    "mass": 0.6576,
+    "gains": [
+      [
+        20.294743284881832,
+        43.52390635513177,
+        7.218547284633846
+      ],
+      [
+        122.21616907465459,
+        30.70700928733274,
+        20.1918481628079
+      ]
+    ],
+    "ratio": 2.712802482771603,
+    "passesGlobalOnly": false
+  },
+  "files": {
+    "os800.txt": "c3f7555c7c5c64d9866d39176b44c45ecfb5373c56a75853fd079f4333414fdd",
+    "os400.txt": "b71e1091c55877f7362d0e3b1b003dbd13a658a3ba1c3de54cd015033ef9fb92",
+    "os1000.json": "bfd2bfbfd4dc0258542ccf82b4477c0adc00afb2af3a929f95e9769ada522c31",
+    "os600.txt": "c6a900bdb3f66cf0012e974a9702cbb6ca09e981125af5ec44203a11e05ed2e5",
+    "os200.txt": "ddcb286780662ab343edf5df4cee93db3297a1c6b92d590834c1a45651667c37",
+    "os800.json": "093cfbb3eea13147aa1ede6cb2f653be61c68a8fd38054d90f9b34d284f625fa",
+    "os600.json": "2d8c92d297ac77bda0596933687d34b77a00daffe801ea744734e79958e24d03",
+    "os1000.txt": "65f3cbd4807501af7c44a636d939505174d6693f7759407f277464888b9a9cc0",
+    "agreement.json": "82a3040368be996f9f7fd12bef256c91d960ce5b210b4158041280640d2112b3"
+  }
+}

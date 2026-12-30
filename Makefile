@@ -25,6 +25,8 @@ frozen:
 proof:
 	"$(PYTHON)" -B -m scripts.proof18
 	"$(PYTHON)" -B -m unittest discover -s scripts/proof18 -p 'test_*.py'
+	"$(PYTHON)" -B -m scripts.b1.verify
+	"$(PYTHON)" -B -m unittest scripts.b1.test_verify
 
 audit:
 	cd app && node --import tsx ../scripts/audit-state.mjs

@@ -1,0 +1,269 @@
+{
+  "format": "pocket.b1.v1",
+  "commit": "f81101994b740272ce1638b88f7b61246e500419",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "threads": 4,
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "depth": 100,
+  "engine": "ts",
+  "versions": [
+    "absl-py==2.5.1",
+    "attrs==26.1.0",
+    "eval7==0.1.11",
+    "future==1.0.0",
+    "ml_collections==1.1.0",
+    "numpy==2.3.5",
+    "open-spiel==2.0.2",
+    "pyparsing==3.3.4",
+    "PyYAML==6.0.5",
+    "scipy==1.17.0",
+    "treys==0.1.8"
+  ],
+  "checkpointPlan": {
+    "ts": [
+      150,
+      300,
+      450,
+      600
+    ],
+    "os": [
+      200,
+      400,
+      600,
+      800,
+      1000
+    ]
+  },
+  "selected": [
+    300,
+    450,
+    600
+  ],
+  "parents": {
+    "ts": "ts600",
+    "os": "os1000"
+  },
+  "average": "own-reach * t^2",
+  "solverBaseline": "6b405e13ecf403dc54937ab8051fce100abf195969297be7f852dea5bc1fef7f",
+  "flags": [
+    "-O3",
+    "-std=c++17",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-ffp-contract=off",
+    "-fopenmp"
+  ],
+  "evaluatorFlags": [
+    "-O3",
+    "-std=c++17",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-ffp-contract=off",
+    "-fopenmp"
+  ],
+  "timings": {
+    "prepare": {
+      "seconds": 1.5708,
+      "peakKiB": 61404
+    },
+    "compile": {
+      "seconds": 2.0411,
+      "peakKiB": 144320
+    },
+    "compileEV": {
+      "seconds": 1.4,
+      "peakKiB": 138756
+    },
+    "small": {
+      "seconds": 0.0769,
+      "peakKiB": 32188
+    },
+    "smallEV": {
+      "seconds": 0.2017,
+      "peakKiB": 11208
+    },
+    "solve": {
+      "seconds": 149.7446,
+      "peakKiB": 1007484
+    },
+    "evaluate150": {
+      "seconds": 1.4377,
+      "peakKiB": 354892
+    },
+    "evaluate300": {
+      "seconds": 1.4208,
+      "peakKiB": 354764
+    },
+    "evaluate450": {
+      "seconds": 1.4247,
+      "peakKiB": 354892
+    },
+    "evaluate600": {
+      "seconds": 1.4229,
+      "peakKiB": 354864
+    },
+    "inspect": {
+      "seconds": 0.3439,
+      "peakKiB": 78744
+    },
+    "frozen": {
+      "seconds": 11.4864,
+      "peakKiB": 394464
+    }
+  },
+  "profiles": {
+    "ts150": {
+      "ip": 39.68659762292949,
+      "lower": 39.38235748849097,
+      "upper": 39.839498815005456,
+      "nash": 0.45714132651448924,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.024689152437249916,
+          0.05934969226782372,
+          0.06886234737084994
+        ],
+        [
+          0.22180599706377274,
+          0.03367720122157899,
+          0.048756936153049366
+        ]
+      ],
+      "ratio": 0.005079348072383214,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "d7f1143b79afba4d1874429f6dfd1f04e423a46c17af282f4c6c86e3687bbff2",
+        ".txt": "e09c2e4e74e742f460ec2cd8751f6d6c6671379621284454ffa38f6d9e941596",
+        ".rows": "751932c866e30cbcbbe21db215efed353628b452a4c4da07b239420c0dcab0a5"
+      },
+      "rowBytes": 14458320
+    },
+    "ts300": {
+      "ip": 39.696081849233465,
+      "lower": 39.6344618687901,
+      "upper": 39.74075301025975,
+      "nash": 0.10629114146964991,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.006391560207695938,
+          0.015967996340505233,
+          0.02231160447806862
+        ],
+        [
+          0.04004400743441589,
+          0.0077604610364649,
+          0.013815511972417024
+        ]
+      ],
+      "ratio": 0.0011810126829961101,
+      "passesGlobalOnly": false,
+      "digests": {
+        ".bin": "af140cd06e8777a7ff465cb9b9e4eafbf472ef469b090549051464805542df55",
+        ".txt": "819c12e1fc88665f3a5b2b5b5d0c155b18be9fba0c72140bdc8507bbe5b843a4",
+        ".rows": "b8eac567c9c3f9a2c9a66efc6bd58ef5d43ebbaf642737a578aa0be78e981480"
+      },
+      "rowBytes": 14458320
+    },
+    "ts450": {
+      "ip": 39.69863166276074,
+      "lower": 39.67390226815227,
+      "upper": 39.71982943321089,
+      "nash": 0.04592716505862082,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.002547483899745526,
+          0.007684798634273157,
+          0.010965487916109828
+        ],
+        [
+          0.015301444642205526,
+          0.003349515748930797,
+          0.006078434217290685
+        ]
+      ],
+      "ratio": 0.0005103018339846758,
+      "passesGlobalOnly": true,
+      "digests": {
+        ".bin": "fd38e712795df57ebbc67ae8631aa3d620741852fb7cb1170ef7a9e4856fecc8",
+        ".txt": "17d0e540b5b88bcc774ba2260ea2bca4f8f180f19859364d4b3893ab712d42bd",
+        ".rows": "2e563e71fe44a4abfeb5bd97cb31fcb0120d9030cbfab3d48e956996d6f52101"
+      },
+      "rowBytes": 14458320
+    },
+    "ts600": {
+      "ip": 39.699528738351496,
+      "lower": 39.686299226375695,
+      "upper": 39.712291335225565,
+      "nash": 0.025992108849868245,
+      "mass": 5220.479099999099,
+      "gains": [
+        [
+          0.0014376416961622562,
+          0.004602499366042198,
+          0.006722455811859816
+        ],
+        [
+          0.007909074341157445,
+          0.0018787955512756399,
+          0.0034416420833568045
+        ]
+      ],
+      "ratio": 0.0002888012094429805,
+      "passesGlobalOnly": true,
+      "digests": {
+        ".bin": "cbbad26cb9039096c28e3095600f7f8ef285c80c3b676718f61219223849676a",
+        ".txt": "47408bf7699e546c00794f314ba77f999326aca2eb0a7249529f71be3c435429",
+        ".rows": "93477e0ce5d87569de85a6f37be644c55fc1ff105829927645972087e3cb0b83"
+      },
+      "rowBytes": 14458320
+    }
+  },
+  "status": "evaluated",
+  "inputs": {
+    "case.json": "22f7f8e2cf9bec6de1df43a558ba62e03cefdd62ac99b3d489dcdcf751ad7042",
+    "meta.json": "bf1b37db8f6c74512c076dddf8797102c5680017766088e56628904b933a4ffd",
+    "public.bin": "1e1c108298412928a8f4a1c4741dd4268ce5cba42f15cc8f50e18ed7932ec404",
+    "map.npz": "f2ba30bb8efb9ec116fcb071fc21f7147635533111501c5a75d54eb8aa52ca50"
+  },
+  "policyBytes": 331237496,
+  "availableBytes": 90434670592,
+  "binaries": {
+    "solve": "c6e25c2ae51cda7e1ce839b234565d8315d939ae89e1ac6adbba3a4a22c263fd",
+    "ev": "71af7bc642b30486cb965fdd9daa8ca15666bc3ff298d8a0475d1dfea8619f17"
+  },
+  "small4": {
+    "ip": -63.42976260822269,
+    "lower": -229.75848024827764,
+    "upper": 25.090729479461793,
+    "nash": 254.84920972773944,
+    "mass": 0.6576,
+    "gains": [
+      [
+        17.34194108727017,
+        64.07449265305422,
+        7.104058347359806
+      ],
+      [
+        122.27699512388678,
+        29.416564368900467,
+        14.635158147267381
+      ]
+    ],
+    "ratio": 2.8316578858637715,
+    "passesGlobalOnly": false
+  },
+  "files": {
+    "ts300.txt": "819c12e1fc88665f3a5b2b5b5d0c155b18be9fba0c72140bdc8507bbe5b843a4",
+    "ts450.txt": "17d0e540b5b88bcc774ba2260ea2bca4f8f180f19859364d4b3893ab712d42bd",
+    "ts600.txt": "47408bf7699e546c00794f314ba77f999326aca2eb0a7249529f71be3c435429",
+    "ts300.json": "cf79d3f905bd02530355e75b7fdcee3c92c8a1c9314bfed0502136c9f07d22e8",
+    "ts450.json": "aaf4b9d32dfd206cf36cae0436e243a59204e1de7e529a47ead53992f9e349e8",
+    "ts600.json": "3ca3287a835b022274399cf1f8f4df2f855a886be4ea940336332d7d5d1ff9fc",
+    "ts150.txt": "e09c2e4e74e742f460ec2cd8751f6d6c6671379621284454ffa38f6d9e941596",
+    "agreement.json": "ff12673a34a76e1a6f2e2cf5f54ea3bc7b24182d5cb54468b3c6ee7d4deaecbf"
+  }
+}

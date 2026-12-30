@@ -1,0 +1,41 @@
+{
+  "source": "f81101994b740272ce1638b88f7b61246e500419",
+  "run": "https://github.com/TaxLee/GTO-record-SL/actions/runs/52682673334",
+  "artifacts": [
+    {
+      "digest": "sha256:5f5d3ff9efdc5d5190ae5030d7d8696721c5a602ebc188dab2f0f1e4e2d64845",
+      "name": "b1-100-ts",
+      "size_in_bytes": 74381
+    },
+    {
+      "digest": "sha256:0ad2da660060100d4e1cd787c0c2b001ef712e69886cb654a0882f1d9f726ed4",
+      "name": "b1-100-os",
+      "size_in_bytes": 91022
+    },
+    {
+      "digest": "sha256:983b11910ff528a11529811a7e83ec6d6197f38a79cb803e9ce5357d3af774db",
+      "name": "b1-200-os",
+      "size_in_bytes": 169683
+    },
+    {
+      "digest": "sha256:2fb33ceb3a41e72ed07ca7293834618b750c9bf49893257e59d218343f262739",
+      "name": "b1-200-ts",
+      "size_in_bytes": 143020
+    },
+    {
+      "digest": "sha256:8d2145e40d069a0404c55c2ca4322cf8a5a9547fcef20c2d5c293386b2af4eba",
+      "name": "b1-small",
+      "size_in_bytes": 9909
+    }
+  ],
+  "digests": {
+    "scripts/b1/baseline.py": "7d7fa342dbf793f8656d275a7a1751a2673074f293c64aee2852dc4b1c90a634",
+    "scripts/b1/small.sh": "bf361410b11c43b133be22ec61155ccef4043b94a3d048437bd156a1569d90df",
+    ".github/workflows/b1.yml": "22e5a3a592184747e5777451e547fefa095fb377b5ecf303cee83e735e12bec3",
+    "docs/evidence/b1/b1-small/summary.json": "7a9db48972885e7a69c3e6c282b2be2a37dea9e238da8d89e9551e83f1714094",
+    "docs/evidence/b1/b1-100-os/manifest.json": "78080e78cae79673bef4c9202d7f80c761bf358bead8b017d4f08501b2070b32",
+    "docs/evidence/b1/b1-100-ts/manifest.json": "ba05a285f6decc65d8f86bcbec1d1ac9427d81dd06283d8e0ee47cd8accf7a5b",
+    "docs/evidence/b1/b1-200-os/manifest.json": "8501df49cfe2d7991fa946f8ced513375754696f76b87d9361e51d1500f1c31a",
+    "docs/evidence/b1/b1-200-ts/manifest.json": "7d86a0f044a1d2aa043d6adcac2274cb4aa4143058393bc26ce30df21a10208a"
+  }
+}
