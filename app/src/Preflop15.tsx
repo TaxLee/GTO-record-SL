@@ -18,7 +18,7 @@ import {
 } from './preflop15.ts'
 import './preflop15.css'
 import { games } from './evPractice'
-const examples = games.filter((g) => g.scenario && g.mode !== 'full')
+const examples = games.filter((g) => g.scenario && g.mode !== 'full' && g.id !== 'D200')
 
 const percent = (v: number, d = 2) =>
   v > 0 && v < 0.005 / 100 ? '<0.01%' : Number((100 * v).toFixed(d)) + '%'

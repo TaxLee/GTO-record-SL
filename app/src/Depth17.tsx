@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Download, Layers3 } from 'lucide-react'
 import { PlayingCard } from './CardUI'
-import { deepGames, graded, reference } from './evPractice'
+import extension from './analysis18.json'
+import { deepGames, extendedGames, graded, reference } from './evPractice'
 import { cut, streets, type Exercise, type Match } from './evLogic'
 import input from './analysis17.json'
 import './depth17.css'
@@ -353,9 +354,11 @@ type Props = {
   pick: (id: string) => void
 }
 export function Depth17({ start, inspect, path, pick }: Props) {
-  const i = deepGames.find((g) => g.id === path)?.depth === 200 ? 1 : 0
-  const panel = panels[i],
-    g = deepGames.find((x) => x.id === panel.id)
+  const active = [...deepGames, ...extendedGames]
+  const i = active.find((g) => g.id === path)?.depth === 200 ? 1 : 0
+  const current = i === 1 && path !== 'D200'
+  const panel = current ? (extension as unknown as Panel) : panels[i]
+  const g = active.find((x) => x.id === panel.id)
   if (!g) return null
   const local = deepGames.filter((x) => x.depth === panel.depth && x.mode === 'resolve')
   const ready = graded.filter((e) => e.game === g)
@@ -371,7 +374,7 @@ export function Depth17({ start, inspect, path, pick }: Props) {
           <Layers3 size={19} />
           深筹码三街训练
         </h3>
-        <small>1.7</small>
+        <small>{current ? '1.8' : '1.7'}</small>
       </div>
       <div className="board17">
         <div>
@@ -384,7 +387,7 @@ export function Depth17({ start, inspect, path, pick }: Props) {
           <small>2.5 → 11 BB · UTG 跟注</small>
         </div>
       </div>
-      <Switch label="训练深度" items={['100 BB', '200 BB']} value={i} set={(j) => pick(panels[j].id)} />
+      <Switch label="训练深度" items={['100 BB', '200 BB']} value={i} set={(j) => pick(j ? extension.id : panels[0].id)} />
       <div className="evline16">
         <span>
           翻牌 SPR<b>{(g.stack / g.pot).toFixed(2)}</b>
@@ -398,7 +401,7 @@ export function Depth17({ start, inspect, path, pick }: Props) {
       </div>
       {!ok && (
         <div className="warning17">
-          <b>主树仅供观察</b>
+          <b>1.7 主树仅供观察</b>
           <span>
             全局误差为 TS {pct(t.root.nash / 90, 4)}、OS {pct(o.root.nash / 90, 4)}。两份解都须低于或等于 0.1%
             才能从主树计分。可练习已单独复核的条件题。
@@ -443,6 +446,7 @@ export function Depth17({ start, inspect, path, pick }: Props) {
       </button>
       <div className="separator17" />
       <b>100 → 200 BB，哪些决策变了？</b>
+      <small>以下图表和对照报告使用 1.7 的原始策略。200 BB 计分题采用 1.8 延长解，条件题仍沿用原来的独立重算。</small>
       <Topics />
       {control && reverse && <Control control={control} reverse={reverse} />}
       <a className="link" href="./Pocket-Depth-1.7.html" target="_blank" rel="noopener">
@@ -450,7 +454,7 @@ export function Depth17({ start, inspect, path, pick }: Props) {
       </a>
       <details className="ev-info verify17">
         <summary>
-          {panel.depth} BB · 三街求解{ok ? '通过全局门槛' : '仅供观察'}
+          {current ? '1.8' : '1.7'} · {panel.depth} BB · 三街求解{ok ? '通过全局门槛' : '仅供观察'}
         </summary>
         <p>
           完整教学范围 {panel.combos.join(' × ')}，共 {panel.paths} 个公开决策节点，{num(panel.total)}{' '}
@@ -553,13 +557,13 @@ export function Depth17({ start, inspect, path, pick }: Props) {
         </small>
         <a className="link" download href="./Pocket-Solver-1.7.zip">
           <Download size={16} />
-          复算代码与逐街数据
+          1.7 复算代码与逐街数据
         </a>
       </details>
       <details className="ev-info local17">
         <summary>低到达率重算 · {panel.depth} BB</summary>
         <p>
-          分别从两套三街策略提取起始范围。在相同公牌和行动历史下重新求解，对两套范围都通过判据的决策才计分。结果仅适用于本条件题，原树不改写。
+          分别从 1.7 的两套三街策略提取起始范围。在相同公牌和行动历史下重新求解，对两套范围都通过判据的决策才计分。结果仅适用于本条件题，原树不改写。
         </p>
         {local.map((x) => (
           <Conditional key={x.id} g={x} start={start} />

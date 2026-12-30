@@ -247,7 +247,7 @@ export function validMatch(g: Match) {
       return false
     if (
       g.mode === 'depth' &&
-      (g.id !== 'D' + g.depth ||
+      ((g.id !== 'D' + g.depth && !(g.depth === 200 && g.id === 'D200v18')) ||
         g.scenario !== 'UTG:BB:' + g.depth + ':3bet:Qs8s6s' ||
         g.counts?.join() !== (g.depth === 100 ? '3736,658470,61588894' : '4410,1013320,114413040'))
     )

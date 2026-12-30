@@ -1,3 +1,4 @@
+import extendedData from './evData18.json'
 import depthData from './evData17.json'
 import fullData from './evData16.json'
 import newData from './evData15.json'
@@ -24,7 +25,8 @@ export function prepareGames(raw: unknown) {
 }
 export const deepGames = prepareGames(depthData)
 export const fullGames = prepareGames(fullData)
-export const additions = [...prepareGames(newData), ...fullGames, ...deepGames]
+export const extendedGames = prepareGames(extendedData)
+export const additions = [...prepareGames(newData), ...fullGames, ...deepGames, ...extendedGames]
 export const games = [...prepareGames(source), ...additions]
 export const exercises = pool(games).filter((e) => audit(e).level !== 'invalid')
 export const bank = new Map(exercises.map((e) => [e.id, e]))

@@ -1,6 +1,7 @@
 import type { Match, Spot } from './evLogic'
 import full from './evData16.json'
 import depth from './evData17.json'
+import extension from './evData18.json'
 
 // These files are loaded before the ledger renders. Isolate malformed containers
 // and rows before any indexing, expansion or array methods run.
@@ -36,7 +37,7 @@ function capture(input: Match) {
   const g: Match = typeof structuredClone === 'function' ? structuredClone(input) : JSON.parse(JSON.stringify(input))
   return { ...g, spots: new Map(g.spots.map(s => [s.id, s])) }
 }
-const releases = new Map([...inputGames(full), ...inputGames(depth)].map(g => [g.id, capture(g)]))
+const releases = new Map([...inputGames(full), ...inputGames(depth), ...inputGames(extension)].map(g => [g.id, capture(g)]))
 function same(a?: readonly unknown[], b?: readonly unknown[]) {
   if (a === undefined || b === undefined) return a === b
   if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false

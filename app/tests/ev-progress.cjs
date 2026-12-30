@@ -26,7 +26,7 @@ test('翻前页嵌套训练共享记录，返回后可继续、取消换题或�
   assert.equal(inner.log.length, 1)
   await a.click('返回')
   await a.click('返回')
-  assert.match(a.one('.ev-dash').textContent, /1 \/ 746/)
+  assert.match(a.one('.ev-dash').textContent, /1 \/ 866/)
   await a.click(/^继续/)
   assert.equal(a.all('.ev-answer').length, 1)
   await a.click('返回题库')

@@ -32,4 +32,4 @@ if __name__ == '__main__':
         p = job['profiles'][name]
         print(f"{name:10s} {p['nash']:.10f} chips  {p['ratio']:.9%}  global={p['passesGlobalOnly']}")
     print('OK B2 16 recorded profiles, 5152 public nodes. Global candidate:', report['candidate'])
-    print('No item-level approval. B3 not run.')
+    print('B2 checks global results only. See make b3-check for decisions.')

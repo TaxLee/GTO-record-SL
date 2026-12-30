@@ -926,7 +926,10 @@ test('1.7 深度切换、三类指标、证据查看、按街作答与观察隔�
   assert.equal(a.one('.ev-sort15 select').value,'D100')
   assert.match(a.one('.depth17').textContent,/44,996/)
   await a.click(a.one('.depth17 [aria-label="训练深度"] button',1))
-  assert.equal(a.one('.ev-sort15 select').value,'D200')
+  assert.equal(a.one('.ev-sort15 select').value,'D200v18')
+  assert.match(a.one('.depth17').textContent,/本深度计分题184/)
+  assert.match(a.one('.depth17 .verify17').textContent,/2[,.]?400/)
+  assert.match(a.one('.depth17 .ev-pair').textContent,/翻牌 · 48 题.*转牌 · 72 题/)
   assert.match(a.one('.depth17').textContent,/48,904/)
   await a.click('过牌加注')
   assert.match(a.one('.depth17 .rates17').textContent,/转牌过牌加注/)
@@ -1422,12 +1425,17 @@ test('更新日志 · 显示当前版本，按版本展开，返回保留草稿�
   assert.equal(a.one('h1').textContent, '更新日志')
   assert.equal(a.all('.releases details[open]').length, 1)
   assert.equal(a.one('.releases details[open] b').textContent, 'v' + require('../package.json').version)
-  assert.match(a.one('.releases details[open]').textContent, /零基础入门.*8 节.*50 个词条/)
-  await a.click(a.one('.releases summary', 1))
-  assert.equal(a.all('.releases details[open]').length, 2)
-  assert.match(a.one('.releases details[open]', 1).textContent, /1\.8\.0-alpha\.2.*全选.*爆金币/)
-  await a.click(a.one('.releases summary', 2))
-  assert.match(a.one('.releases details[open]', 2).textContent, /1\.7\.1.*晴空蓝/)
+  for (const [v, pattern] of [
+    ['1.8.0-alpha.3', /零基础入门.*8 节.*50 个词条/],
+    ['1.8.0-alpha.2', /全选.*爆金币/],
+    ['1.7.1', /晴空蓝/],
+  ]) {
+    const row = a.all('.releases details').find(el => el.querySelector('b').textContent === 'v' + v)
+    assert.ok(row)
+    await a.click(row.querySelector('summary'))
+    assert.ok(row.open)
+    assert.match(row.textContent, pattern)
+  }
   await a.click('返回')
   assert.equal(a.one('h1').textContent, '数据与设置')
   await a.click('返回')
@@ -1458,4 +1466,25 @@ test('爆金币 · 首屏、快速保存、撤销与减少动态效果', async (
     assert.deepEqual((await a.data()).sessions, [])
     assert.equal(a.all('.coinBurst').length, 0)
   }
+})
+
+test('1.8 新主树的转牌可计分，切回旧主树观察时不加分', async (t) => {
+  const a = await openApp(t)
+  a.w.location.hash = '#depth'
+  await a.tick()
+  await a.click(a.one('.depth17 [aria-label="训练深度"] button', 1))
+  await a.click(a.one('.depth17 .ev-pair button', 1))
+  assert.match(a.one('.ev-ask').textContent, /转牌 · 第 1/)
+  await a.click(a.one('.ev-choices button'))
+  const state = () => JSON.parse(a.w.localStorage.getItem('pocket:decision:1.4'))
+  assert.ok(state().round.ids.every(id => id.startsWith('D200v18-')))
+  await a.click('返回题库')
+  assert.match(a.one('.ev-dash').textContent, /1 \/ 866/)
+  await a.input('.ev-sort15 select', 'D200')
+  assert.match(a.one('.depth17').textContent, /主树仅供观察/)
+  await a.click(/^看未通过的决策/)
+  await a.click(a.one('.ev-choices button'))
+  assert.match(a.one('.ev-ask').textContent, /不计分/)
+  await a.click('返回题库')
+  assert.match(a.one('.ev-dash').textContent, /1 \/ 866/)
 })

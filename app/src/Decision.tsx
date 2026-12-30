@@ -69,6 +69,7 @@ const tags: Record<string, string> = {
   riverJ: '同花河牌',
 }
 for (const game of games) if (game.mode) tags[game.id] = game.title
+tags.D200 = '200 BB · 旧主树观察（1.7）'
 function pathText(g: Match) {
   if (!g.scenario) return ''
   const sc = parseScenario(g.scenario),
@@ -1338,7 +1339,7 @@ function Practice({ initial, go, saved, save, blocked }: PracticeProps) {
                     'Pocket-EV.json',
                     JSON.stringify(
                       {
-                        version: '1.7',
+                        version: '1.8',
                         attempts: stats.rows.map(({ e, choice, points, loss, ratio, other }) => ({
                           id: e.id,
                           board: e.spot.board,
