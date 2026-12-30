@@ -2,6 +2,8 @@
 
 个人德扑账本、手牌复盘和赛后训练。可以只记整局输赢，也可以保存整桌流水、逐街重放关键手牌，用预先复核的题目练习决策。
 
+**作者**　[Shuijin Li (@TaxLee)](https://github.com/TaxLee) · [shuijinli@outlook.com](mailto:shuijinli@outlook.com)
+
 [打开 Pocket](https://taxlee.github.io/GTO-record-SL/) · [深筹码训练](https://taxlee.github.io/GTO-record-SL/#depth) · [数值报告](https://taxlee.github.io/GTO-record-SL/Pocket-Depth-1.7.html) · [使用手册](app/README.md)
 
 **使用提醒**　站点公开，账本存在当前浏览器中。原站、本机开发地址和 GitHub Pages 不会自动同步。换地址前先在原站导出 JSON，在新地址预览并核对冲突。账本备份不含草稿、训练进度或本地策略。请在单个窗口编辑，导入前结束编辑并备份，导入后刷新再继续。已复现并发覆盖风险，详见审查报告。不要把账本或备份上传到仓库。
