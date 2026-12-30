@@ -36,7 +36,8 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  }
  await c.put(path,r)
  }))
- await self.skipWaiting()
+ // Keep the previous worker serving its own lazy chunks until its last tab closes.
+ if(!self.registration.active) await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==name) await caches.delete(key)

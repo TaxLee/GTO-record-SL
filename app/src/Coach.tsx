@@ -31,7 +31,7 @@ export function Coach({ data, go, replay }: Props) {
   const steps = reviewDecisions(h, rule),
     scene = steps[step] ?? steps.at(-1)
   const matches = matchTopic(query)
-  const ev = useMemo(() => summarizeEV(practice.state.log), [practice.state.log])
+  const ev = useMemo(() => summarizeEV(practice.state.log, practice.state.review), [practice.state.log, practice.state.review])
   const evLine = ev.count
     ? 'EV 实战近期 ' +
       ev.count +

@@ -33,7 +33,7 @@ for (const version of [2, 3]) {
 
 const attempts = graded.map(({ id }) => ({ id, choice: 0 }))
 const retained = restore(JSON.stringify({ log: attempts }))
-console.log('每题各作答一次，保留去重数', summarize(retained.log).distinct, '/', graded.length)
+console.log('每题各作答一次，保留去重数', summarize(retained.log, retained.review).distinct, '/', graded.length)
 const allFree = graded.filter(ex => ex.spot.actions.every((_, i) => score(ex, i)?.points === 100))
 console.log('所有行动均在满分容差内', allFree.length, '其中 1.7', allFree.filter(ex => deepGames.includes(ex.game)).length)
 const ex = graded.find(ex => ex.game.id === 'T100')
@@ -46,9 +46,10 @@ try {
   console.log('空备选证据触发异常', error.name)
 }
 const log = [...attempts.slice(-500), ...[...reference, ...reference, ...reference.slice(0, 100)].map(({ id }) => ({ id, choice: 0 }))]
-const times = Array.from({ length: 9 }, () => {
+summarize(log)
+const times = Array.from({ length: 20 }, () => {
   const start = performance.now()
   summarize(log)
   return performance.now() - start
 }).sort((a, b) => a - b)
-console.log('1000 条合成作答的单次汇总，9 次中位耗时', times[4].toFixed(1), 'ms')
+console.log('1000 条合成作答的单次汇总，热路径 20 次中位耗时', times[9].toFixed(1), 'ms，p95', times[18].toFixed(1), 'ms')

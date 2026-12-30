@@ -8,7 +8,15 @@ const { JSDOM, VirtualConsole } = require('jsdom')
 const { IDBFactory } = require('fake-indexeddb')
 const dist = path.resolve(__dirname, process.env.POCKET_TEST_DIST || '../dist')
 const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-const bundle = fs.readFileSync(path.join(dist, html.match(/src="[^"]*\/(assets\/[^"]+\.js)"/)[1]), 'utf8')
+// jsdom's outside-only eval cannot fetch ES modules. Link the actual Vite
+// output in memory for these simulations. Browsers test the original chunks.
+const entry = html.match(/src="[^"]*\/(assets\/[^"]+\.js)"/)[1]
+const { createRequire } = require('node:module')
+const esbuild = createRequire(require.resolve('vite/package.json'))('esbuild')
+const bundle = esbuild.buildSync({
+  entryPoints: [path.join(dist, entry)], write: false, bundle: true, format: 'iife',
+  define: { 'import.meta.url': JSON.stringify('https://pocket.test/' + entry) },
+}).outputFiles[0].text
 
 async function openApp(t, factory = new IDBFactory(), draft = {}, setup = () => {}, media = {}) {
   const errors = [],
@@ -24,6 +32,13 @@ async function openApp(t, factory = new IDBFactory(), draft = {}, setup = () => 
   })
   Object.assign(w, {
     indexedDB: factory,
+    // Vite's preload polyfill requests the same already linked JS via fetch.
+    async fetch(url) {
+      const target = new URL(url, w.location.href)
+      assert.equal(target.origin, w.location.origin)
+      assert.match(target.pathname, /^\/assets\/[a-zA-Z0-9_.-]+\.js$/)
+      return new Response(fs.readFileSync(path.join(dist, target.pathname)))
+    },
     scrollTo() {},
     structuredClone,
     confirm(msg) {
@@ -50,6 +65,7 @@ async function openApp(t, factory = new IDBFactory(), draft = {}, setup = () => 
   }
   async function tick() {
     await delay(30)
+    for (let i = 0; i < 50 && all('[data-loading-page]').length; i++) await delay(10)
     if (errors.length) throw errors[0]
     assert.equal(all('.fail').length, 0, 'IndexedDB transaction failed')
   }

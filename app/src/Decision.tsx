@@ -45,6 +45,7 @@ import {
   reference,
   summarize,
   planned,
+  recommend,
   nextSet,
   answer,
   advanceEv,
@@ -836,9 +837,10 @@ function Practice({ initial, go, saved, save, blocked }: PracticeProps) {
   const [streetAction, setStreetAction] = useState('all')
   const [home, showHome] = useState(true)
   const [filter, choose] = useState(initial === 'retry' ? '重练' : '全部')
-  const stats = useMemo(() => summarize(saved.log), [saved.log]),
+  const stats = useMemo(() => summarize(saved.log, saved.review), [saved.log, saved.review]),
     r = saved.round,
     finished = r && r.cursor === r.ids.length
+  const picks = useMemo(() => recommend(saved, Date.now(), stats), [saved, stats])
   const high = stats.redo.map((v) => v.e)
   const current = games.find((g) => modelKey(g) === path)
   const deep = games.find((g) => g.id === 'deepQ')
@@ -1044,6 +1046,36 @@ function Practice({ initial, go, saved, save, blocked }: PracticeProps) {
             </button>
           )}
         </section>
+        {path === 'all' && filter === '全部' && !initial && (
+          <section className="card stack ev-review">
+            <div className="between">
+              <h3><Clock3 size={19} /> 为你推荐</h3>
+              <small>{picks.length ? '本轮 ' + picks.length + ' 题' : '暂无到期题'}</small>
+            </div>
+            {picks.length ? (
+              <>
+                <p>{[...new Set(picks.map(x => x.reason))].map(reason => {
+                  const group = picks.filter(x => x.reason === reason)
+                  const label = reason === '薄弱街次' ? street(group[0].e.spot) + '加强' : reason
+                  return label + ' ' + group.length + ' 题'
+                }).join(' · ')}</p>
+                <button className="primary" disabled={blocked}
+                  onClick={() => begin('推荐练习', picks.map(x => x.e), true)}>开始推荐练习</button>
+              </>
+            ) : <p>本轮复习已完成。你仍可按街练习或手动重练错题。</p>}
+            <details className="ev-info">
+              <summary>推荐依据与各街表现</summary>
+              <p>错题隔 1 天再练，答对后隔 3 天复习。优先选取两道到期错题，再补充薄弱街次和新题。观察题不参与。</p>
+              {streets.map(label => {
+                const group = stats.last.filter(x => street(x.e.spot) === label)
+                const mean = group.reduce((sum,x) => sum+x.ratio,0) / group.length
+                return <p key={label}>{label} · 已练 {group.length} 题{group.length > 0 &&
+                  ' · 最近选择平均损失 ' + pct(mean, 2) + ' 底池'}</p>
+              })}
+              <small>同一街至少练过两题，且平均损失超过底池的 0.5% 时，优先加强损失最高的一街。旧记录仅采用本机还保留的选择。</small>
+            </details>
+          </section>
+        )}
         {path === 'F40' && <Full16 start={begin} inspect={inspect} />}
         <Depth17
           start={begin}
@@ -1309,7 +1341,7 @@ function Practice({ initial, go, saved, save, blocked }: PracticeProps) {
             <Clock3 size={19} /> 练习记录
           </h3>
           <small>
-            仅保存在当前浏览器，计分与观察各保留最近 500 次。当前为 {stats.count} 次计分、
+            每道计分题的最近选择保存在本机。计分与观察明细各保留最近 500 次。当前为 {stats.count} 次计分、
             {saved.log.length - stats.count} 次观察。
           </small>
           {stats.rows
@@ -1340,6 +1372,7 @@ function Practice({ initial, go, saved, save, blocked }: PracticeProps) {
                     JSON.stringify(
                       {
                         version: '1.8',
+                        review: saved.review,
                         attempts: stats.rows.map(({ e, choice, points, loss, ratio, other }) => ({
                           id: e.id,
                           board: e.spot.board,

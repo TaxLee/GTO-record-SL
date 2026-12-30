@@ -1,6 +1,5 @@
 import { scrollPageTop } from './viewport'
-import { Preflop15 } from './Preflop15.tsx'
-import { useState, useRef, useEffect, type CSSProperties, type ReactNode } from 'react'
+import { lazy, Suspense, useState, useRef, useEffect, type CSSProperties, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChevronLeft, Settings as Gear, X, Undo2 } from 'lucide-react'
 import './style.css'
@@ -26,9 +25,6 @@ import { Replay } from './Replay.tsx'
 import { Equity } from './Equity.tsx'
 import { SolverLab } from './SolverLab'
 import { Academy } from './Academy'
-import { Coach } from './Coach'
-import { TreeLab } from './TreeLab'
-import { Decision } from './Decision'
 import { Trainer } from './Trainer'
 import { today, type Hand } from './model'
 import { type Props, type Data, type Rule, type Session } from './model'
@@ -36,6 +32,20 @@ import { backupJSON, validate, loadDB, persist, download } from './storage'
 import { useAppearance } from './ThemePicker'
 import './skins.css'
 import './jackpot.css'
+function unavailable() {
+  return { default: () => (
+    <section className="card stack" role="alert">
+      <h3>练习页面加载失败</h3>
+      <p>可先返回记账。请保存正在编辑的内容，联网后关闭旧窗口，再重新打开。</p>
+      <button className="secondary" onClick={() => location.reload()}>重新加载</button>
+    </section>
+  ) }
+}
+const Preflop15 = lazy(() => import('./Preflop15.tsx').then(m => ({ default: m.Preflop15 })).catch(unavailable))
+const Decision = lazy(() => import('./Decision').then(m => ({ default: m.Decision })).catch(unavailable))
+const Coach = lazy(() => import('./Coach').then(m => ({ default: m.Coach })).catch(unavailable))
+const TreeLab = lazy(() => import('./TreeLab').then(m => ({ default: m.TreeLab })).catch(unavailable))
+
 const tabs = ['记账', '历史', '复盘', '统计', '学习']
 const pages = [0, 1, 9, 2, 3]
 const titles = [
@@ -490,7 +500,11 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
               <h1>{pg.kind === 8 && !pg.id ? '独立复盘' : titles[pg.kind]}</h1>
             </div>
           )}
-          <DraftPage.Provider value={pageKey(pg, i)}>{content(pg)}</DraftPage.Provider>
+          <DraftPage.Provider value={pageKey(pg, i)}>
+            <Suspense fallback={<p role="status" data-loading-page>正在加载练习…</p>}>
+              {content(pg)}
+            </Suspense>
+          </DraftPage.Provider>
         </main>
       ))}
       {burst > 0 && appearance.selected === 'jackpot' && (

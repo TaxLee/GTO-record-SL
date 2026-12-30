@@ -23,7 +23,8 @@ for (const page of ['index.html', 'Pocket-Depth-1.7.html']) {
 const manifest = JSON.parse(read('manifest.webmanifest'))
 for (const key of ['scope', 'start_url']) assert.equal(new URL(manifest[key], scope).href, scope)
 for (const icon of manifest.icons) check(icon.src)
-const js = read(read('index.html').match(/src="([^"]+\.js)"/)[1].slice(base.length))
+const js = paths.filter(x => x.endsWith('.js') && !x.endsWith('/sw.js'))
+  .map(path => read(path.slice(base.length))).join('\n')
 // The brand and home chart are now inline SVGs. The favicon is linked from HTML.
 assert.ok(read('index.html').includes('href="' + base + 'spade.svg"'))
 for (const file of ['sw.js','flop.json','turn.json','Pocket-Depth-1.7.html',
@@ -34,6 +35,7 @@ for (const file of ['sw.js','flop.json','turn.json','Pocket-Depth-1.7.html',
 assert.ok(paths.some(x => x.includes('/assets/treeWorker-') && js.includes(x)))
 
 const handlers = {}, cached = new Map(), deleted = []
+let skipCount = 0, missing = ''
 const foreign = ['pocket-pages-other-previous', 'other-app']
 if (!netlify) foreign.push('pocket-cache-previous')
 const stale = netlify ? 'pocket-cache-old' : 'pocket-pages-' + encodeURIComponent(base) + '-old'
@@ -44,13 +46,14 @@ const cache = {
 const self = {
   registration: { scope },
   addEventListener: (name, fn) => { handlers[name] = fn },
-  skipWaiting() {}, clients: { claim() {} },
+  skipWaiting() { skipCount++ }, clients: { claim() {} },
 }
 runInNewContext(read('sw.js'), {
   self, location: { origin }, URL, Response,
   caches: { open: async () => cache, keys: async () => [...foreign, stale], delete: async key => deleted.push(key) },
   fetch: async path => {
     assert.ok(paths.includes(path), path)
+    if (path === missing) return new Response('Not found', { status: 404 })
     if (netlify && path === '/Pocket-Depth-1.7.html') {
       return { ok: true, redirected: true, url: origin + '/pocket-depth-1.7',
         headers: { get: () => 'text/html' }, blob: () => new Blob([read(path.slice(1))]) }
@@ -59,10 +62,24 @@ runInNewContext(read('sw.js'), {
   },
 })
 let pending
+// A partial upgrade must not take control or retire any working version.
+missing = paths.find(x => /\/Decision-.*\.js$/.test(x))
+assert.ok(missing)
+self.registration.active = {}
+handlers.install({ waitUntil: value => { pending = value } })
+await assert.rejects(pending, /cache unavailable/)
+assert.deepEqual(deleted, [])
+assert.equal(skipCount, 0)
+missing = ''
+handlers.install({ waitUntil: value => { pending = value } })
+await pending
+assert.equal(skipCount, 0)
+delete self.registration.active
 for (const phase of ['install', 'activate']) {
   handlers[phase]({ waitUntil: value => { pending = value } })
   await pending
 }
+assert.equal(skipCount, 1)
 assert.deepEqual(deleted, [stale])
 assert.deepEqual([...cached.keys()].sort(), paths.filter(x => !x.endsWith('.zip') && x !== base + 'sw.js').sort())
 const request = url => {

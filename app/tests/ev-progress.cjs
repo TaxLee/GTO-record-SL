@@ -173,3 +173,23 @@ test('EV 进度等待异步写入完成后才读取新轮次', async (t) => {
   await a.click(a.one('.ev-choices button'))
   assert.equal(progress(a).log.length, 1)
 })
+
+test('推荐轮次支持暂停、继续和刷新，按题摘要与本机成绩同步保存', async (t) => {
+  const a = await openApp(t)
+  await route(a, '#ev')
+  await a.click(a.one('.ev-review summary'))
+  assert.match(a.one('.ev-review').textContent, /新题 6 题/)
+  await a.click('开始推荐练习')
+  const first = progress(a).round
+  assert.equal(first.ids.length, 6)
+  await a.click(a.one('.ev-choices button'))
+  assert.equal(progress(a).review[first.ids[0]].choice, 0)
+  await a.click('下一题')
+  await a.click('暂停')
+  const b = await openApp(t, undefined, { [key]: raw(a) })
+  await route(b, '#ev')
+  await b.click(/^继续推荐练习/)
+  assert.match(b.one('.ev-ask').textContent, /第 2 \/ 6 题/)
+  assert.deepEqual(progress(b).round.ids, first.ids)
+  assert.deepEqual((await b.data()).sessions, [])
+})
