@@ -445,7 +445,7 @@ export function Depth17({ start, inspect, path, pick }: Props) {
       <b>100 → 200 BB，哪些决策变了？</b>
       <Topics />
       {control && reverse && <Control control={control} reverse={reverse} />}
-      <a className="link" href="./Pocket-Depth-1.7.html" target="_blank" rel="noopener">
+      <a className="link" href="/Pocket-Depth-1.7.html" target="_blank" rel="noopener">
         查看深度对照报告与误差分析
       </a>
       <details className="ev-info verify17">
@@ -551,7 +551,7 @@ export function Depth17({ start, inspect, path, pick }: Props) {
         <small>
           按原策略到达权重，把此后采用最佳回应时的单步改进量分到各街。每行相加得到全局误差，分母始终为翻牌底池。
         </small>
-        <a className="link" download href="./Pocket-Solver-1.7.zip">
+        <a className="link" download href="/Pocket-Solver-1.7.zip">
           <Download size={16} />
           复算代码与逐街数据
         </a>

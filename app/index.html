@@ -11,6 +11,41 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/spade.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
+    <style>
+      html {
+        background: #f3faf7;
+      }
+      html[data-theme='night'] {
+        color-scheme: dark;
+        background: #0f1726;
+      }
+      html[data-theme='sand'] {
+        background: #fcf8f2;
+      }
+      html[data-theme='blue'] {
+        background: #f4f7fe;
+      }
+    </style>
+    <script>
+      // Resolve before the first paint, even while loading an offline bundle.
+      ;(() => {
+        const root = document.documentElement
+        if (location.hostname.endsWith('.netlify.app')) root.setAttribute('data-netlify', '')
+        let p
+        try {
+          p = JSON.parse(localStorage.getItem('pocket:appearance:1'))
+        } catch {}
+        const day = ['blue', 'jade', 'sand']
+        const auto = window.matchMedia?.('(prefers-color-scheme: dark)')?.matches
+          ? 'night'
+          : day.includes(p?.day)
+            ? p.day
+            : 'jade'
+        const theme = [...day, 'night'].includes(p?.mode) ? p.mode : auto
+        root.dataset.theme = theme
+        if (theme === 'night') document.querySelector('meta[name="theme-color"]').content = '#192336'
+      })()
+    </script>
     <title>Pocket · 德扑账本</title>
   </head>
   <body style="margin: 0">

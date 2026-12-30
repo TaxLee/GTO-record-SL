@@ -22,7 +22,7 @@
   margin-top: 14px;
   border-radius: 13px;
   padding: 12px 14px;
-  background: #f1f5ff;
+  background: var(--tint);
   line-height: 1.65;
   font-size: 0.94rem;
 }
@@ -44,7 +44,7 @@
   margin-top: 7px;
 }
 .river-split .between {
-  color: #536580;
+  color: var(--sub);
   font-size: 0.9rem;
 }
 .river-split b {
@@ -59,7 +59,7 @@
 }
 .river-bar div {
   height: 100%;
-  border-right: 2px solid white;
+  border-right: 2px solid var(--surface);
   background: var(--ic);
 }
 .in-scope .river-lab .river-sizes {

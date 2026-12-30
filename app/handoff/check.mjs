@@ -1,4 +1,4 @@
-// Pocket v1.7 portable acceptance runner. Read-only except npm build -> dist/.
+// Pocket v1.7.1 portable acceptance runner. Read-only except npm build -> dist/.
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -21,7 +21,7 @@ function run(cmd,args,extra={}) {
 }
 function integrity(){
   const files = JSON.parse(fs.readFileSync('handoff/baseline.json','utf8')).files
-  assert.equal(Object.keys(files).length,914)
+  assert.equal(Object.keys(files).length,919)
   const problems=[]
   for (const [name,digest] of Object.entries(files)){
     const p=path.resolve(name)
@@ -32,7 +32,7 @@ function integrity(){
     console.error('与交接基线不同的应用文件', problems)
     process.exit(1)
   }
-  console.log('914 个应用及求解文件与 v1.7 已部署源码一致')
+  console.log('919 个应用及求解文件与 v1.7.1 源提交一致')
 }
 function web(){
   if(!fs.existsSync('node_modules/tsx') || !fs.existsSync('handoff/qa/node_modules/jsdom')){
@@ -56,4 +56,4 @@ function solver(){
 if(mode==='integrity'||mode==='all') integrity()
 if(mode==='web'||mode==='all') web()
 if(mode==='solver'||mode==='all') solver()
-console.log('Pocket v1.7 OK',mode)
+console.log('Pocket v1.7.1 OK',mode)

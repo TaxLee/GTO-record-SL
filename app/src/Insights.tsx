@@ -1,3 +1,4 @@
+import { scrollPageTop } from './viewport'
 import { Activity as EvPulse, ChevronRight as EvMore } from 'lucide-react'
 import { useState, type PointerEvent } from 'react'
 import {
@@ -22,7 +23,7 @@ import { matrix, seats, lessons } from './lessons'
 import { blindKey, rateLabel, rateKey, autoRule } from './stakes'
 import { RiverLab } from './RiverLab'
 import './insights.css'
-import { Personal } from './Personal.tsx'
+import { Personal } from './Personal'
 import { GraduationCap, MessagesSquare } from 'lucide-react'
 
 type Report = ReturnType<typeof stats>
@@ -151,14 +152,14 @@ function Plot({ report: r, open, mode }: { report: Report; open: Props['open']; 
           <svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="curveBlue" x1="0" y1="0" x2="0" y2="1">
-                <stop stopColor="#3966f6" stopOpacity=".23" />
-                <stop offset="1" stopColor="#3966f6" stopOpacity=".02" />
+                <stop stopColor="var(--blue)" stopOpacity=".23" />
+                <stop offset="1" stopColor="var(--blue)" stopOpacity=".02" />
               </linearGradient>
             </defs>
             {[9, 60, 111].map((a) => (
-              <path key={a} d={'M6 ' + a + 'h308'} stroke="#e5eaf2" strokeDasharray="4 4" />
+              <path key={a} d={'M6 ' + a + 'h308'} stroke="var(--edge)" strokeDasharray="4 4" />
             ))}
-            <path d={'M6 ' + y(0) + 'h308'} stroke="#c2cddd" />
+            <path d={'M6 ' + y(0) + 'h308'} stroke="var(--track)" />
             {mode ? (
               points.map((p, i) => (
                 <rect
@@ -168,7 +169,7 @@ function Plot({ report: r, open, mode }: { report: Report; open: Props['open']; 
                   width={Math.min(24, 220 / n)}
                   height={Math.max(2, Math.abs(y(p.y) - y(0)))}
                   rx={Math.min(3, 50 / n)}
-                  fill={p.y === 0 ? '#8696ab' : p.y > 0 ? '#05866c' : '#d14457'}
+                  fill={p.y === 0 ? 'var(--muted)' : p.y > 0 ? 'var(--green)' : 'var(--red)'}
                   opacity={i === chosen ? 1 : 0.68}
                 />
               ))
@@ -180,13 +181,13 @@ function Plot({ report: r, open, mode }: { report: Report; open: Props['open']; 
                   strokeLinejoin="round"
                   strokeLinecap="round"
                   fill="none"
-                  stroke="#2859ed"
+                  stroke="var(--blue)"
                   strokeWidth="2.3"
                 />
               </>
             )}
-            <path d={'M' + x(chosen) + ' 4v112'} stroke="#466ad3" strokeDasharray="3 3" />
-            <circle cx={x(chosen)} cy={y(active.y)} r="4.6" fill="#2859ed" stroke="white" strokeWidth="2" />
+            <path d={'M' + x(chosen) + ' 4v112'} stroke="var(--blue)" strokeDasharray="3 3" />
+            <circle cx={x(chosen)} cy={y(active.y)} r="4.6" fill="var(--blue)" stroke="var(--surface)" strokeWidth="2" />
           </svg>
           <button
             aria-label={active.label + ' ' + money(active.y) + '，左右键选择记录'}
@@ -594,7 +595,7 @@ function Course({ switchTo }: { switchTo: (tab: number) => void }) {
   }
   function go(tab: number) {
     switchTo(tab)
-    window.scrollTo(0, 0)
+    scrollPageTop()
   }
   return (
     <div className="stack course">
@@ -718,7 +719,7 @@ function Course({ switchTo }: { switchTo: (tab: number) => void }) {
                   setReview(wrong.map((l) => l.quiz))
                   setFocus(wrong[0].quiz)
                   attempt([])
-                  window.scrollTo(0, 0)
+                  scrollPageTop()
                 }}
               >
                 重练错题（{wrong.length}）

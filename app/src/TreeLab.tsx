@@ -504,7 +504,7 @@ export function TreeLab({
     if (view === 2) return () => worker.current?.terminate()
     const id = ++serial.current
     status('正在读取策略…')
-    fetch(view === 0 ? './flop.json' : './turn.json')
+    fetch(view === 0 ? '/flop.json' : '/turn.json')
       .then((r) => r.json())
       .then((raw) => {
         if (serial.current !== id) return
@@ -662,7 +662,7 @@ export function TreeLab({
               运行独立求解器，再在同一组参数下导入结果。程序重建决策树，核对每条路径并重新计算行动 EV 与
               NashConv。导入和保存的策略只包含最终快照。
             </p>
-            <a className="link" href="./Pocket-Solver-1.4.zip" download>
+            <a className="link" href="/Pocket-Solver-1.4.zip" download>
               下载适配器、补丁与复核脚本
             </a>
             <pre>python pocket_tree.py job.json tree.json --solver /path/to/console_solver</pre>

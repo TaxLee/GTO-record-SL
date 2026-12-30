@@ -27,7 +27,7 @@
 }
 .river16 {
   padding: 15px;
-  background: #eef4f9;
+  background: var(--layer);
   border-radius: 15px;
   gap: 9px;
 }
@@ -52,24 +52,24 @@
   gap: 5px;
 }
 .evline16 {
-  background: #edf6f4;
+  background: var(--ok-bg);
   padding: 11px;
   border-radius: 12px;
   font-size: 13px;
-  color: #426459;
+  color: var(--sub);
   text-align: center;
 }
 .evline16 b {
   font-size: clamp(16px, 4vw, 22px);
-  color: #005647;
+  color: var(--green);
 }
 .seg16 {
-  background: #eef2f7;
+  background: var(--layer);
   padding: 4px;
   border-radius: 12px;
 }
 .seg16 button {
-  color: #384c63;
+  color: var(--sub);
   background: transparent;
   font-size: 14px;
   font-weight: 600;
@@ -79,8 +79,8 @@
   padding: 4px;
 }
 .seg16 button[aria-pressed='true'] {
-  color: white;
-  background: #146456;
+  color: var(--accent-ink);
+  background: var(--blue);
 }
 .full16 select {
   width: 100%;

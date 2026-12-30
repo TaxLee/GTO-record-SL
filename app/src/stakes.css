@@ -37,10 +37,10 @@
 .st-picks button,
 .tl .stakes .st-picks button {
   padding: 0 1px;
-  border: 1px solid #dce3ef;
+  border: 1px solid var(--edge);
   border-radius: 10px;
-  color: #374962;
-  background: #fff;
+  color: var(--sub);
+  background: var(--surface);
   min-height: 44px;
   font-size: 0.9rem;
   line-height: 1.25;
@@ -48,9 +48,9 @@
 }
 .st-picks button[aria-pressed='true'],
 .tl .stakes .st-picks button[aria-pressed='true'] {
-  background: #edf3ff;
-  border-color: #5082fc;
-  color: #1549db;
+  background: var(--tint);
+  border-color: var(--blue);
+  color: var(--tint-ink);
   font-weight: 650;
 }
 .st-summary,
@@ -59,11 +59,11 @@
   align-items: center;
   gap: 8px;
   font-size: 0.875rem;
-  color: #32548c;
+  color: var(--sub);
   line-height: 1.5;
 }
 .st-summary svg {
-  color: #3470e8;
+  color: var(--blue);
 }
 .st-fields {
   display: grid;
@@ -71,16 +71,16 @@
   gap: 8px;
   font-size: 0.875rem;
   align-items: end;
-  color: #52647c;
+  color: var(--sub);
 }
 .st-fields input {
   margin-top: 5px;
-  color: #152139;
+  color: var(--ink);
 }
 .st-fields strong {
   line-height: 46px;
   text-align: center;
-  color: #788ba7;
+  color: var(--muted);
 }
 .st-error {
   font-size: 0.88rem;
@@ -95,7 +95,7 @@
   gap: 4px;
 }
 .q-tools .more:first-child {
-  color: #2455d5;
+  color: var(--blue);
 }
 .quick .q-rules {
   border-top: 1px solid var(--edge);
@@ -112,7 +112,7 @@
 }
 .quick .q-summary {
   font-size: 0.875rem;
-  color: #3f5b8f;
+  color: var(--sub);
   margin: -4px 0 12px;
   overflow-wrap: anywhere;
 }

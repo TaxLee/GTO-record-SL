@@ -14,7 +14,7 @@ const dist = path.resolve(__dirname, '../dist')
 const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const bundle = fs.readFileSync(path.join(dist, html.match(/src="([^"]+\.js)"/)[1]), 'utf8')
 
-async function openApp(t, factory = new IDBFactory(), draft = {}) {
+async function openApp(t, factory = new IDBFactory(), draft = {}, media = {}) {
   const errors = [],
     dialogs = []
   const vc = new VirtualConsole()
@@ -36,6 +36,16 @@ async function openApp(t, factory = new IDBFactory(), draft = {}) {
     },
   })
   for (const [k, v] of Object.entries(draft)) w.localStorage.setItem(k, v)
+  const appearance = new w.EventTarget()
+  appearance.matches = !!media.dark
+  const motion = new w.EventTarget()
+  motion.matches = !!media.reduce
+  const compact = new w.EventTarget()
+  compact.matches = !!media.compact
+  w.matchMedia = (q) => q.includes('color-scheme') ? appearance : q.includes('reduced-motion') ? motion : compact
+  const boot = w.document.querySelector('head script:not([src])')
+  if (boot) w.eval(boot.textContent)
+  const initialTheme = w.document.documentElement.dataset.theme
   const all = (css) => [...w.document.querySelectorAll(css)].filter((el) => !el.closest('[hidden]'))
   const one = (css, i = 0) => {
     const el = all(css)[i]
@@ -88,7 +98,7 @@ async function openApp(t, factory = new IDBFactory(), draft = {}) {
   w.eval(bundle)
   for (let i = 0; i < 100 && !all('.quick').length; i++) await tick()
   one('.quick')
-  return { one, all, input, text, btn, click, data, dialogs, w, tick }
+  return { one, all, input, text, btn, click, data, dialogs, w, tick, appearance, initialTheme }
 }
 
 test('个人金额草稿恢复、输赢统计、历史更正、撤销和重新读取 IndexedDB', async (t) => {
@@ -914,4 +924,86 @@ test('1.7 深度切换、三类指标、证据查看、按街作答与观察隔�
   await a.click(a.one('.ev-choices button'))
   assert.match(a.text(),/不计分/)
   assert.deepEqual((await a.data()).sessions,[])
+})
+
+test('1.7.1 五个页签共享滑动指示条，设置返回保持选中页，草稿不丢失', async (t) => {
+  const a = await openApp(t, undefined, {}, { compact: true })
+  assert.deepEqual(
+    a.all('.mast nav button').map((x) => x.textContent.trim()),
+    ['记账', '历史', '复盘', '统计', '学习'],
+  )
+  assert.equal(a.all('nav .activeLine').length, 1)
+  await a.click('快速记账')
+  assert.equal(a.one('.home').dataset.quick, 'true')
+  await a.input('[aria-label="输赢金额"]', '158')
+  await a.click('快速记账')
+  assert.equal(a.one('.home').dataset.quick, 'false')
+  for (const [i, name] of ['历史', '复盘', '统计', '学习'].entries()) {
+    await a.click(name)
+    assert.equal(a.one('nav [aria-current="page"]').textContent.trim(), name)
+    assert.equal(a.one('.activeLine').style.transform, 'translateX(' + (i + 1) * 100 + '%)')
+  }
+  await a.click('数据与设置')
+  assert.equal(a.all('nav [aria-current]').length, 0)
+  await a.click('暖沙金')
+  await a.click('返回')
+  assert.equal(a.one('nav [aria-current]').textContent, '学习')
+  await a.click('记账')
+  assert.equal(a.one('[aria-label="输赢金额"]').value, '158')
+  assert.equal(a.one('.home').dataset.quick, 'true')
+  assert.deepEqual(await a.data(), { sessions: [], templates: [] })
+})
+
+test('1.7.1 四套皮肤、实时系统切换、重新打开与跨标签同步', async (t) => {
+  const a = await openApp(t)
+  const root = a.w.document.documentElement
+  assert.equal(a.initialTheme, 'jade')
+  await a.click('数据与设置')
+  assert.equal(a.one('[role=switch]').getAttribute('aria-checked'), 'true')
+  for (const [label, id] of [
+    ['深夜蓝', 'night'],
+    ['松石绿', 'jade'],
+    ['晴空蓝', 'blue'],
+    ['暖沙金', 'sand'],
+  ]) {
+    await a.click(label)
+    assert.equal(root.dataset.theme, id)
+    assert.equal(a.btn(label).getAttribute('aria-pressed'), 'true')
+    assert.equal(a.all('.skin[aria-pressed=true]').length, 1)
+    assert.equal(a.one('[role=switch]').getAttribute('aria-checked'), 'false')
+  }
+  a.appearance.matches = true
+  a.appearance.dispatchEvent(new a.w.Event('change'))
+  await a.tick()
+  assert.equal(root.dataset.theme, 'sand')
+  const b = await openApp(t, undefined, Object.fromEntries(Object.entries(a.w.localStorage)), { dark: true })
+  assert.equal(b.initialTheme, 'sand')
+  assert.equal(b.w.document.documentElement.dataset.theme, 'sand')
+  await a.click('跟随系统')
+  assert.equal(root.dataset.theme, 'night')
+  a.appearance.matches = false
+  a.appearance.dispatchEvent(new a.w.Event('change'))
+  await a.tick()
+  assert.equal(root.dataset.theme, 'sand')
+  const key = 'pocket:appearance:1'
+  b.w.dispatchEvent(new b.w.StorageEvent('storage', { key, newValue: a.w.localStorage.getItem(key) }))
+  await b.tick()
+  assert.equal(b.w.document.documentElement.dataset.theme, 'night')
+  assert.deepEqual(await b.data(), { sessions: [], templates: [] })
+})
+
+test('1.7.1 减弱动态效果、损坏的存储与数据隐私', async (t) => {
+  const a = await openApp(t, undefined, { 'pocket:appearance:1': 'oops' }, { dark: true, reduce: true })
+  const root = a.w.document.documentElement
+  assert.equal(a.initialTheme, 'night')
+  await a.click('数据与设置')
+  await a.click('晴空蓝')
+  assert.equal(root.hasAttribute('data-transition'), false)
+  await a.click('返回')
+  await a.input('[aria-label="输赢金额"]', '25')
+  await a.click('保存记录')
+  assert.equal(a.one('.homeTrend').getAttribute('aria-label'), '按记录日累计净盈亏走势')
+  await a.click('隐藏金额')
+  assert.equal(a.all('.homeTrend').length, 0)
+  assert.doesNotMatch(a.one('.home').textContent, /25\.00/)
 })

@@ -1,16 +1,9 @@
-@media (min-width: 816px) and (max-width: 1020px) {
-  .mastIn {
-    grid-template-columns: auto 1fr auto;
-  }
-  .mastIn nav {
-    gap: 13px;
-    justify-self: center;
-  }
-}
 .hub-demo {
   border-radius: 22px;
+  background: #132452;
   background:
-    radial-gradient(ellipse at 84% 90%, #2457b8, transparent 58%), linear-gradient(117deg, #132452, #1a3989);
+    radial-gradient(ellipse at 84% 90%, color-mix(in srgb, var(--blue) 64%, #081720), transparent 58%),
+    linear-gradient(117deg, color-mix(in srgb, var(--blue) 26%, #081720), color-mix(in srgb, var(--blue) 46%, #081720));
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -24,7 +17,7 @@
 }
 .hub-kicker {
   font-size: 13px;
-  color: #d2e2ff;
+  color: rgb(255 255 255 / 90%);
   font-weight: 550;
   display: flex;
   align-items: center;
@@ -38,12 +31,12 @@
 }
 .hub-demo p {
   font-size: 14px;
-  color: #cad9ff;
+  color: rgb(255 255 255 / 85%);
   margin: 0 0 18px;
 }
 .hub-demo button {
-  background: white;
-  color: #224ac5;
+  background: var(--surface);
+  color: var(--blue);
   padding: 0 18px;
   font-weight: 650;
   border-radius: 12px;
@@ -65,17 +58,17 @@
   border-radius: 50%;
   width: 205%;
   aspect-ratio: 1;
-  border: 1px solid #97bbff45;
+  border: 1px solid rgb(255 255 255 / 20%);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 .hub-art:after {
   width: 240%;
-  border: 12px solid #87bfff0f;
+  border: 12px solid rgb(255 255 255 / 6%);
 }
 .hub-art .pc-card {
-  box-shadow: 0 4px 10px #0a1c5555;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 25%);
 }
 .hub-art .pc-card:first-child {
   transform: rotate(-26deg) translateY(9%);
@@ -98,12 +91,12 @@
   border: 1px solid var(--edge);
   border-radius: 18px;
   padding: 16px 14px;
-  color: #172642;
-  background: white;
+  color: var(--ink);
+  background: var(--surface);
 }
 .hub-tools button span {
-  background: #e9f0ff;
-  color: #2859ed;
+  background: var(--tint);
+  color: var(--tint-ink);
   display: grid;
   place-items: center;
   width: 40px;
@@ -112,22 +105,22 @@
   margin-bottom: 9px;
 }
 .hub-tools button:nth-child(2) span {
-  background: #ddf7ee;
-  color: #07815e;
+  background: var(--ok-bg);
+  color: var(--green);
 }
 .hub-tools button:nth-child(3) span {
-  background: #fff0da;
-  color: #b16009;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
 }
 .hub-tools button:nth-child(4) span {
-  background: #f1eaff;
-  color: #7648d2;
+  background: var(--purple-bg);
+  color: var(--purple-ink);
 }
 .hub-tools small {
   font-size: 13px;
 }
 .hub-tools button:hover {
-  border-color: #aabff9;
+  border-color: var(--blue);
 }
 .hub .link {
   gap: 6px;
@@ -138,10 +131,10 @@
   gap: 8px;
   padding: 10px 8px 23px;
   text-align: center;
-  color: #5e718f;
+  color: var(--muted);
 }
 .hub-empty svg {
-  color: #7092d3;
+  color: var(--blue);
   width: 32px;
   height: 32px;
   margin-bottom: 5px;
@@ -192,15 +185,15 @@
   display: flex;
   justify-content: space-between;
   gap: 6px;
-  color: #254bd0;
-  background: #e7eeff;
+  color: var(--tint-ink);
+  background: var(--tint);
   font-size: 15px;
   padding: 12px 15px;
   border-radius: 13px;
 }
 .hub-practice span {
   font-size: 12px;
-  color: #365892;
+  color: var(--tint-ink);
   font-weight: 500;
 }
 @media (max-width: 615px) {

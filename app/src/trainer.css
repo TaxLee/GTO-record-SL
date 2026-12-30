@@ -8,13 +8,13 @@
   isolation: isolate;
   overflow: hidden;
   color: white;
-  background: linear-gradient(118deg, #17368e, #2859ed 83%);
+  background: var(--study-hero);
   border-radius: 20px;
   padding: 23px;
 }
 .tr-hero small,
 .tr-hero p {
-  color: #e0eaff;
+  color: var(--study-hero-muted);
   font-size: 14px;
 }
 .tr-hero h2 {
@@ -24,8 +24,8 @@
 .tr-hero button {
   margin-top: 18px;
   border-radius: 12px;
-  background: white;
-  color: #1746cf;
+  background: var(--surface);
+  color: var(--blue);
   padding: 10px 17px;
 }
 .tr-fan {
@@ -76,7 +76,7 @@
 }
 .tr-topics .between {
   width: 100%;
-  color: #92a1bc;
+  color: var(--muted);
   margin-bottom: 8px;
 }
 .tr-topics .tr-icon {
@@ -85,24 +85,24 @@
   width: 36px;
   height: 36px;
   border-radius: 11px;
-  color: var(--blue);
-  background: #edf3ff;
+  color: var(--tint-ink);
+  background: var(--tint);
 }
 .tr-topics button:nth-child(2) .tr-icon {
-  background: #e1f6ef;
-  color: #08785d;
+  background: var(--ok-bg);
+  color: var(--green);
 }
 .tr-topics button:nth-child(3) .tr-icon {
-  background: #fff2df;
-  color: #a9600c;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
 }
 .tr-topics button:nth-child(4) .tr-icon {
-  background: #f1eaff;
-  color: #6841b1;
+  background: var(--purple-bg);
+  color: var(--purple-ink);
 }
 .tr-history {
   font-size: 13px;
-  color: #405a89;
+  color: var(--sub);
   margin-top: 9px;
 }
 .tr-log.card {
@@ -121,7 +121,7 @@
   gap: 4px;
 }
 .tr-log svg:last-child {
-  color: #92a1bc;
+  color: var(--muted);
 }
 .tr-log button:disabled {
   opacity: 0.8;
@@ -141,7 +141,7 @@
 .tr-question p {
   font-size: 15px;
   line-height: 1.7;
-  color: #43516a;
+  color: var(--sub);
 }
 .tr-question .between:first-child {
   margin-top: -6px;
@@ -155,10 +155,12 @@
   height: 5px;
   flex: 1;
   border-radius: 8px;
-  background: #e5eaf3;
+  background: var(--track);
 }
 .tr-progress .is-current {
   background: var(--blue);
+  outline: 1px solid var(--blue);
+  outline-offset: 1px;
 }
 .tr-progress .is-good {
   background: var(--green);
@@ -169,13 +171,13 @@
 .tr-table {
   border-radius: 15px;
   padding: 15px 10px;
-  background: linear-gradient(132deg, #183465, #1a4590);
+  background: var(--study-hero);
   text-align: center;
   color: #fff;
 }
 .tr-table small,
 .tr-table dt {
-  color: #d6e4ff;
+  color: var(--study-hero-muted);
   font-size: 13px;
 }
 .tr-deal {
@@ -219,31 +221,31 @@
 }
 .tr-answers button,
 .tr-dial .row button {
-  background: #eef4ff;
-  color: #2253dc;
-  border: 1px solid #cedeff;
+  background: var(--tint);
+  color: var(--tint-ink);
+  border: 1px solid var(--edge);
   border-radius: 12px;
   min-height: 50px;
   gap: 4px;
 }
 .tr-answers button:disabled {
   opacity: 1;
-  background: #f6f7fb;
+  background: var(--layer);
   border-color: var(--edge);
   color: var(--muted);
 }
 .tr-answers button.is-good {
-  background: #e4f8ef;
-  border-color: #97d9bd;
-  color: #056c4d;
+  background: var(--ok-bg);
+  border-color: var(--green);
+  color: var(--green);
 }
 .tr-answers button.is-bad {
-  background: #fff0f2;
-  border-color: #f4c4cb;
-  color: #bb273f;
+  background: var(--bad-bg);
+  border-color: var(--red);
+  color: var(--red);
 }
 .tr-feedback {
-  background: #f5f7fb;
+  background: var(--layer);
   border-radius: 14px;
   padding: 15px;
   display: grid;
@@ -318,14 +320,15 @@
   .tr-topics button:hover,
   .tr-answers button:enabled:hover,
   .tr-dial .row button:enabled:hover {
-    border-color: #7a9cf8;
+    border-color: var(--blue);
   }
   .tr-log button:enabled:hover,
   .tr-review summary:hover {
     color: var(--blue);
   }
   .tr-hero button:hover {
-    background: #eaf0ff;
+    color: var(--tint-ink);
+    background: var(--tint);
   }
 }
 @container (max-width:370px) {

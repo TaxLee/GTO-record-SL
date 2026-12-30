@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { Calculator, ChevronDown, Dices, Eraser, Minus, UserPlus, X } from 'lucide-react'
 import { CardPicker, PlayingCard } from './CardUI'
 import { parseCards } from './cards'
@@ -181,11 +181,7 @@ function RangeEditor({
                     aria-label={hand + ' ' + w + '%'}
                     title={hand + ' ' + w + '%'}
                     aria-pressed={!!w}
-                    style={
-                      w
-                        ? { background: 'linear-gradient(to right,#2859ed ' + w + '%,#5e79b4 ' + w + '%)' }
-                        : undefined
-                    }
+                    style={w ? ({ '--portion': w + '%' } as CSSProperties) : undefined}
                     onClick={() => toggle(hand)}
                   >
                     {hand}

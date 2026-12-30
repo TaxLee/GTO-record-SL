@@ -55,27 +55,27 @@
   gap: 4px;
 }
 .eq-switch .row {
-  background: #eff3fb;
+  background: var(--layer);
   padding: 3px;
   border-radius: 11px;
   gap: 0;
 }
 .eq-switch button {
   min-height: 34px;
-  color: #4f617f;
+  color: var(--sub);
   font-size: 14px;
   padding-inline: 15px;
 }
 .eq-switch .eq-remove {
   width: 36px;
   padding: 0;
-  border: 1px solid #e4e9f1;
+  border: 1px solid var(--edge);
   border-radius: 12px;
 }
 .eq-switch [aria-pressed='true'] {
   color: var(--blue);
-  background: white;
-  box-shadow: 0 1px 4px #12275821;
+  background: var(--surface);
+  box-shadow: 0 1px 4px var(--shadow);
   border-radius: 8px;
 }
 .eq-add {
@@ -143,22 +143,29 @@
   line-height: 1;
   aspect-ratio: 1;
   border-radius: 4px;
-  color: #465a79;
-  background: #f1f4f9;
+  color: var(--sub);
+  background: var(--layer);
   font-family: Arial, sans-serif;
 }
 .eq-matrix button:focus-visible {
   outline-offset: -2px;
 }
 .eq-matrix .eq-suited {
-  background: #e4ebfa;
+  background: var(--tint);
 }
 .eq-matrix .eq-pair {
-  background: #d5def1;
-  color: #1b355f;
+  background: var(--track);
+  background: color-mix(in srgb, var(--blue) 20%, var(--surface));
+  color: var(--ink);
 }
 .eq-matrix .eq-active {
-  color: white;
+  color: var(--accent-ink);
+  background: var(--blue);
+  background: linear-gradient(
+    to right,
+    var(--blue) var(--portion),
+    color-mix(in srgb, var(--blue) 45%, var(--ink)) var(--portion)
+  );
 }
 .eq-zoom {
   min-width: 598px;
@@ -293,8 +300,8 @@
 .eq-chips button {
   --card-w: 24px;
   padding: 3px 7px;
-  color: #4d6080;
-  background: #f1f5fc;
+  color: var(--sub);
+  background: var(--layer);
   border-radius: 10px;
 }
 
@@ -309,7 +316,7 @@
 }
 .eq-pot-switch i {
   display: block;
-  background: #d9e2f0;
+  background: var(--track);
   width: 39px;
   border-radius: 14px;
   padding: 3px;
@@ -321,13 +328,14 @@
   height: 17px;
   background: white;
   border-radius: 50%;
-  box-shadow: 0 1px 4px #182b5326;
+  box-shadow: 0 1px 4px var(--shadow);
 }
 .eq-pot-switch[aria-checked='true'] i {
   background: var(--blue);
 }
 .eq-pot-switch[aria-checked='true'] i:before {
   margin-left: auto;
+  background: var(--accent-ink);
 }
 .eq-costs {
   display: grid;
@@ -351,7 +359,7 @@
   gap: 6px;
   padding: 12px;
   border-radius: 13px;
-  background: #f3f6fc;
+  background: var(--layer);
   font-size: 14px;
   overflow-wrap: anywhere;
 }
@@ -400,6 +408,6 @@
   text-align: left;
 }
 .eq-refund {
-  color: #116a59;
-  background: #e9f8f2;
+  color: var(--green);
+  background: var(--ok-bg);
 }

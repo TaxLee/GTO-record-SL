@@ -363,7 +363,7 @@ export function SolverLab({ hand, rule, tree }: { hand?: Hand; rule?: Rule; tree
         <details>
           <summary>用 TexasSolver 计算并与 OpenSpiel 对照</summary>
           <p>下载工具包，按照 README.md 构建 1.4 或旧版。导出请求后在工具目录执行，再导入 result.json。</p>
-          <a href="./Pocket-Solver-1.4.zip" download>
+          <a href="/Pocket-Solver-1.4.zip" download>
             下载适配器与复核工具
           </a>
           <pre>

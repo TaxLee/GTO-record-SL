@@ -1,5 +1,5 @@
 .academy {
-  --quiet: #516585;
+  --quiet: var(--sub);
   overflow-wrap: anywhere;
 }
 .academy .card {
@@ -7,11 +7,11 @@
 }
 .academy p {
   line-height: 1.68;
-  color: #304568;
+  color: var(--sub);
 }
 .academy small {
   display: block;
-  color: #5d6e88;
+  color: var(--muted);
 }
 .academy h2 {
   font-size: clamp(19px, 4.7vw, 24px);
@@ -26,9 +26,9 @@
 }
 .academy details {
   border-radius: 12px;
-  background: #f3f7fd;
+  background: var(--layer);
   padding: 0 13px;
-  color: #2c466a;
+  color: var(--sub);
   min-width: 0;
 }
 .academy details[open] {
@@ -68,19 +68,19 @@
   margin-bottom: -3px;
 }
 .ac-cover {
-  background: linear-gradient(115deg, #132956, #2149a6);
+  background: var(--study-hero);
   color: white;
   border-radius: 21px;
   padding: 22px 24px;
 }
 .ac-cover .between {
   font-size: 14px;
-  color: #d4e4ff;
+  color: var(--study-hero-muted);
   gap: 4px;
 }
 .ac-track {
   height: 8px;
-  background: #dce6f7;
+  background: var(--track);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -99,7 +99,7 @@
   background: #7bf0d3;
 }
 .ac-cover p {
-  color: #d7e6ff;
+  color: var(--study-hero-muted);
   margin: 6px 0 16px;
   font-size: 15px;
 }
@@ -109,8 +109,8 @@
   flex-wrap: wrap;
 }
 .ac-actions .primary {
-  color: #1747cd;
-  background: white;
+  color: var(--blue);
+  background: var(--surface);
 }
 .ac-retry {
   padding: 10px 15px;
@@ -123,7 +123,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 4px;
   border-radius: 13px;
-  background: #edf2f9;
+  background: var(--layer);
 }
 .ac-segment {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -137,9 +137,9 @@
 }
 .ac-units button[aria-pressed='true'],
 .ac-segment button[aria-pressed='true'] {
-  background: white;
-  box-shadow: 0 2px 6px #1a3f7d14;
-  color: #1543c6;
+  background: var(--surface);
+  box-shadow: 0 2px 6px var(--shadow);
+  color: var(--blue);
   font-weight: 700;
 }
 .ac-focus {
@@ -210,7 +210,7 @@
   gap: 8px;
 }
 .ac-options button {
-  border: 1px solid #d8e0ef;
+  border: 1px solid var(--edge);
   padding: 11px 13px;
   min-height: 50px;
   border-radius: 12px;
@@ -223,8 +223,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #edf3ff;
-  color: #2853ca;
+  background: var(--tint);
+  color: var(--tint-ink);
   font-size: 14px;
   display: grid;
   place-items: center;
@@ -232,21 +232,21 @@
 }
 .ac-options button:disabled {
   opacity: 1;
-  color: #596b86;
+  color: var(--muted);
 }
 .ac-options button.ac-correct {
-  border-color: #6bcca9;
-  background: #e9faf2;
-  color: #066546;
+  border-color: var(--green);
+  background: var(--ok-bg);
+  color: var(--green);
 }
 .ac-options .ac-correct > span {
   background: #067951;
   color: white;
 }
 .ac-options button.ac-wrong {
-  border-color: #ef9bab;
-  color: #ae2c41;
-  background: #fff1f3;
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--bad-bg);
 }
 .ac-options .ac-wrong > span {
   color: inherit;
@@ -257,14 +257,14 @@
   gap: 7px;
   padding: 14px 15px;
   border-radius: 12px;
-  background: #f4f7fc;
+  background: var(--layer);
 }
 .ac-question .stack {
   scroll-margin-block: 18px 116px;
 }
 .ac-slide strong,
 .ac-metrics b {
-  color: #1746c3;
+  color: var(--blue);
 }
 .ac-slide input {
   accent-color: var(--blue);
@@ -276,8 +276,8 @@
   width: 44px;
   flex: none;
   border-radius: 12px;
-  background: #edf3ff;
-  color: #234aca;
+  background: var(--tint);
+  color: var(--tint-ink);
 }
 .ac-slide .row {
   margin-top: 5px;
@@ -288,7 +288,7 @@
   gap: 16px;
   padding: 16px;
   border-radius: 14px;
-  background: #f2f6fc;
+  background: var(--layer);
   min-width: 0;
 }
 .ac-metrics table {
@@ -300,7 +300,7 @@
 .ac-metrics th {
   text-align: right;
   padding: 9px 0;
-  border-bottom: 1px solid #d8e0ef;
+  border-bottom: 1px solid var(--edge);
 }
 .ac-metrics tr > *:first-child {
   text-align: left;
@@ -317,18 +317,30 @@
   gap: 5px;
 }
 .ac-cards button {
-  background: white;
-  box-shadow: 0 1px 3px #15213926;
+  background: var(--surface);
+  box-shadow: 0 1px 3px var(--shadow);
   border-radius: 8px;
 }
 .ac-cards button[aria-pressed='true'] {
   outline: 2px solid var(--blue);
-  background: #e8efff;
+  background: var(--tint);
+}
+[data-theme='night'] .ac-cards .pc-s {
+  color: var(--ink);
+}
+[data-theme='night'] .ac-cards .pc-d {
+  color: var(--blue);
+}
+[data-theme='night'] .ac-cards .pc-c {
+  color: var(--green);
+}
+[data-theme='night'] .ac-cards .pc-h {
+  color: var(--red);
 }
 @media (hover: hover) {
   .ac-options button:hover:not(:disabled) {
-    background: #edf3ff;
-    border-color: #97b6ff;
+    background: var(--tint);
+    border-color: var(--blue);
   }
 }
 @container (max-width:415px) {

@@ -1,5 +1,5 @@
 .sl .row svg {
-  color: #6c44d6;
+  color: var(--purple-ink);
 }
 .sl-presets,
 .sl-chips,
@@ -21,8 +21,8 @@
   font-size: 14px;
 }
 .sl-presets [aria-pressed='true'] {
-  background: #2859ed;
-  color: white;
+  background: var(--blue);
+  color: var(--accent-ink);
 }
 .sl small {
   display: block;
@@ -30,7 +30,7 @@
 }
 .sl pre {
   font-size: 12px;
-  background: #f2f5fa;
+  background: var(--layer);
   padding: 10px;
   border-radius: 10px;
   white-space: pre-wrap;
@@ -39,11 +39,11 @@
 .sl details {
   font-size: 14px;
   line-height: 1.65;
-  color: #546179;
+  color: var(--muted);
 }
 .sl summary,
 .sl a {
-  color: #2752d0;
+  color: var(--blue);
   cursor: pointer;
 }
 .sl summary {
@@ -54,11 +54,11 @@
 }
 .sl-info {
   padding: 14px;
-  background: #f1f5fc;
+  background: var(--layer);
   border-radius: 13px;
   font-size: 14px;
   line-height: 1.65;
-  color: #415374;
+  color: var(--sub);
   overflow-wrap: anywhere;
 }
 .sl-info p,
@@ -75,26 +75,26 @@
   --card-w: 34px;
 }
 .sl-row b {
-  color: #2752d0;
+  color: var(--blue);
 }
 .sl-bar {
   height: 9px;
   border-radius: 6px;
-  background: #e1e8f3;
+  background: var(--track);
   overflow: hidden;
   margin: 7px 0 4px;
 }
 .sl-bar div {
   height: 100%;
-  background: #2859ed;
+  background: var(--blue);
 }
 .sl-report h4 {
   margin: 0;
 }
 .sl-badge {
   border-radius: 6px;
-  background: #e4f7ee;
-  color: #087959;
+  background: var(--ok-bg);
+  color: var(--green);
   padding: 5px 8px;
   font-size: 12px;
 }

@@ -200,9 +200,9 @@
   justify-self: center;
 }
 .rp-controls button:not(.primary) {
-  background: #f3f6fb;
+  background: var(--layer);
   border-radius: 12px;
-  color: #314364;
+  color: var(--sub);
   font-size: 14px;
 }
 .rp-controls .primary {
@@ -213,18 +213,18 @@
   gap: 4px;
   padding: 4px;
   border-radius: 12px;
-  background: #f1f4f9;
+  background: var(--layer);
 }
 .rp-nav button {
   border-radius: 9px;
   min-height: 37px;
-  color: #52627a;
+  color: var(--sub);
   font-size: 14px;
 }
 .rp-nav button[aria-current] {
-  background: white;
+  background: var(--surface);
   color: var(--blue);
-  box-shadow: 0 1px 4px #10265018;
+  box-shadow: 0 1px 4px var(--shadow);
 }
 .rp-tools {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -257,15 +257,15 @@
 }
 .rp-events span {
   font-weight: 500;
-  color: #63728c;
+  color: var(--muted);
 }
 .rp-events span:last-child {
   text-align: right;
   max-width: 110px;
 }
 .rp-events button[aria-current] {
-  background: #edf3ff;
-  color: var(--blue);
+  background: var(--tint);
+  color: var(--tint-ink);
 }
 .rp-events button[aria-current] span {
   color: inherit;
@@ -313,7 +313,7 @@
 }
 .rp-open {
   padding: 0 10px;
-  background: #f1f5fe;
+  background: var(--tint);
 }
 .rp-open .rp-toggle {
   padding-inline: 0;
@@ -333,7 +333,7 @@
   padding-right: 21px;
 }
 .rp-fields input:disabled {
-  background: #e5ebf4;
+  background: var(--track);
 }
 .rp-totals {
   display: grid;
@@ -361,7 +361,7 @@
 }
 .rp-totals del {
   display: block;
-  color: #65728b;
+  color: var(--muted);
   font-weight: 400;
 }
 .rp-confirm {
@@ -440,7 +440,7 @@
 }
 .rp-pots,
 .rp-compare {
-  background: #eff7f6;
+  background: var(--ok-bg);
   padding: 12px 14px;
   border-radius: 12px;
   gap: 5px;
@@ -454,7 +454,7 @@
 }
 .rp-pots > div {
   font-size: 14px;
-  color: #10614e;
+  color: var(--green);
 }
 .rp-pots b {
   flex-shrink: 0;
@@ -492,7 +492,7 @@
   gap: 7px;
 }
 .rp-compare small {
-  color: #3c635c;
+  color: var(--sub);
 }
 .rp-next .primary {
   min-height: 42px;

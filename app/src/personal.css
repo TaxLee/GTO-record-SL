@@ -18,7 +18,7 @@
   margin: 14px 0;
 }
 .ps-metrics span {
-  background: #f3f6fc;
+  background: var(--layer);
   border-radius: 12px;
   font-size: 14px;
   color: var(--im);
@@ -48,7 +48,7 @@
 }
 .ps-day > div {
   position: relative;
-  background: #f0f3f9;
+  background: var(--track);
   height: 9px;
   border-radius: 6px;
 }
@@ -59,7 +59,7 @@
   bottom: -3px;
   left: 50%;
   width: 1px;
-  background: #b7c4dd;
+  background: var(--muted);
 }
 .ps-day i {
   position: absolute;
@@ -98,7 +98,7 @@
   width: 100%;
   justify-content: space-between;
   padding: 9px 11px;
-  background: #f6f8fc;
+  background: var(--layer);
   text-align: left;
   font-size: 14px;
   margin-bottom: 4px;

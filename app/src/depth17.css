@@ -26,7 +26,7 @@
   min-height: 42px;
 }
 .depth17 .separator17 {
-  border-top: 1px solid #d6e1e8;
+  border-top: 1px solid var(--edge);
 }
 .ev14 .depth17 table {
   width: 100%;
@@ -44,7 +44,7 @@
   font-weight: 550;
 }
 .ev14 .depth17 th[scope='row'] {
-  color: #344c64;
+  color: var(--sub);
   background: none;
 }
 .depth17 .rates17 td:nth-child(2),
@@ -52,19 +52,19 @@
   width: 23%;
 }
 .depth17 .rates17 td:last-child {
-  color: #50647a;
+  color: var(--sub);
 }
 .depth17 .seg16 button {
   min-height: 42px;
   font-size: clamp(12px, 3.55vw, 15px);
 }
 .depth17 .seg16[aria-label='策略来源'] {
-  background: #edf4f1;
+  background: var(--layer);
 }
 .depth17 .seg16[aria-label='策略来源'] button[aria-pressed='true'] {
-  background: white;
-  color: #065846;
-  box-shadow: 0 1px 4px #a4b8b955;
+  background: var(--surface);
+  color: var(--blue);
+  box-shadow: 0 1px 4px var(--shadow);
 }
 .bar17,
 .bar17 i {
@@ -73,7 +73,7 @@
   border-radius: 6px;
 }
 .bar17 {
-  background: #e7edf3;
+  background: var(--track);
   margin-top: 6px;
 }
 .bar17 i {
@@ -86,10 +86,10 @@ td:nth-child(3) .bar17 i {
 .restart17 {
   display: grid;
   gap: 11px;
-  background: #f1f6f7;
+  background: var(--layer);
   border-radius: 14px;
   padding: 13px;
-  color: #213f52;
+  color: var(--ink);
 }
 .depth17 .mix17 .between {
   display: flex;
@@ -125,7 +125,7 @@ td:nth-child(3) .bar17 i {
   display: flex;
   gap: 10px;
   font-size: 13px;
-  color: #33495d;
+  color: var(--sub);
   flex-wrap: wrap;
 }
 .legend17 i {
@@ -160,7 +160,7 @@ td:nth-child(3) .bar17 i {
   display: grid;
   gap: 5px;
   font-size: 14px;
-  color: #694818;
-  background: #fff4de;
+  color: var(--warn-ink);
+  background: var(--warn-bg);
   border-radius: 12px;
 }

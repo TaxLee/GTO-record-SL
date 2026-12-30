@@ -400,13 +400,13 @@ export function Preflop15({ initial, go }: { initial?: string; go: (n: number, q
                       ? {}
                       : {
                           background:
-                            'linear-gradient(90deg,#8adac8 0% ' +
+                            'linear-gradient(90deg,var(--pf-raise) 0% ' +
                             a +
-                            '%,#ffd492 ' +
+                            '%,var(--pf-call) ' +
                             a +
                             '% ' +
                             (a + b) +
-                            '%,#eaf0f8 ' +
+                            '%,var(--pf-fold) ' +
                             (a + b) +
                             '% 100%)',
                         }

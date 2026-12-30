@@ -197,7 +197,7 @@ function BluffTest() {
         {r.possible ? (
           <>
             <Gauge label="诈唬候选需下注的比例" value={r.bluffRate} color="var(--green)" />
-            <Gauge label="令纯诈唬保本的跟注率" value={r.defence} color="#7653c7" />
+            <Gauge label="令纯诈唬保本的跟注率" value={r.defence} color="var(--purple-ink)" />
           </>
         ) : (
           <p className="neg">

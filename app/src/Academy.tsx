@@ -1,3 +1,4 @@
+import { scrollPageTop } from './viewport'
 import { useState, useRef } from 'react'
 import {
   BookOpen,
@@ -74,7 +75,7 @@ export function Academy({ go, initialQuestion }: Props) {
   }
   function navigate(page: View) {
     change(page)
-    window.scrollTo(0, 0)
+    scrollPageTop()
   }
   function start(item: AcademyCase) {
     setActive(item.unit)

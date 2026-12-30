@@ -4,12 +4,12 @@
   }
 }
 .hub-tools button:nth-child(5) span {
-  color: #0d7785;
-  background: #dcf2f7;
+  color: var(--tint-ink);
+  background: var(--tint);
 }
 .hub-tools button:nth-child(6) span {
-  color: #b64859;
-  background: #fbe6eb;
+  color: var(--red);
+  background: var(--bad-bg);
 }
 .learn-pair {
   display: grid;
@@ -17,7 +17,7 @@
   gap: 12px;
 }
 .learn-pair button {
-  background: #173779;
+  background: var(--study-hero);
   color: white;
   display: grid;
   justify-items: start;
@@ -28,8 +28,8 @@
   border-radius: 17px;
 }
 .learn-pair button + button {
-  color: #194d54;
-  background: #dbf3ee;
+  color: var(--tint-ink);
+  background: var(--tint);
 }
 .learn-pair b {
   font-size: 18px;
@@ -37,10 +37,10 @@
 .learn-pair span {
   font-size: 14px;
   font-weight: 400;
-  color: #dbe8ff;
+  color: var(--study-hero-muted);
 }
 .learn-pair button + button span {
-  color: #335e64;
+  color: var(--sub);
 }
 .learn-pair svg {
   margin-bottom: 6px;
@@ -52,11 +52,12 @@
   font-size: 15px;
 }
 .studio .sl-presets .secondary[aria-pressed='true'] {
-  background: #173979;
+  color: var(--accent-ink);
+  background: var(--blue);
 }
 .studio .sl-presets .secondary:not([aria-pressed='true']) {
-  color: #425779;
-  background: #e7ecf6;
+  color: var(--sub);
+  background: var(--layer);
 }
 .studio button {
   line-height: 1.4;
@@ -89,14 +90,14 @@
   width: auto;
   min-width: 100px;
   flex: 1;
-  accent-color: #2859ed;
+  accent-color: var(--blue);
 }
 .explorer .secondary {
   padding-inline: 14px;
 }
 .explorer .secondary[aria-pressed='true'] {
-  color: #fff;
-  background: #2957dc;
+  color: var(--accent-ink);
+  background: var(--blue);
 }
 .tree-trail,
 .tree-hands {
@@ -107,8 +108,8 @@
 .tree-trail button,
 .tree-hands button {
   border: 1px solid var(--edge);
-  background: #f6f9fe;
-  color: #25457c;
+  background: var(--layer);
+  color: var(--sub);
   min-height: 40px;
   font-size: 14px;
   padding: 5px 11px;
@@ -116,7 +117,7 @@
   --card-w: 22px;
 }
 .tree-trail button.link {
-  background: white;
+  background: var(--surface);
   border: 0;
   padding-left: 0;
 }
@@ -127,10 +128,10 @@
   padding: 10px 6px;
 }
 .tree-hands button[aria-pressed='true'] {
-  background: #e7efff;
-  border-color: #4171e6;
-  color: #2149c0;
-  box-shadow: inset 0 0 0 1px #4171e6;
+  background: var(--tint);
+  border-color: var(--blue);
+  color: var(--tint-ink);
+  box-shadow: inset 0 0 0 1px var(--blue);
 }
 .studio-spectrum {
   height: 11px;
@@ -153,13 +154,13 @@
 }
 .tree-actions > div {
   font-size: 14px;
-  color: #5f6c82;
+  color: var(--muted);
   min-height: 34px;
   border-top: 0;
 }
 .tree-actions > button:hover,
 .tree-trail button:hover {
-  background: #eef3fd;
+  background: var(--tint);
 }
 .tree-actions > button span:first-child,
 .tree-actions > div span:first-child {
@@ -177,10 +178,10 @@
   flex-shrink: 0;
 }
 .tree-actions button b {
-  color: #193b87;
+  color: var(--blue);
 }
 .tree-deck {
-  background: #edf1f8;
+  background: var(--layer);
   padding: 10px;
   border-radius: 14px;
   display: grid;
@@ -192,8 +193,8 @@
   padding: 3px;
 }
 .studio-gap {
-  background: #eef4fc;
-  color: #2b486d;
+  background: var(--layer);
+  color: var(--sub);
   border-radius: 10px;
   display: flex;
   gap: 6px;
@@ -209,12 +210,12 @@
   text-align: right;
   margin: 10px 0;
   font-size: 14px;
-  color: #304662;
+  color: var(--sub);
 }
 .studio-evidence td,
 .studio-evidence th {
   padding: 8px 3px;
-  border-bottom: 1px solid #d8e1ea;
+  border-bottom: 1px solid var(--edge);
   line-height: 1.4;
 }
 .studio-evidence tr > :first-child {
@@ -232,20 +233,20 @@
   vertical-align: middle;
 }
 .studio .coach-agenda {
-  background: linear-gradient(123deg, #15305f, #204fa2);
+  background: var(--study-hero);
   gap: 13px;
   padding: 24px;
   border-radius: 20px;
 }
 .coach-agenda p {
-  color: #dceaff;
+  color: var(--study-hero-muted);
 }
 .coach-agenda .between span {
-  color: #dceaff;
+  color: var(--study-hero-muted);
 }
 .coach-agenda button {
-  background: #fff;
-  color: #1d4389;
+  background: var(--surface);
+  color: var(--blue);
   border-radius: 11px;
   justify-self: start;
   padding-inline: 19px;
@@ -315,8 +316,8 @@
 .studio .lab-cross-link {
   border-radius: 14px;
   padding: 12px 16px;
-  background: #e3f4ef;
-  color: #0e5e53;
+  background: var(--tint);
+  color: var(--tint-ink);
   justify-content: flex-start;
   gap: 13px;
   text-align: left;
@@ -325,7 +326,7 @@
   font-size: 16px;
 }
 .studio .lab-cross-link small {
-  color: #2c635f;
+  color: var(--sub);
   font-size: 14px;
 }
 .lab-quiz-tools,
@@ -343,9 +344,9 @@
   display: grid;
   gap: 10px;
   line-height: 1.6;
-  background: #eff5fb;
+  background: var(--layer);
   border-radius: 13px;
-  color: #304862;
+  color: var(--ink);
   padding: 14px;
   font-size: 14px;
   min-width: 0;
@@ -355,25 +356,25 @@
 .lab-choice > div button {
   flex: 1 1 80px;
   padding: 10px 8px;
-  background: white;
+  background: var(--surface);
 }
 .lab-choice b,
 .lab-feedback b {
   font-size: 16px;
 }
 .lab-feedback {
-  background: #e8f0ff;
-  color: #25447a;
+  background: var(--tint);
+  color: var(--tint-ink);
 }
 .lab-feedback p,
 .lab-diagnosis p {
   margin: 0;
 }
 .lab-check {
-  color: #006653;
+  color: var(--green);
 }
 .lab-caution {
-  color: #86450f;
+  color: var(--warn-ink);
 }
 .lab-audit-table {
   max-width: 100%;
@@ -387,7 +388,7 @@
   text-align: right;
   border-spacing: 0;
   white-space: nowrap;
-  background: white;
+  background: var(--surface);
 }
 .lab-audit-table td,
 .lab-audit-table th {
@@ -431,7 +432,7 @@
     grid-row: span 2;
   }
   .explorer .tree-actions > button span:nth-child(n + 4) {
-    color: #4d5e76;
+    color: var(--sub);
   }
   .explorer .tree-actions > button span:nth-child(4)::before {
     content: 'EV ';

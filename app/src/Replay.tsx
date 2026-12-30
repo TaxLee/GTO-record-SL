@@ -1,3 +1,4 @@
+import { scrollPageTop } from './viewport'
 import { useState, useEffect, useMemo, useRef } from 'react'
 import {
   ArrowUp,
@@ -228,7 +229,7 @@ function ReplayView({ hand: source, rule, onSave, onEquity, onSolve }: Props) {
     if (!indexes.length) return
     jump(indexes[current] - 1)
     setQueue({ indexes, current })
-    window.scrollTo(0, 0)
+    scrollPageTop()
   }
   function exitPractice(reveal = false) {
     setQueue(null)
@@ -254,7 +255,7 @@ function ReplayView({ hand: source, rule, onSave, onEquity, onSolve }: Props) {
   }, [cursor, editing, queue])
   function closeEditor() {
     edit(false)
-    window.scrollTo(0, 0)
+    scrollPageTop()
   }
   if (editing)
     return (
@@ -590,7 +591,7 @@ function ReplayView({ hand: source, rule, onSave, onEquity, onSolve }: Props) {
                 onClick={() => {
                   play(false)
                   edit(true)
-                  window.scrollTo(0, 0)
+                  scrollPageTop()
                 }}
               >
                 <PencilLine size={16} />

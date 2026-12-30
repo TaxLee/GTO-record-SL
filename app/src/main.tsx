@@ -1,17 +1,8 @@
+import { scrollPageTop } from './viewport'
 import { Preflop15 } from './Preflop15.tsx'
 import { useState, useRef, useEffect, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  BookOpen,
-  ChartNoAxesColumn,
-  ChevronLeft,
-  Clock3,
-  GalleryHorizontalEnd,
-  NotebookPen,
-  Settings as Gear,
-  X,
-  Undo2,
-} from 'lucide-react'
+import { ChevronLeft, Settings as Gear, X, Undo2 } from 'lucide-react'
 import './style.css'
 import { Quick } from './Quick'
 import { Home, History, Detail, Settings } from './Pages'
@@ -28,8 +19,8 @@ import './solver.css'
 import './personal.css'
 import { exampleHand, exampleRule } from './examples'
 import { ReviewHub } from './ReviewHub'
-import { Replay } from './Replay.tsx'
-import { Equity } from './Equity.tsx'
+import { Replay } from './Replay'
+import { Equity } from './Equity'
 import { SolverLab } from './SolverLab'
 import { Academy } from './Academy'
 import { Coach } from './Coach'
@@ -39,9 +30,10 @@ import { Trainer } from './Trainer'
 import { today, type Hand } from './model'
 import { type Props, type Data, type Rule, type Session } from './model'
 import { backupJSON, validate, loadDB, persist, download } from './storage'
+import { useAppearance } from './ThemePicker'
+import './skins.css'
 const tabs = ['记账', '历史', '复盘', '统计', '学习']
 const pages = [0, 1, 9, 2, 3]
-const icons = [NotebookPen, Clock3, GalleryHorizontalEnd, ChartNoAxesColumn, BookOpen]
 const titles = [
   '德扑账本',
   '历史记录',
@@ -75,6 +67,7 @@ type Page = {
   rule?: Rule
 }
 function entryPath(): Page[] {
+  if (location.hash === '#settings') return [{ kind: 0 }, { kind: 4 }]
   const to: Record<string, number> = {
     '#review': 9,
     '#stats': 2,
@@ -102,6 +95,7 @@ function entryPath(): Page[] {
     : [{ kind: k }]
 }
 function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
+  const appearance = useAppearance()
   const [data, set] = useState(initial.data),
     current = useRef(initial),
     past = useRef<Data[]>([])
@@ -140,16 +134,16 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
   function tab(kind: number) {
     if (unsavedActions()) return
     route([{ kind }])
-    window.scrollTo(0, 0)
+    scrollPageTop()
   }
   function push(next: Page) {
     route((old) => [...old, next])
-    window.scrollTo(0, 0)
+    scrollPageTop()
   }
   function back() {
     if (page.kind === 10 && unsavedActions()) return
     route((old) => (old.length > 1 ? old.slice(0, -1) : [{ kind: 0 }]))
-    window.scrollTo(0, 0)
+    scrollPageTop()
   }
   function undo() {
     if (unsavedActions()) return
@@ -207,7 +201,7 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
         if (i >= 0) return old.slice(0, i + 1)
         return [...(old.at(-1)?.kind === 7 ? old.slice(0, -1) : old), { kind: 5, id: s.id }]
       })
-      window.scrollTo(0, 0)
+      scrollPageTop()
     },
     edit(s) {
       push({ kind: s.players ? 7 : 6, id: s.id, rule: s.rule })
@@ -226,7 +220,7 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
     function deepLink() {
       if (!unsavedActions()) {
         route(entryPath())
-        window.scrollTo(0, 0)
+        scrollPageTop()
       }
     }
     window.addEventListener('hashchange', deepLink)
@@ -266,7 +260,7 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
       case 3:
         return <Learn {...p} go={go} train={() => push({ kind: 12 })} />
       case 4:
-        return <Settings {...p} commit={commit} />
+        return <Settings {...p} appearance={appearance} commit={commit} />
       case 5:
         return s && (s.players ? <Table {...p} session={s} /> : <Detail {...p} session={s} />)
       case 6:
@@ -334,26 +328,51 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
       <header className="mast">
         <div className="mastIn">
           <button className="brand" onClick={() => tab(0)}>
-            <img src="./spade.svg" width="34" height="34" alt="" />
-            Pocket <span>德扑账本</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 100 100"
+              className="brandMark"
+              aria-hidden="true"
+            >
+              <rect width="100" height="100" rx="24" fill="var(--blue)" />
+              <path
+                fill="var(--mark)"
+                d="M50 14 Q35 29 25 40 C5 61 30 81 46 65 Q45 75 37 83 H63 Q55 75 54 65 C70 81 95 61 75 40 Q65 29 50 14"
+              />
+              <path
+                fill="none"
+                stroke="var(--blue)"
+                strokeWidth="5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M37 49l9 9 17-18"
+              />
+            </svg>
+            Pocket
           </button>
-          <nav>
-            {tabs.map((t, i) => {
-              const Icon = icons[i]
-              return (
-                <button
-                  key={t}
-                  aria-current={pages[i] === base && page.kind !== 4 ? 'page' : undefined}
-                  onClick={() => tab(pages[i])}
-                >
-                  <Icon />
-                  {t}
-                </button>
-              )
-            })}
+          <nav aria-label="主导航">
+            {tabs.map((t, i) => (
+              <button
+                key={t}
+                aria-current={pages[i] === base && page.kind !== 4 ? 'page' : undefined}
+                onClick={() => tab(pages[i])}
+              >
+                {t}
+              </button>
+            ))}
+            <span
+              className="activeLine"
+              aria-hidden="true"
+              style={{
+                transform: 'translateX(' + 100 * Math.max(0, pages.indexOf(base)) + '%)',
+                opacity: page.kind === 4 ? 0 : 1,
+              }}
+            />
           </nav>
           <button
             aria-label="数据与设置"
+            title="主题外观与数据设置"
+            aria-current={page.kind === 4 ? 'page' : undefined}
             className="settingsBtn"
             onClick={() => (page.kind === 4 ? back() : push({ kind: 4 }))}
           >
@@ -431,4 +450,4 @@ loadDB()
     ),
   )
 if (import.meta.env.PROD && 'serviceWorker' in navigator)
-  navigator.serviceWorker.register('./sw.js').catch(() => console.warn('离线缓存暂不可用'))
+  navigator.serviceWorker.register('/sw.js').catch(() => console.warn('离线缓存暂不可用'))

@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { scrollPageTop } from './viewport'
+import { AppearanceCard, type useAppearance } from './ThemePicker'
+import { useEffect, useState, useRef } from 'react'
 import {
   ChevronRight,
   ChevronDown,
@@ -79,9 +81,72 @@ function Empty({ children }: { children: string }) {
     </div>
   )
 }
+function HomeTrend({ values }: { values: number[] }) {
+  // One step per recorded day, relative to zero at the start of this period.
+  let lo = 0,
+    hi = 0
+  for (const n of values) {
+    lo = Math.min(n, lo)
+    hi = Math.max(n, hi)
+  }
+  const points = values.length ? [0, ...values] : [0, 0]
+  const y = (v: number) => (lo === hi ? 30 : 54 - ((v - lo) * 48) / (hi - lo))
+  const line = points
+    .map(
+      (v, i) =>
+        (i === 0 ? 'M' : 'L') + (4 + (i * 120) / (points.length - 1)).toFixed(2) + ' ' + y(v).toFixed(2),
+    )
+    .join(' ')
+  return (
+    <svg
+      className="homeTrend"
+      role="img"
+      aria-label={values.length ? '按记录日累计净盈亏走势' : '暂无盈亏数据'}
+      viewBox="0 0 128 60"
+    >
+      <defs>
+        <linearGradient id="summaryFill" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="currentColor" stopOpacity=".19" />
+          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {values.length > 0 && <path d={line + ' V60 H4Z'} fill="url(#summaryFill)" />}
+      <path
+        d={line}
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray={values.length ? undefined : '3 6'}
+      />
+      <circle cx="124" cy={y(points.at(-1)!)} r="3" fill="currentColor" />
+    </svg>
+  )
+}
 export function Home(p: Props & { goHistory: () => void }) {
   const [hide, priv] = useState(() => localStorage.getItem('pocket:v1:hide') === 'yes')
   const [all, toggle] = useState(false)
+  const quick = useRef<HTMLDivElement>(null)
+  const [editing, expand] = useState(() => {
+    try {
+      return !!localStorage.getItem('pocket:v1:quick:new')
+    } catch {
+      return false
+    }
+  })
+  function enterQuick() {
+    const visible = window.matchMedia?.('(max-width: 815px)')?.matches && editing
+    expand(!visible)
+    if (visible) return
+    requestAnimationFrame(() => {
+      const field = quick.current?.querySelector<HTMLInputElement>('.amount input:enabled')
+      field?.focus({ preventScroll: true })
+      quick.current?.scrollIntoView?.({
+        block: 'nearest',
+        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'smooth',
+      })
+    })
+  }
   const rows = sorted(p.data),
     m = today().slice(0, 7)
   const r = stats(all ? rows : rows.filter((s) => s.date.startsWith(m)))
@@ -89,9 +154,9 @@ export function Home(p: Props & { goHistory: () => void }) {
     prev = rows.find((s) => s.rule.rate)
   const val = money(r.total)
   return (
-    <div className="home">
+    <div className="home" data-quick={editing}>
       <section className="summary">
-        <img src="./hand.svg" alt="" />
+        {!hide && val.length <= 10 && <HomeTrend values={r.days.map((day) => day.cumulative)} />}
         <div className="sumBtns">
           <button onClick={() => toggle(!all)}>
             {all ? '累计' : '本月'}净盈亏
@@ -132,37 +197,40 @@ export function Home(p: Props & { goHistory: () => void }) {
           </span>
         </div>
       </section>
-      <div className="homeForm">
-        <Quick {...p} />
+      <div className="homeActions">
+        <button className="primary" onClick={enterQuick} aria-controls="quick-entry">
+          <Plus size={19} />
+          快速记账
+        </button>
+        <button className="secondary" onClick={() => p.start()}>
+          新开一局
+        </button>
       </div>
-      <div className="card newTable">
-        {active.map((s) => (
-          <button className="secondary full" key={s.id} onClick={() => p.open(s)}>
-            继续记账 · {s.title || s.date} <ChevronRight size={17} />
-          </button>
-        ))}
-        <div className="between">
-          <div className="row">
-            <span className="tableMark">
-              <Users size={22} />
-            </span>
-            <div>
-              <h3>整桌记账</h3>
-              <small>买入、补码与结算</small>
-            </div>
-          </div>
-          <button className="secondary" onClick={() => p.start()}>
-            <Plus size={17} />
-            新开一局
-          </button>
+      <div className="homeForm" ref={quick} id="quick-entry">
+        <Quick
+          {...p}
+          save={(s, msg) => {
+            p.save(s, msg)
+            expand(false)
+            scrollPageTop()
+          }}
+        />
+      </div>
+      {(active.length > 0 || prev) && (
+        <div className="newTable">
+          {active.map((s) => (
+            <button className="secondary full" key={s.id} onClick={() => p.open(s)}>
+              继续记账 · {s.title || s.date} <ChevronRight size={17} />
+            </button>
+          ))}
+          {prev && (
+            <button className="repeat" onClick={() => p.start(reuse(prev))}>
+              <Undo2 size={16} /> 沿用上次 · {prev.rule.name}
+            </button>
+          )}
         </div>
-        {prev && (
-          <button className="repeat" onClick={() => p.start(reuse(prev))}>
-            <Undo2 size={16} /> 沿用上次 · {prev.rule.name}
-          </button>
-        )}
-      </div>
-      <section className="card latest">
+      )}
+      <section className="latest">
         <div className="between">
           <h3>最近记录</h3>
           <button className="link" onClick={p.goHistory}>
@@ -172,7 +240,9 @@ export function Home(p: Props & { goHistory: () => void }) {
         {rows.length ? (
           <Rows p={p} rows={rows.slice(0, 3)} hide={hide} />
         ) : (
-          <Empty>还没有记录，记下第一场输赢吧</Empty>
+          <div className="card">
+            <Empty>还没有记录，记下第一场输赢吧</Empty>
+          </div>
         )}
       </section>
     </div>
@@ -312,7 +382,9 @@ export function Detail(p: Props & { session: Session }) {
     </div>
   )
 }
-export function Settings(p: Props & { commit: (d: Data, msg: string) => void }) {
+export function Settings(
+  p: Props & { appearance: ReturnType<typeof useAppearance>; commit: (d: Data, msg: string) => void },
+) {
   const [preview, set] = useState<Data>(),
     [overwrite, replace] = useState(false)
   const merged = preview && mergeData(p.data, preview, overwrite)
@@ -323,10 +395,11 @@ export function Settings(p: Props & { commit: (d: Data, msg: string) => void }) 
   }, [cached])
   return (
     <div className="stack">
+      <AppearanceCard {...p.appearance} />
       <div className="card stack">
         <h3 className="row">
           <Database size={20} />
-          我的数据 <small>Pocket 1.7</small>
+          我的数据 <small>Pocket 1.7.1</small>
         </h3>
         <div className="muted">
           共 {p.data.sessions.length} 场记录，{p.data.templates.length}{' '}

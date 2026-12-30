@@ -1,3 +1,4 @@
+import { scrollPageTop } from './viewport'
 import { CardPicker } from './CardUI'
 import { parseCards } from './cards'
 import { validateTimeline } from './replay'
@@ -75,7 +76,7 @@ function amountHint(chips: number, rule: Rule) {
 const integer = (v: string) => /^\d+$/.test(v) && validChips(Number(v))
 const sameName = (a: string, b: string) => a.trim() === b.trim()
 const player = (name: string): Player => ({ id: uid(), name, buys: [], out: null })
-const top = () => window.scrollTo(0, 0)
+const top = () => scrollPageTop()
 
 // Keep unfinished forms across tab changes without saving incomplete values to the ledger.
 function useDraft<T>(suffix: string, initial: () => T) {
