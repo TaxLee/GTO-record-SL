@@ -58,6 +58,12 @@ async function openApp(t, factory = new IDBFactory(), draft = {}, setup = () => 
     assert.ok(!el.disabled, 'Disabled control ' + el.textContent)
     el.click()
     await tick()
+    // React can render the new question before Web Locks or the fallback IDB
+    // transaction completes. Wait for an interactive page or a recovery prompt.
+    const pending = () => all('main[inert]').length ||
+      (all('main [inert]').length && !all('main [role="alert"]').length)
+    for (let i = 0; i < 100 && pending(); i++) await tick()
+    assert.ok(!pending(), 'Timed out waiting for the save to finish')
   }
   async function input(css, value, index) {
     const el = one(css, index)

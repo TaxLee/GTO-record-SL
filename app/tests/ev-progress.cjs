@@ -1,6 +1,7 @@
 // NODE_PATH=handoff/qa/node_modules node --test tests/ev-progress.cjs
 const test = require('node:test')
 const assert = require('node:assert/strict')
+const { setTimeout: delay } = require('node:timers/promises')
 const { IDBFactory } = require('fake-indexeddb')
 const { openApp } = require('./open-app.cjs')
 
@@ -143,7 +144,9 @@ test('Web Locks 排队时，取得锁后重新比较快照，冲突不写入', a
     })
   })
   await route(a, '#depth')
-  await start(a)
+  // Deliberately inspect this operation while it is still waiting on the lock.
+  a.one('.depth17 .ev-pair button').click()
+  await a.tick()
   assert.equal(requested, key)
   assert.equal(raw(a), null)
   const foreign = '{"log":[]}'
@@ -152,4 +155,21 @@ test('Web Locks 排队时，取得锁后重新比较快照，冲突不写入', a
   await a.tick()
   assert.equal(raw(a), foreign)
   assert.ok(a.btn('载入最新进度'))
+})
+
+test('EV 进度等待异步写入完成后才读取新轮次', async (t) => {
+  const a = await openApp(t, undefined, {}, w => {
+    Object.defineProperty(w.navigator, 'locks', {
+      value: { async request(name, write) {
+        assert.equal(name, key)
+        await delay(110)
+        return write()
+      } },
+    })
+  })
+  await route(a, '#depth')
+  await start(a)
+  assert.equal(progress(a).round.choices.length, 0)
+  await a.click(a.one('.ev-choices button'))
+  assert.equal(progress(a).log.length, 1)
 })
