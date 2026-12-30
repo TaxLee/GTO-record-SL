@@ -9,7 +9,10 @@ for (const url of paths) version.update(url).update(readFileSync('dist' + url))
 writeFileSync(
   'dist/sw.js',
   `
-const name='pocket-cache-${version.digest('hex').slice(0, 12)}', files=${JSON.stringify(paths)}
+const base=new URL(self.registration.scope).pathname
+const prefix=base==='/'?'pocket-cache-':'pocket-pages-'+encodeURIComponent(base)+'-'
+const name=prefix+'${version.digest('hex').slice(0, 12)}'
+const files=${JSON.stringify(paths)}.map(path=>base+path.slice(1))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
  await Promise.all(files.map(async path=>{
@@ -20,13 +23,13 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith('pocket-cache-')&&key!==name) await caches.delete(key)
+ for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==name) await caches.delete(key)
  await self.clients.claim()
 })()))
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url)
  if(e.request.method!=='GET'||u.origin!==location.origin)return
- const path=u.pathname==='/'?'/index.html':u.pathname
+ const path=u.pathname===base?base+'index.html':u.pathname
  if(files.includes(path))e.respondWith(caches.open(name).then(c=>c.match(path)).then(hit=>hit||fetch(e.request)))
 })
 `,

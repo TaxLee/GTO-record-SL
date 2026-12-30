@@ -1296,14 +1296,14 @@ export function Decision({ initial, go }: { initial?: string; go: (n: number, q?
             .map((g) => (
               <Evidence key={g.id} g={g} start={begin} />
             ))}
-          <a href="/Pocket-Solver-1.6.zip" download className="link">
+          <a href="./Pocket-Solver-1.6.zip" download className="link">
             <Download size={17} /> 1.6 三街复算程序与逐手对照表
           </a>
           <small>复算旧版时请将以下两包解压到同一目录，按 README 操作。</small>
-          <a href="/Pocket-Solver-1.5.zip" download className="link">
+          <a href="./Pocket-Solver-1.5.zip" download className="link">
             <Download size={17} /> 1.5 复算工具与范围数据（1/2）
           </a>
-          <a href="/Pocket-Deep-1.5.zip" download className="link">
+          <a href="./Pocket-Deep-1.5.zip" download className="link">
             <Download size={17} /> 1.5 三街策略快照（2/2）
           </a>
         </section>

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Equity } from './Equity'
+import { Equity } from './Equity.tsx'
 import { calculateEquity, equitySteps, evaluate7, parseRange, rangeCombos } from './equity'
 import { matrix } from './lessons'
 

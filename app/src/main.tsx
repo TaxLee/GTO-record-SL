@@ -28,8 +28,8 @@ import './solver.css'
 import './personal.css'
 import { exampleHand, exampleRule } from './examples'
 import { ReviewHub } from './ReviewHub'
-import { Replay } from './Replay'
-import { Equity } from './Equity'
+import { Replay } from './Replay.tsx'
+import { Equity } from './Equity.tsx'
 import { SolverLab } from './SolverLab'
 import { Academy } from './Academy'
 import { Coach } from './Coach'
@@ -334,7 +334,7 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
       <header className="mast">
         <div className="mastIn">
           <button className="brand" onClick={() => tab(0)}>
-            <img src="/spade.svg" width="34" height="34" alt="" />
+            <img src="./spade.svg" width="34" height="34" alt="" />
             Pocket <span>德扑账本</span>
           </button>
           <nav>
@@ -431,4 +431,4 @@ loadDB()
     ),
   )
 if (import.meta.env.PROD && 'serviceWorker' in navigator)
-  navigator.serviceWorker.register('/sw.js').catch(() => console.warn('离线缓存暂不可用'))
+  navigator.serviceWorker.register('./sw.js').catch(() => console.warn('离线缓存暂不可用'))

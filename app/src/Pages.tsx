@@ -91,7 +91,7 @@ export function Home(p: Props & { goHistory: () => void }) {
   return (
     <div className="home">
       <section className="summary">
-        <img src="/hand.svg" alt="" />
+        <img src="./hand.svg" alt="" />
         <div className="sumBtns">
           <button onClick={() => toggle(!all)}>
             {all ? '累计' : '本月'}净盈亏
