@@ -3,7 +3,7 @@ export PATH := $(CURDIR)/.local/node24/bin:$(CURDIR)/.local/python/bin:$(PATH)
 PYTHON ?= python3.12
 PORT ?= 17170
 REPO ?= GTO-record-SL
-.PHONY: start install web solver frozen audit proof pages check
+.PHONY: start install web solver frozen audit proof b2-check pages check
 
 start:
 	cd app && npm start -- --host 127.0.0.1 --port $(PORT) --strictPort
@@ -30,6 +30,10 @@ proof:
 	"$(PYTHON)" -B -m scripts.b1.verify
 	"$(PYTHON)" -B -m unittest scripts.b1.test_verify
 
+b2-check:
+	"$(PYTHON)" -B -m scripts.b2.verify
+	"$(PYTHON)" -B -m unittest scripts.b2.test_verify
+
 audit:
 	cd app && node --import tsx ../scripts/audit-state.mjs
 
@@ -37,4 +41,4 @@ pages: web
 	cd app && node tools/pages.mjs "$(REPO)"
 	node scripts/check-pages.mjs "$(REPO)"
 
-check: pages solver proof frozen
+check: pages solver proof b2-check frozen

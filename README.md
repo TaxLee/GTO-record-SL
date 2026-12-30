@@ -12,7 +12,7 @@
 
 **使用提醒**　不同站点、浏览器和本机端口的记录互不自动同步。换地址前先导出 JSON，在新地址预览并核对冲突。账本备份不含草稿、训练进度或本地策略。线上 v1.7.1 请在单窗编辑，导入前结束编辑并备份，导入后刷新。开发版遇到写入冲突会暂停保存，建议先导出当前内容。不要把账本或备份上传到仓库。
 
-[v1.7.0 审查报告](docs/REVIEW-v1.7.md) · [v1.8 分阶段开发计划](docs/PLAN-v1.8.md) · [部署工作流](.github/workflows/pages.yml)
+[B2 本地实验](docs/TEST-v1.8-B2.md) · [复核和重算说明](scripts/b2/README.md) · [v1.7.0 审查报告](docs/REVIEW-v1.7.md) · [v1.8 分阶段开发计划](docs/PLAN-v1.8.md) · [部署工作流](.github/workflows/pages.yml)
 
 ## 代码与证据
 
@@ -46,12 +46,13 @@ python3.12 -m venv .local/python
 .local/python/bin/python -m pip install -r app/solver/position15/requirements.txt
 make solver
 make proof
+make b2-check
 make frozen
 make pages
 ```
 
 - `make web` 运行 166 项单测、严格类型检查、根路径生产构建、题库断言、41 项主流程、13 项训练交互和离线缓存检查。
-- `make audit` 使用合成数据重现已知缺陷，输出用于诊断，不能作为通过标志。`make solver` 核对保存证据、适配器与逐路径贡献。`make frozen` 在临时目录重建固定续局的原生 OpenSpiel 翻牌核验。`make proof` 核对两份交接清单、800 份输入、B1 存档和反例。以上命令不启动全树求解。
-- `make pages` 先验收 Web，再为 GitHub Pages 的 `/GTO-record-SL/` 路径重新生成 `app/dist` 并模拟离线缓存。`make check` 合并 Pages、求解证据、A/B1 复核和固定续局测试，仅做本地构建与验证。构建会清空 `app/dist/`，请将要保留的 ZIP 放在仓库顶层 `dist/`。两种构建依次执行，发布到 Netlify 前用根路径构建。
+- `make audit` 使用合成数据重现已知缺陷，输出用于诊断，不能作为通过标志。`make solver` 核对保存证据、适配器与逐路径贡献。`make frozen` 在临时目录重建固定续局的原生 OpenSpiel 翻牌核验。`make proof` 核对两份交接清单、800 份输入、B1 存档和反例。`make b2-check` 读取 B2 的公开路径和运行清单，核对 16 份策略的根结果与分街贡献。以上命令不启动全树求解。
+- `make pages` 先验收 Web，再为 GitHub Pages 的 `/GTO-record-SL/` 路径重新生成 `app/dist` 并模拟离线缓存。`make check` 合并 Pages、求解证据、A、B1、B2 复核和固定续局测试，仅做本地构建与验证。构建会清空 `app/dist/`，请将要保留的 ZIP 放在仓库顶层 `dist/`。两种构建依次执行，发布到 Netlify 前用根路径构建。
 - 本分支的 Pages 工作流使用 `make check`，只有 `main` 能上传站点产物和发布。单独的 B1 工作流随原运行记录保留，本地复核无需启动它。
 - 复核原始交接包时，将 `CHECK_DIR` 设为已有空目录，运行 `git archive 461e155 app | tar -x -C "$CHECK_DIR"`，再执行 `node "$CHECK_DIR/app/handoff/check.mjs" integrity`。原校验表对应 919 个交接文件。发布版保留了原校验表，调整了蓝白默认主题、署名、macOS 模块导入和两个托管平台的资源路径及离线缓存。
