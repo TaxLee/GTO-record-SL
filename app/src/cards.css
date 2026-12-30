@@ -122,6 +122,12 @@
 .pc-close {
   width: 44px;
 }
+@media (max-width: 815px) {
+  /* Keep the confirmation button scrollable above the host's bottom badge. */
+  .pc-panel {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
 @media (max-width: 610px) {
   .pc-deck {
     grid-template-columns: repeat(7, minmax(0, 1fr));

@@ -37,6 +37,47 @@ async function ledger(page) {
   }))
 }
 
+async function mobileNavigation(browser, url, errors) {
+  const ctx = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 392, height: 658 } })
+  ctx.setDefaultTimeout(6000)
+  const p = await ctx.newPage()
+  p.on('pageerror', e => errors.push(e.message))
+  await p.goto(url)
+  await input(p).waitFor()
+  // Simulate the host badge at the size seen on a phone. No third-party script is loaded.
+  await p.evaluate(() => {
+    const badge = document.createElement('div')
+    badge.id = 'test-badge'
+    badge.style.cssText = 'position:fixed;right:16px;bottom:16px;width:171px;height:38px;z-index:2147483647'
+    document.body.appendChild(badge)
+  })
+  const tabs = p.locator('nav button')
+  async function checkTargets() {
+    assert.deepEqual(await tabs.allTextContents(), ['记账', '历史', '复盘', '统计', '学习'])
+    assert(await tabs.evaluateAll(buttons => {
+      const badge = document.getElementById('test-badge').getBoundingClientRect()
+      return buttons.every(b => {
+        const r = b.getBoundingClientRect()
+        return r.top >= 0 && r.bottom <= badge.top && b.offsetHeight >= 44 && b.offsetWidth >= 44 &&
+          b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+      })
+    }), 'Each tab must remain visible and tappable above the badge')
+  }
+  await checkTargets()
+  await input(p).focus()
+  await p.setViewportSize({ width: 320, height: 340 })
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  assert(await p.evaluate(() => window.scrollY > 0))
+  await checkTargets()
+  for (const name of ['历史', '复盘', '统计', '学习', '记账']) {
+    await tabs.filter({ hasText: name }).tap()
+    await p.locator('nav [aria-current=page]').filter({ hasText: name }).waitFor()
+    await checkTargets()
+  }
+  await ctx.close()
+  console.log('OK mobile navigation with badge, scroll, focused input and five tab changes')
+}
+
 // Keep the same origin and profile. Disable service workers only in this test
 // so a stale page shell cannot simulate a successful version switch.
 async function versions(browser, url, stable, errors) {
@@ -94,6 +135,7 @@ async function run() {
   const errors = []
   try {
     console.log('Chromium', browser.version())
+    await mobileNavigation(browser, url, errors)
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
     context.setDefaultTimeout(6000)
     context.on('page', p => p.on('pageerror', e => errors.push(e.message)))
