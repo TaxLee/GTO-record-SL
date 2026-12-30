@@ -1,0 +1,44 @@
+{
+  "counts": {
+    "public": [
+      10,
+      22,
+      30
+    ],
+    "canonicalSlots": [
+      2050,
+      103730,
+      4151250
+    ],
+    "physicalInfosets": [
+      2050,
+      211970,
+      13296300
+    ],
+    "physicalActions": [
+      5330,
+      443210,
+      27479020
+    ]
+  },
+  "handCounts": [
+    138,
+    272
+  ],
+  "legalPairs": 32452,
+  "orderedRunouts": 64254960,
+  "canonicalBoards": [
+    1,
+    23,
+    675
+  ],
+  "mode": "legacy",
+  "sha256": {
+    "os100.bin": "07d9add47bf26060da9ca81e3abf270fe5414c07e4851657c352d975150735d9",
+    "os200.bin": "b71bfe36082170761208cc41ed096fec7e3c162e5b7dbd26d5f725192e3359a6",
+    "os400.bin": "66ef7a7a89b5f4509f21542a929365cc55a6d197be4575b50606790b173408f3",
+    "os50.bin": "f4cef29ac0fcf892b0efe74381d5f549866f91302fd856a60323665169313742",
+    "os800.bin": "b1dcde0e9af2bfb4bbe262f865a9d545aa092ef65cb44ec2ed84d9f0d125042d",
+    "public.bin": "57f6c496750c01407eec655f290466a6031bb1ed10a19791146a3cfbd8c2a42d"
+  }
+}

@@ -1,0 +1,119 @@
+[
+  {
+    "openSpiel": {
+      "format": "pocket.result.v1",
+      "request": {
+        "format": "pocket.solve.v1",
+        "game": "NLHE-HU-river-check-bet-fold-call-v1",
+        "board": [
+          "Qh",
+          "8s",
+          "6s",
+          "2c",
+          "7h"
+        ],
+        "pot": 280,
+        "bet": 140,
+        "effectiveStack": 860,
+        "ip": [
+          "AsQs",
+          "JsTs"
+        ],
+        "oop": [
+          "KdQd"
+        ]
+      },
+      "engine": "OpenSpiel 2.0.2 / CFR+",
+      "iterations": 6000,
+      "ipBet": [
+        0.9999999722268511,
+        0.3333768284255031
+      ],
+      "oopCall": [
+        0.6666661468297053
+      ],
+      "nashConv": 0.0031193777469127326
+    },
+    "maxFrequencyDeltaPP": 6.317434342317796e-06,
+    "texasNashConvPct": 0.0011116266250610352,
+    "openSpielNashConvPct": 0.0011140634810366233
+  },
+  {
+    "openSpiel": {
+      "format": "pocket.result.v1",
+      "request": {
+        "format": "pocket.solve.v1",
+        "game": "NLHE-HU-river-check-bet-fold-call-v1",
+        "board": [
+          "Qh",
+          "8s",
+          "6s",
+          "2c",
+          "7h"
+        ],
+        "pot": 280,
+        "bet": 280,
+        "effectiveStack": 860,
+        "ip": [
+          "AsQs",
+          "JsTs"
+        ],
+        "oop": [
+          "KdQd"
+        ]
+      },
+      "engine": "OpenSpiel 2.0.2 / CFR+",
+      "iterations": 6000,
+      "ipBet": [
+        0.9999999722268511,
+        0.5
+      ],
+      "oopCall": [
+        0.5
+      ],
+      "nashConv": 3.888240854621472e-06
+    },
+    "maxFrequencyDeltaPP": 2.7773148891796495e-06,
+    "texasNashConvPct": 0.0,
+    "openSpielNashConvPct": 1.3886574480790972e-06
+  },
+  {
+    "openSpiel": {
+      "format": "pocket.result.v1",
+      "request": {
+        "format": "pocket.solve.v1",
+        "game": "NLHE-HU-river-check-bet-fold-call-v1",
+        "board": [
+          "Qh",
+          "8s",
+          "6s",
+          "2c",
+          "7h"
+        ],
+        "pot": 280,
+        "bet": 420,
+        "effectiveStack": 860,
+        "ip": [
+          "AsQs",
+          "JsTs"
+        ],
+        "oop": [
+          "KdQd"
+        ]
+      },
+      "engine": "OpenSpiel 2.0.2 / CFR+",
+      "iterations": 6000,
+      "ipBet": [
+        0.9999999722268511,
+        0.6000488689136831
+      ],
+      "oopCall": [
+        0.3998875942959764
+      ],
+      "nashConv": 0.026005102798038138
+    },
+    "maxFrequencyDeltaPP": 1.8150949265827165e-05,
+    "texasNashConvPct": 0.009287893772125244,
+    "openSpielNashConvPct": 0.009287536713583488
+  }
+]

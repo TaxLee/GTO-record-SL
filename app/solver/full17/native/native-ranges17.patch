@@ -1,0 +1,36 @@
+--- a/src/solver/PCfrSolver.cpp
++++ b/src/solver/PCfrSolver.cpp
+@@ -733,6 +733,33 @@
+ }
+ 
+ void PCfrSolver::train() {
++    // Pocket 1.7, 2026-12-30. Audit the exact range order and float32 values
++    // used by this native instance, without changing the training recursion.
++    if(std::getenv("POCKET_AUDIT_RANGES")){
++        std::ofstream audit("ranges.txt");
++        audit.precision(10);
++        for(int s=0;s<2;s++)
++            for(auto &h:ranges[s])audit<<s<<" "<<h.toString()<<" "<<h.weight<<"\n";
++        if(!audit)throw runtime_error("range audit write failed");
++    }
++    if(std::getenv("POCKET_AUDIT_ONLY")){
++        std::ofstream desc("menu.txt");
++        auto walk=[&](auto &self,shared_ptr<GameTreeNode> n,int d,string path)->void{
++            if(n->getType()==GameTreeNode::CHANCE) {
++                self(self,std::dynamic_pointer_cast<ChanceNode>(n)->getChildren(),d+1,path);return;
++            }
++            if(n->getType()!=GameTreeNode::ACTION)return;
++            auto a=std::dynamic_pointer_cast<ActionNode>(n);
++            int side=a->getPlayer(), N=a->getActions().size();
++            desc << path << " " << side << " " << d << " " << ranges[side].size() << " " << N;
++            for(auto &act:a->getActions())desc << " " << act.toString();
++            desc << std::endl;
++            for(int j=0;j<N;j++)self(self,a->getChildrens()[j],d,path+std::to_string(j));
++        };
++        walk(walk,tree->getRoot(),0,"t");
++        if(!desc)throw runtime_error("menu audit write failed");
++        return;
++    }
+     pocket15::forced.init(tree->getRoot(),rrm,ranges,initial_board_long,deck.getCards().size());
+ 
+     vector<vector<PrivateCards>> player_privates(this->player_number);

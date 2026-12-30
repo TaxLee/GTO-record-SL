@@ -1,0 +1,52 @@
+{
+  "U40": {
+    "shape": [
+      138,
+      272
+    ],
+    "pairs": 32452,
+    "maxAbs": 0.0,
+    "eval7": "114213cc170a55a87057090e38acdad1311008893aaebbf03ed7f051b5eb905a",
+    "TexasSolver": "114213cc170a55a87057090e38acdad1311008893aaebbf03ed7f051b5eb905a"
+  },
+  "C100": {
+    "shape": [
+      273,
+      175
+    ],
+    "pairs": 42028,
+    "maxAbs": 0.0,
+    "eval7": "3905f7421f868162f0b95f8ee79f24a05a9174f6f8b35b137c8c335f22918ef0",
+    "TexasSolver": "3905f7421f868162f0b95f8ee79f24a05a9174f6f8b35b137c8c335f22918ef0"
+  },
+  "H200": {
+    "shape": [
+      178,
+      197
+    ],
+    "pairs": 30907,
+    "maxAbs": 0.0,
+    "eval7": "27280d3e1f2fe9f2a4cb54163df13b1c9fe53c24eb6cb042609532c437f3b410",
+    "TexasSolver": "27280d3e1f2fe9f2a4cb54163df13b1c9fe53c24eb6cb042609532c437f3b410"
+  },
+  "B100": {
+    "shape": [
+      581,
+      872
+    ],
+    "pairs": 461970,
+    "maxAbs": 0.0,
+    "eval7": "9478f60925d44e5565873effa10a0e3a60e774412fe259e510a124981dbe86ae",
+    "TexasSolver": "9478f60925d44e5565873effa10a0e3a60e774412fe259e510a124981dbe86ae"
+  },
+  "M40C": {
+    "shape": [
+      5,
+      5
+    ],
+    "pairs": 22,
+    "maxAbs": 0.0,
+    "eval7": "210684c823fac2b31338d65448372065af3eaf8fcf3929f2cce1216a38873de9",
+    "TexasSolver": "210684c823fac2b31338d65448372065af3eaf8fcf3929f2cce1216a38873de9"
+  }
+}

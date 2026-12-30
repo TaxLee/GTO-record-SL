@@ -1,0 +1,22 @@
+{
+  "nodes": 24733,
+  "infosets": 320,
+  "classes": [
+    1
+  ],
+  "merged": false,
+  "expandedInfosets": 320,
+  "id": "riverA",
+  "ts": {
+    "ip": 72.89724166247649,
+    "nash": 0.002287881732952357,
+    "iteration": 3200,
+    "maxError": 5.684341886080802e-14
+  },
+  "os": {
+    "ip": 72.89724166276545,
+    "nash": 0.002287887002838218,
+    "iteration": 3200,
+    "maxError": 2.149391775674303e-13
+  }
+}

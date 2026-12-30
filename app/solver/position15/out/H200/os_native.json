@@ -1,0 +1,25 @@
+{
+  "key": "H200",
+  "n": [
+    178,
+    197
+  ],
+  "orbits": [
+    178,
+    197
+  ],
+  "pairs": 30907,
+  "pairedOrbits": 30907,
+  "nodes": 16,
+  "infosets": 3000,
+  "mass": 12696.147,
+  "efgNodes": 1390994,
+  "osInfosets": 3000,
+  "directSteps": 10,
+  "maxPolicyDiff": 0.0,
+  "entries": 8250,
+  "final": {
+    "ip": 42.458808172068046,
+    "nash": 0.008425429222197689
+  }
+}

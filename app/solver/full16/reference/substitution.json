@@ -1,0 +1,278 @@
+{
+  "diagnosticOnly": true,
+  "reachFloor": 1e-05,
+  "root": {
+    "TT": {
+      "ip": 36.976972752987535,
+      "oop": 53.023027247012465,
+      "flopNash": 0.0023495477363120187,
+      "flopGains": [
+        0.0006782490651122686,
+        0.0016712986711997502
+      ]
+    },
+    "TO": {
+      "ip": 36.97749712893341,
+      "oop": 53.02250287106659,
+      "flopNash": 0.02627722764659879,
+      "flopGains": [
+        0.009772996182000782,
+        0.016504231464598007
+      ]
+    },
+    "OT": {
+      "ip": 36.98224197240515,
+      "oop": 53.01775802759485,
+      "flopNash": 0.05080111965979306,
+      "flopGains": [
+        0.018356016393514807,
+        0.03244510326627825
+      ]
+    },
+    "OO": {
+      "ip": 36.983009279248115,
+      "oop": 53.016990720751885,
+      "flopNash": 0.03207623833444906,
+      "flopGains": [
+        0.011233648265156049,
+        0.02084259006929301
+      ]
+    }
+  },
+  "overall": {
+    "count": 2050,
+    "finite": 2050,
+    "sumMinReach": 2.204536560192081,
+    "weighted": {
+      "TV": 0.018848406370621462,
+      "maxAbsQ": 0.005949651293824687,
+      "maxAbsLoss": 0.005846606351248764,
+      "maxAbsQFlop": 0.004443310495939094,
+      "maxAbsQLater": 0.00443293679613339,
+      "maxAbsLossFlop": 0.0042953617206132125,
+      "maxAbsLossLater": 0.004351981246657299
+    },
+    "tvOver3pp": 603,
+    "qOver1pct": 691,
+    "lossOverHalfPct": 978,
+    "tvOver3ppAndLossAtMostHalfPct": 288
+  },
+  "below": {
+    "count": 998,
+    "finite": 998,
+    "sumMinReach": 0.00033236973259976536,
+    "weighted": {
+      "TV": 0.0509097781800912,
+      "maxAbsQ": 0.013150974604789804,
+      "maxAbsLoss": 0.012920265409464653,
+      "maxAbsQFlop": 0.010733067044872516,
+      "maxAbsQLater": 0.004454215620823635,
+      "maxAbsLossFlop": 0.010581024202444358,
+      "maxAbsLossLater": 0.004419364741685246
+    },
+    "tvOver3pp": 378,
+    "qOver1pct": 490,
+    "lossOverHalfPct": 662,
+    "tvOver3ppAndLossAtMostHalfPct": 139
+  },
+  "atLeast": {
+    "count": 1052,
+    "finite": 1052,
+    "sumMinReach": 2.204204190459482,
+    "weighted": {
+      "TV": 0.018843571868617875,
+      "maxAbsQ": 0.00594856541352667,
+      "maxAbsLoss": 0.005845539721314999,
+      "maxAbsQFlop": 0.004442362069876151,
+      "maxAbsQLater": 0.004432933587520819,
+      "maxAbsLossFlop": 0.004294413911890531,
+      "maxAbsLossLater": 0.004351971085967868
+    },
+    "tvOver3pp": 225,
+    "qOver1pct": 201,
+    "lossOverHalfPct": 316,
+    "tvOver3ppAndLossAtMostHalfPct": 149
+  },
+  "byNode": {
+    "t": {
+      "count": 272,
+      "finite": 272,
+      "sumMinReach": 0.9999999999999994,
+      "weighted": {
+        "TV": 0.02661102390220764,
+        "maxAbsQ": 0.004848953583867626,
+        "maxAbsLoss": 0.004801637654970024,
+        "maxAbsQFlop": 0.005475929461439495,
+        "maxAbsQLater": 0.004440740848262951,
+        "maxAbsLossFlop": 0.0053174004260674946,
+        "maxAbsLossLater": 0.00427630355510184
+      },
+      "tvOver3pp": 121,
+      "qOver1pct": 54,
+      "lossOverHalfPct": 97,
+      "tvOver3ppAndLossAtMostHalfPct": 76
+    },
+    "t0": {
+      "count": 138,
+      "finite": 138,
+      "sumMinReach": 0.4456335629263846,
+      "weighted": {
+        "TV": 0.01743638580757423,
+        "maxAbsQ": 0.008163166991226888,
+        "maxAbsLoss": 0.007861165970426192,
+        "maxAbsQFlop": 0.0074324180779318525,
+        "maxAbsQLater": 0.0029460052731785534,
+        "maxAbsLossFlop": 0.007162300816101488,
+        "maxAbsLossLater": 0.003018463911378617
+      },
+      "tvOver3pp": 33,
+      "qOver1pct": 49,
+      "lossOverHalfPct": 70,
+      "tvOver3ppAndLossAtMostHalfPct": 14
+    },
+    "t01": {
+      "count": 272,
+      "finite": 272,
+      "sumMinReach": 0.1431660386833361,
+      "weighted": {
+        "TV": 0.016962529441447237,
+        "maxAbsQ": 0.014566178553480582,
+        "maxAbsLoss": 0.014550626157134683,
+        "maxAbsQFlop": 0.0015752264019572764,
+        "maxAbsQLater": 0.014077829673037345,
+        "maxAbsLossFlop": 0.0014610716037674084,
+        "maxAbsLossLater": 0.013892868361753241
+      },
+      "tvOver3pp": 75,
+      "qOver1pct": 69,
+      "lossOverHalfPct": 85,
+      "tvOver3ppAndLossAtMostHalfPct": 60
+    },
+    "t011": {
+      "count": 138,
+      "finite": 138,
+      "sumMinReach": 0.03573415337652448,
+      "weighted": {
+        "TV": 1.626260075218019e-05,
+        "maxAbsQ": 0.003362883378324155,
+        "maxAbsLoss": 0.003362883378324076,
+        "maxAbsQFlop": 0.003362883378324155,
+        "maxAbsQLater": 0.0,
+        "maxAbsLossFlop": 0.003362883378324076,
+        "maxAbsLossLater": 0.0
+      },
+      "tvOver3pp": 15,
+      "qOver1pct": 9,
+      "lossOverHalfPct": 15,
+      "tvOver3ppAndLossAtMostHalfPct": 15
+    },
+    "t02": {
+      "count": 272,
+      "finite": 272,
+      "sumMinReach": 4.354396211344806e-06,
+      "weighted": {
+        "TV": 0.06458357790891937,
+        "maxAbsQ": 0.04976484573725111,
+        "maxAbsLoss": 0.046519800644552724,
+        "maxAbsQFlop": 0.02137233169100075,
+        "maxAbsQLater": 0.035161532259043386,
+        "maxAbsLossFlop": 0.020660767745613023,
+        "maxAbsLossLater": 0.03476823272578228
+      },
+      "tvOver3pp": 140,
+      "qOver1pct": 248,
+      "lossOverHalfPct": 272,
+      "tvOver3ppAndLossAtMostHalfPct": 0
+    },
+    "t021": {
+      "count": 138,
+      "finite": 138,
+      "sumMinReach": 2.0127663799311134e-06,
+      "weighted": {
+        "TV": 0.009007599366131488,
+        "maxAbsQ": 0.010404210603835246,
+        "maxAbsLoss": 0.010333557139353144,
+        "maxAbsQFlop": 0.010404210603835246,
+        "maxAbsQLater": 0.0,
+        "maxAbsLossFlop": 0.010333557139353144,
+        "maxAbsLossLater": 0.0
+      },
+      "tvOver3pp": 33,
+      "qOver1pct": 79,
+      "lossOverHalfPct": 102,
+      "tvOver3ppAndLossAtMostHalfPct": 21
+    },
+    "t1": {
+      "count": 138,
+      "finite": 138,
+      "sumMinReach": 0.5443787163118039,
+      "weighted": {
+        "TV": 0.008597260120218737,
+        "maxAbsQ": 0.00405392176506029,
+        "maxAbsLoss": 0.003974956292116422,
+        "maxAbsQFlop": 0.0008173180066291428,
+        "maxAbsQLater": 0.0036786252352209612,
+        "maxAbsLossFlop": 0.0007606217545373495,
+        "maxAbsLossLater": 0.0036421927627406504
+      },
+      "tvOver3pp": 15,
+      "qOver1pct": 18,
+      "lossOverHalfPct": 18,
+      "tvOver3ppAndLossAtMostHalfPct": 15
+    },
+    "t11": {
+      "count": 272,
+      "finite": 272,
+      "sumMinReach": 0.035440729049246375,
+      "weighted": {
+        "TV": 0.0013498919412392159,
+        "maxAbsQ": 0.006035566425105237,
+        "maxAbsLoss": 0.006035566420454522,
+        "maxAbsQFlop": 0.006035566425105237,
+        "maxAbsQLater": 0.0,
+        "maxAbsLossFlop": 0.006035566420454522,
+        "maxAbsLossLater": 0.0
+      },
+      "tvOver3pp": 27,
+      "qOver1pct": 32,
+      "lossOverHalfPct": 80,
+      "tvOver3ppAndLossAtMostHalfPct": 21
+    },
+    "t2": {
+      "count": 138,
+      "finite": 138,
+      "sumMinReach": 0.0001441651319840393,
+      "weighted": {
+        "TV": 0.0925605937682865,
+        "maxAbsQ": 0.014507286863824385,
+        "maxAbsLoss": 0.014226293853374275,
+        "maxAbsQFlop": 0.013203177873942406,
+        "maxAbsQLater": 0.00559125083970199,
+        "maxAbsLossFlop": 0.01288809902200619,
+        "maxAbsLossLater": 0.005541147974714618
+      },
+      "tvOver3pp": 84,
+      "qOver1pct": 59,
+      "lossOverHalfPct": 123,
+      "tvOver3ppAndLossAtMostHalfPct": 15
+    },
+    "t21": {
+      "count": 272,
+      "finite": 272,
+      "sumMinReach": 3.2827550210977246e-05,
+      "weighted": {
+        "TV": 0.0014953680439989572,
+        "maxAbsQ": 0.025419720947224406,
+        "maxAbsLoss": 0.02541534365325249,
+        "maxAbsQFlop": 0.025419720947224406,
+        "maxAbsQLater": 0.0,
+        "maxAbsLossFlop": 0.02541534365325249,
+        "maxAbsLossLater": 0.0
+      },
+      "tvOver3pp": 60,
+      "qOver1pct": 74,
+      "lossOverHalfPct": 116,
+      "tvOver3ppAndLossAtMostHalfPct": 51
+    }
+  }
+}

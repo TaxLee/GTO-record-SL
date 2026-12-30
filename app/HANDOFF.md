@@ -1,0 +1,85 @@
+# Pocket v1.7 → Codex
+
+**接手目标**　在原应用上继续维护，先确认与已发布的 v1.7 行为一致。此包可用于本地开发，未连接生产站点。仅做交接时不需要启动新版本求解。
+
+## 1　用 Codex 打开
+
+解压后打开含有本文件、AGENTS.md 和 package.json 的项目根目录。可直接发送下面一段话。
+
+> 接手当前目录的 Pocket v1.7。请先阅读 AGENTS.md 和 HANDOFF.md，在不改动业务代码和线上站点的前提下运行可用的基线检查。核对 746 道计分题、200 道观察题及 200 BB 主树禁用计分的原因。说明哪些测试通过、哪些尚未运行，再给出 200 BB 双引擎收敛的首个可验证实验方案。先不要执行全规模求解或部署。
+
+原私有站点（公开副本已移除地址） 的第 8 个托管版本对应应用 v1.7.0，源提交为 `e84c4d227c64eb4855e16f55fec0ccc1f10654cf`。初始 915 个受控文件中仅排除托管绑定 .openai/hosting.json，其余 914 个文件的 SHA-256 见 handoff/baseline.json。交接说明、校验工具和独立测试依赖为导出时新增。未携带 Git 历史、私有凭据、用户账本、生产浏览器缓存或第三方求解器二进制。
+
+## 2　先验收，再开发
+
+从本目录运行。首次安装依赖需要 npm 软件源或完整缓存。只查看应用时运行前三条即可。启动后按 Vite 输出的地址打开，在地址末尾加 /#depth 可直达训练页面。原项目没有 dev 脚本。
+
+~~~bash
+node handoff/check.mjs integrity
+npm ci
+npm start
+~~~
+
+在另一终端从项目根目录运行以下命令。Node 24 已验证。测试不访问原用户账本。
+
+~~~bash
+npm ci --prefix handoff/qa
+node handoff/check.mjs web
+~~~
+
+期望 143 项单元测试和 26 项模拟交互测试通过。中间会执行 TypeScript 检查、生产构建与客户端题量断言。生产包较大，Vite 可能提示分块警告。交互测试基于 jsdom 和 fake-indexeddb，无法替代手机真机、离线首次安装和系统浏览器升级测试。
+
+如需核对已保存的数值证据，推荐 Linux x86-64 和 Python 3.12。可在项目外创建独立环境。
+
+~~~bash
+python3.12 -m venv ../pocket17-venv
+source ../pocket17-venv/bin/activate
+python -m pip install -r solver/position15/requirements.txt
+node handoff/check.mjs solver
+~~~
+
+命令检查原生 TexasSolver 保存的范围和行动菜单，并重验题目、最佳回应摘要与行动 EV 证据。预期末行前出现 `OK 248 graded 44 observations`。这是本版本新增数。依赖全部可用时，`node handoff/check.mjs all` 可依次执行上述校验。修改代码后，完整性校验会有预期差异，日常开发可分开执行 web 和 solver。
+
+## 3　文件导航
+
+| 工作 | 入口 | 注意事项 |
+|---|---|---|
+| 路由、移动端页面 | src/main.tsx、src/Pages.tsx、src/Depth17.tsx | 旧版深度训练入口 #full 与新版 #depth 分开 |
+| 整局账本与个人分析 | src/model.ts、storage.ts、stakes.ts、logic.ts、personal.ts | 账本导出 v3，导入兼容 v1–v3。保留未填与零的区别 |
+| 手牌复盘和权益 | src/Replay.tsx、replay.ts、equity.ts、sidePots.ts | 复盘、边池、多人权益和教学求解分别维护 |
+| 题库与判分 | src/evPractice.ts、evLogic.ts、Decision.tsx | 题目 ID 与历史记录绑定。保留旧 ID，避免重复计分 |
+| 题库输入与分析 | src/evData17.json、src/analysis17.json | 前者为逐题证据，后者含两个深度及两棵交换先验的对照树 |
+| 翻前与三街程序 | solver/position15、solver/full16、solver/full17 | 先读 full17/README.md 和 position15/RANGES.md |
+| 求解、独立评价 | solver/full17/dcfr.cpp、plus17.cpp、evaluate17.cpp、paired17.py | 全树求解和原生子任务核验的覆盖范围不同 |
+| 复核与导出 | solver/full17/main17.py、local17.py、collect17.py、verify17.py | 注意检查点、阻断、双方后验和跨街概率 |
+| 测试与展示 | src/depth17.test.ts、src/evPractice.test.ts、tests/flows.cjs、public/Pocket-Depth-1.7.html | 报告可直接离线打开。tools/package17.py 生成站内复算包，不能替代全部项目 |
+| 原始证据 | solver/full17/data/{100,200} | main/lines.csv 为逐路径统计，turn 和 river 为独立条件重算，ref 为固定续局核对 |
+
+原站点中的历史 ZIP 都在 public 目录。sw.mjs 生成离线缓存时跳过 ZIP。应用数据存于原浏览器的 IndexedDB 和 localStorage，切换域名、端口或设备后不会自动迁移。需要转移账本时，在原站点另行导出备份并在本地预览导入，训练历史单独管理。不要把真实明细交给自动化测试。
+
+## 4　现有结果与边界
+
+六人桌 UTG 开到 2.5 BB、BB 再加到 11 BB、UTG 跟注。Q♠ 8♠ 6♠，初始底池 22.5 BB 即 90 筹码。UTG 有位置，BB 翻后先行动。翻牌首注 ⅓ 或 ⅔ 池，转牌 ⅔ 池，河牌满池。加注为补跟后底池的 60%、100%、100%，受有效后手限制。每手合法配对有 1,980 种有序发牌。完整范围指该局面教学先验中所有正权组合，未做实战样本校准。
+
+| 深度 | 合法配对 | TS / OS 末轮 | TS / OS 三街 NashConv 除以起始池 | 主树计分 | 条件计分 | 观察 |
+|---|---:|---:|---:|---:|---:|---:|
+| 100 BB | 44,996 | 600 / 1,000 | 0.0670% / 0.0597% | 120 | 64 | 26 |
+| 200 BB | 48,904 | 800 / 1,200 | 0.0740% / 0.1557% | 0 | 64 | 18 |
+
+全库 746 道计分、200 道观察。v1.7 增加 248 道计分、44 道观察。200 BB 的 64 道计分题是独立重算的转牌和河牌题，各 32 道。原树未通过。对 OpenSpiel 前 400 轮只保留 5% 平均权重，末轮仍有 0.1140% 的误差。重算条件题不表示父树收敛。
+
+两套全树程序分别按修订版 TexasSolver 双精度 DCFR 和 OpenSpiel 交替 CFR+ 实现。原生 TexasSolver 用于输入、菜单、小范围及条件求解。原生 OpenSpiel 固定转河策略后核对了 45,048 项翻牌行动 EV，另有小树和条件河牌验证。固定续局不能证明整棵三街树达到均衡。比较时以独立的全树最佳回应为准。
+
+计分门槛详见 solver/full17/README.md 和 src/evLogic.ts。双引擎各自 NashConv / 起始底池 ≤ 0.1%，不除以二。逐题至少核对双方各三个检查点，主树到达率 ≥ 0.001%，行动频率 TV ≤ 3%，各行动 EV 变化 ≤ 当前底池 1%，损失变化 ≤ 0.5%，容差分类一致，入选主树题对手后验 TV ≤ 10%。条件题还须跨两组父策略范围复核。阈值适用于训练选择，不代表均衡误差的统计置信区间。
+
+## 5　下一步候选工作，尚未执行
+
+**P0　定位 200 BB 偏离收益。** 先按 profile 和 path 对 main/lines.csv 去重，防止跨行动重复累加 best_response_contribution。按玩家、街次及路径排出贡献最大的节点，比较 800、1,000、1,200 轮。以不改博弈树、先验和判分门槛的原始线性平均为对照，预先确定后续检查点。将延长迭代与调整平均权重分开试验。对每个候选解完整计算两方最佳回应，再做跨引擎和逐题检查。全树过线不保证局部题目合格。
+
+- reproduce_full17.sh 固定了 os1200 和末三次检查点。延长迭代时同步审查 weight17.sh、late17.py、参考输入、最后检查点选择、条件父策略、导出和前端测试。现有包未带全树二进制，不能把摘要当作可续算的遗憾表。
+- 若用户决定全量重算，先读 solver/full17/reproduce_full17.sh 开头的编译与依赖说明。原生 TexasSolver 固定提交 02c8021ee1307c18aa1e76b772c6ae1451601bc6。另备工作盘约 20 GiB 及 /tmp 约 2 GiB。使用 GCC、OpenMP、Python 3.12，不禁用断言。输出写入新目录，保留原始基线与补丁许可。
+- 交付证据包括同树输入核对、两套全树误差、按街偏离贡献、对照解 EV、逐题准入统计、未通过原因及失败回归测试。未达门槛时保留观察状态。
+
+**P1　扩展翻牌类型。** 先选干燥高牌、湿润连张、对子、双色牌面做小树回归。prepare17.py 和花色置换按 Q♠8♠6♠ 设定。main17.py 使用三种非黑桃花色的置换并验证本例全部主树河牌为低到达，verify17.py 也有相应断言。换牌面后应重建可保持公牌及双方权重不变的对称组，把结果与无压缩枚举对照，再逐手判断河牌到达率。
+
+**P2　扩展位置。** 在原基线之外增加 BTN 对 BB、CO 对 BB 单次加注底池。分别重建翻前路径、死钱、后手和行动树。沿用两个深度交换先验的对照设计，避免把范围变化归为深度效应。

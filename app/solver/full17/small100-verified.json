@@ -1,0 +1,29 @@
+[
+  {
+    "actions": 154,
+    "zero": 23,
+    "mix": 2.220446049250313e-16,
+    "realization": 1.1102230246251565e-16,
+    "conditional": 6.661338147750939e-14,
+    "validReach1e5": 6.661338147750939e-14,
+    "zeroDefault": 0.0
+  },
+  {
+    "actions": 21896,
+    "zero": 5572,
+    "mix": 3.3306690738754696e-16,
+    "realization": 3.3306690738754696e-16,
+    "conditional": 2.7846258632280296e-10,
+    "validReach1e5": 8.149037000748649e-14,
+    "zeroDefault": 0.0
+  },
+  {
+    "actions": 1867662,
+    "zero": 579689,
+    "mix": 4.440892098500626e-16,
+    "realization": 3.3306690738754696e-16,
+    "conditional": 0.6049617232386932,
+    "validReach1e5": 9.936496070395151e-14,
+    "zeroDefault": 0.0
+  }
+]

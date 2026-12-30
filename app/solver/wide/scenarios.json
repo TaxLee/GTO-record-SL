@@ -1,0 +1,38 @@
+[
+  {
+    "id":"turnK",
+    "title":"K 高双黑桃面 · 转牌双街",
+    "context":"BTN 对 BB，翻牌 K♦ 9♠ 5♠，BB 过牌跟注。转牌 2♥，BB 先行动。转牌可下注 75% 底池，河牌可下注 50% 或 100%，允许全下加注。底牌是到达转牌的等权样本。",
+    "board":["Kd","9s","5s","2h"],"pot":80,"stack":120,
+    "ip":["KhKc","9d9c","5h5d","Ks9d","AsKc","AhKh","KsQs","KcJc","QhQc","Ad9d","AsJs","QsJs","JcTc","8s7s"],
+    "oop":["9h9c","5c5d","2s2c","Kh9h","9d5d","Ks5h","KhQh","KcTc","Js9c","Th9h","8h8d","As6s","QsTs","JcTc"],
+    "sizes":[[75],[50,100]],"raise":[100,100],"steps":[50,200,800]
+  },
+  {
+    "id":"riverA",
+    "title":"A 高干燥面 · 河牌薄价值",
+    "context":"BTN 对 BB，翻牌 A♣ 8♦ 3♠，BB 过牌跟注。转牌 6♥ 双方过牌，河牌 K♦。BB 先行动，可下注 1/3 或 3/4 底池，允许全下加注。用等权样本比较两对、顶对和错过的顺子听牌。",
+    "board":["Ac","8d","3s","6h","Kd"],"pot":120,"stack":180,
+    "ip":["AhAs","8h8s","6d6s","3c3h","KcKh","AsKs","AdKc","Ah8h","As3d","Ad6d","AsQs","AhQh","AdQc","AhJh","AdJs","AsTc","Ah5h","Ad4d","KcQc","KsQs","KhJh","QsQd","JcJh","TcTs","9c8c","8h7h","7h5h","7s5s","5c4c","5s4s","QcJc","Ts9s"],
+    "oop":["8s8c","6s6c","3h3d","Ah8h","As8c","Ad6d","As3c","8c6c","Kc8c","Ks6s","AsJs","AdTh","As9s","Ah7h","As5s","Ad4d","Ah2h","KhQh","KsJs","KcTc","Qc8c","Js8s","9h8h","8c7c","9s9d","7s7d","6c5c","7s5s","7d5d","5c4c","5d4d","9c7c"],
+    "sizes":[[33.333333,75]],"raise":[100],"steps":[50,200,800,3200]
+  },
+  {
+    "id":"riverJ",
+    "title":"同花与顺子 · 河牌阻断",
+    "context":"BTN 对 BB。翻牌 J♠ T♠ 4♦，BB 过牌跟注。转牌 7♥ 双方过牌，河牌 2♠。BB 先行动，可下注半池或满池，允许全下加注。双方取等权样本，保留坚果同花、顺子、单张黑桃和未完成的听牌。",
+    "board":["Js","Ts","4d","7h","2s"],"pot":100,"stack":200,
+    "ip":["AsKs","AsQs","As9s","As5s","KsQs","Ks9s","Qs9s","9s8s","8s6s","6s5s","9d8d","9h8h","9c8c","JcJh","TdTh","4c4h","7d7s","JhTh","JdTd","AsAd","KsKh","QsQc","AsJd","AcJh","KsJc","QhJh","AcTh","AsKc","AsQh","KsQd","KdQd","Qc9c","Kc9c","8h6h","6c5c","As8d"],
+    "oop":["As8s","As6s","As4s","As3s","KsQs","Ks8s","Qs9s","Qs8s","9s8s","8s6s","6s5s","5s4s","9d8d","9c8c","9h8h","4h4s","7d7c","TcTh","JdTd","Jc7c","Tc7c","Jh4h","KdJd","KsJh","QcJc","AsTh","AcTc","KsTd","9c9s","8d8s","As9c","As5c","KsQh","Qh9h","8c6c","6h5h"],
+    "sizes":[[50,100]],"raise":[100],"steps":[50,200,800,3200]
+  },
+  {
+    "id":"flopQ",
+    "title":"Q 高双黑桃面 · 三街跟踪",
+    "context":"BTN 对 BB，翻牌 Q♥ 8♠ 6♠。BB 先行动。双方保留顶对、强成牌与听牌的等权样本，每街允许半池下注及全下加注，金额受后手限制。",
+    "board":["Qh","8s","6s"],"pot":120,"stack":180,
+    "ip":["AsQs","JsTs","QdQc","AdAh","KcQd","9s7s"],
+    "oop":["KdQd","8d8c","6d6c","8h6h","Qs9s","Js9s"],
+    "sizes":[[50],[50],[50]],"raise":[100,100,100],"steps":[40,120,400]
+  }
+]

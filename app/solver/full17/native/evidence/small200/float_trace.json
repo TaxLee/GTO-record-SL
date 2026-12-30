@@ -1,0 +1,262 @@
+[
+  {
+    "k": "t0200",
+    "board": [
+      "Qs",
+      "8s",
+      "6s",
+      "4s"
+    ],
+    "hand": "Ks9s",
+    "seat": "IP",
+    "actions": [
+      "x",
+      "b140"
+    ],
+    "step": 1,
+    "own": 0.333333343267,
+    "compatibleOpponentMass": 0.000580246924073,
+    "cfv": -0.10800652951,
+    "actionCfv": [
+      -0.116484604776,
+      -0.0995284542441
+    ],
+    "previousRegrets": [
+      0.0,
+      0.0
+    ],
+    "currentStrategy": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "k": "t11",
+    "board": [
+      "Qs",
+      "8s",
+      "6s"
+    ],
+    "hand": "AsTs",
+    "seat": "OOP",
+    "actions": [
+      "c",
+      "r288",
+      "f"
+    ],
+    "step": 1,
+    "own": 0.333333343267,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 3.79062896627e-07,
+    "actionCfv": [
+      5.50135155208e-07,
+      1.70464045368e-06,
+      -1.11758708954e-06
+    ],
+    "previousRegrets": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "currentStrategy": [
+      0.333333343267,
+      0.333333343267,
+      0.333333343267
+    ]
+  },
+  {
+    "k": "t0200",
+    "board": [
+      "Qs",
+      "8s",
+      "6s",
+      "4s"
+    ],
+    "hand": "Ks9s",
+    "seat": "IP",
+    "actions": [
+      "x",
+      "b140"
+    ],
+    "step": 2,
+    "own": 0.0,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 0.0,
+    "actionCfv": [
+      0.0,
+      0.0
+    ],
+    "previousRegrets": [
+      -0.00423903763294,
+      0.00423903763294
+    ],
+    "currentStrategy": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "k": "t11",
+    "board": [
+      "Qs",
+      "8s",
+      "6s"
+    ],
+    "hand": "AsTs",
+    "seat": "OOP",
+    "actions": [
+      "c",
+      "r288",
+      "f"
+    ],
+    "step": 2,
+    "own": 0.500001251698,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 0.0,
+    "actionCfv": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "previousRegrets": [
+      8.55361292906e-08,
+      6.62788806949e-07,
+      -7.48324964661e-07
+    ],
+    "currentStrategy": [
+      0.114303454757,
+      0.885696530342,
+      0.0
+    ]
+  },
+  {
+    "k": "t0200",
+    "board": [
+      "Qs",
+      "8s",
+      "6s",
+      "4s"
+    ],
+    "hand": "Ks9s",
+    "seat": "IP",
+    "actions": [
+      "x",
+      "b140"
+    ],
+    "step": 3,
+    "own": 0.0,
+    "compatibleOpponentMass": 0.00174478557892,
+    "cfv": -0.285658866167,
+    "actionCfv": [
+      -0.183202505112,
+      -0.285658866167
+    ],
+    "previousRegrets": [
+      -0.00211951881647,
+      0.00313178449869
+    ],
+    "currentStrategy": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "k": "t11",
+    "board": [
+      "Qs",
+      "8s",
+      "6s"
+    ],
+    "hand": "AsTs",
+    "seat": "OOP",
+    "actions": [
+      "c",
+      "r288",
+      "f"
+    ],
+    "step": 3,
+    "own": 0.00927902664989,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 0.0,
+    "actionCfv": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "previousRegrets": [
+      6.31937595585e-08,
+      4.89665808345e-07,
+      -3.74162482331e-07
+    ],
+    "currentStrategy": [
+      0.114303462207,
+      0.885696589947,
+      0.0
+    ]
+  },
+  {
+    "k": "t0200",
+    "board": [
+      "Qs",
+      "8s",
+      "6s",
+      "4s"
+    ],
+    "hand": "Ks9s",
+    "seat": "IP",
+    "actions": [
+      "x",
+      "b140"
+    ],
+    "step": 4,
+    "own": 0.437297165394,
+    "compatibleOpponentMass": 1.28300392229e-13,
+    "cfv": -1.40152230099e-11,
+    "actionCfv": [
+      -1.34715476621e-11,
+      -3.14336161267e-11
+    ],
+    "previousRegrets": [
+      0.0841434299946,
+      0.00262634432875
+    ],
+    "currentStrategy": [
+      0.969732046127,
+      0.0302679631859
+    ]
+  },
+  {
+    "k": "t11",
+    "board": [
+      "Qs",
+      "8s",
+      "6s"
+    ],
+    "hand": "AsTs",
+    "seat": "OOP",
+    "actions": [
+      "c",
+      "r288",
+      "f"
+    ],
+    "step": 4,
+    "own": 0.0,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 0.0,
+    "actionCfv": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "previousRegrets": [
+      5.29948884775e-08,
+      4.10638421044e-07,
+      -1.87081241165e-07
+    ],
+    "currentStrategy": [
+      0.114303454757,
+      0.885696530342,
+      0.0
+    ]
+  }
+]

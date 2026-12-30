@@ -1,0 +1,142 @@
+[
+  {
+    "k": "t1001",
+    "board": [
+      "Qs",
+      "8s",
+      "6s",
+      "5s"
+    ],
+    "hand": "AsTs",
+    "seat": "OOP",
+    "actions": [
+      "c",
+      "r326",
+      "f"
+    ],
+    "step": 1,
+    "own": 0.166666671634,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 0.0,
+    "actionCfv": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "previousRegrets": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "currentStrategy": [
+      0.333333343267,
+      0.333333343267,
+      0.333333343267
+    ]
+  },
+  {
+    "k": "t1001",
+    "board": [
+      "Qs",
+      "8s",
+      "6s",
+      "5s"
+    ],
+    "hand": "AsTs",
+    "seat": "OOP",
+    "actions": [
+      "c",
+      "r326",
+      "f"
+    ],
+    "step": 2,
+    "own": 0.0,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 0.0,
+    "actionCfv": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "previousRegrets": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "currentStrategy": [
+      0.333333343267,
+      0.333333343267,
+      0.333333343267
+    ]
+  },
+  {
+    "k": "t1001",
+    "board": [
+      "Qs",
+      "8s",
+      "6s",
+      "5s"
+    ],
+    "hand": "AsTs",
+    "seat": "OOP",
+    "actions": [
+      "c",
+      "r326",
+      "f"
+    ],
+    "step": 3,
+    "own": 0.24353389442,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 7.02978786293e-09,
+    "actionCfv": [
+      2.10893631447e-08,
+      0.0,
+      -0.0
+    ],
+    "previousRegrets": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "currentStrategy": [
+      0.333333343267,
+      0.333333343267,
+      0.333333343267
+    ]
+  },
+  {
+    "k": "t1001",
+    "board": [
+      "Qs",
+      "8s",
+      "6s",
+      "5s"
+    ],
+    "hand": "AsTs",
+    "seat": "OOP",
+    "actions": [
+      "c",
+      "r326",
+      "f"
+    ],
+    "step": 4,
+    "own": 0.52794367075,
+    "compatibleOpponentMass": 0.0,
+    "cfv": 0.0,
+    "actionCfv": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "previousRegrets": [
+      1.17904930264e-08,
+      -3.51489393147e-09,
+      -3.51489393147e-09
+    ],
+    "currentStrategy": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
+]

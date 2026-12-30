@@ -1,0 +1,287 @@
+--- a/include/solver/PCfrSolver.h
++++ b/include/solver/PCfrSolver.h
+@@ -124,11 +124,11 @@
+     vector<vector<float>> getReachProbs();
+     static vector<PrivateCards> noDuplicateRange(const vector<PrivateCards>& private_range,uint64_t board_long);
+     void setTrainable(shared_ptr<GameTreeNode> root);
+-    vector<float> cfr(int player, shared_ptr<GameTreeNode> node, const vector<float>& reach_probs, int iter, uint64_t current_board,int deal);
++    vector<float> cfr(int player, shared_ptr<GameTreeNode> node, const vector<float>& reach_probs, int iter, uint64_t current_board,int deal, const vector<float>& own_reach);
+     vector<int> getAllAbstractionDeal(int deal);
+-    vector<float> chanceUtility(int player,shared_ptr<ChanceNode> node,const vector<float>& reach_probs,int iter,uint64_t current_boardi,int deal);
++    vector<float> chanceUtility(int player,shared_ptr<ChanceNode> node,const vector<float>& reach_probs,int iter,uint64_t current_boardi,int deal, const vector<float>& own_reach);
+     vector<float> showdownUtility(int player,shared_ptr<ShowdownNode> node,const vector<float>& reach_probs,int iter,uint64_t current_board,int deal);
+-    vector<float> actionUtility(int player,shared_ptr<ActionNode> node,const vector<float>& reach_probs,int iter,uint64_t current_board,int deal);
++    vector<float> actionUtility(int player,shared_ptr<ActionNode> node,const vector<float>& reach_probs,int iter,uint64_t current_board,int deal, const vector<float>& own_reach);
+     vector<float> terminalUtility(int player,shared_ptr<TerminalNode> node,const vector<float>& reach_prob,int iter,uint64_t current_board,int deal);
+     void findGameSpecificIsomorphisms();
+     void purnTree();
+--- a/include/trainable/DiscountedCfrTrainable.h
++++ b/include/trainable/DiscountedCfrTrainable.h
+@@ -16,16 +16,8 @@
+     int action_number;
+     int card_number;
+     vector<float> r_plus;
+-    constexpr static float alpha = 1.5f;
+-    constexpr static float beta = 0.5f;
+-    constexpr static float gamma = 2;
+-    constexpr static float theta = 0.9f;
+-    // TODO 這裏能不能减肥
+     vector<float> r_plus_sum;
+-    vector<float> cum_r_plus;
+-    //vector<float> cum_r_plus_sum;
+-    //vector<float> current_strategy;
+-    //vector<float> average_strategy;
++    vector<double> cum_r_plus; // Pocket 1.4: average strategy numerator
+ public:
+     DiscountedCfrTrainable(vector<PrivateCards> *privateCards,
+                            ActionNode &actionNode);
+@@ -35,7 +27,7 @@
+ 
+     const vector<float> getcurrentStrategy() override;
+ 
+-    void updateRegrets(const vector<float>& regrets, int iteration_number, const vector<float>& reach_probs) override;
++    void updateRegrets(const vector<float>& regrets, int iteration_number, const vector<float>& own_reach) override;
+ 
+     void copyStrategy(shared_ptr<Trainable> other_trainable);
+ 
+--- a/src/solver/BestResponse.cpp
++++ b/src/solver/BestResponse.cpp
+@@ -115,7 +115,7 @@
+ 
+     int card_num = node->getCards().size();
+     // 可能的发牌情况,2代表每个人的holecard是两张
+-    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 2;
++    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 4;
+ 
+     vector<float> chance_utility = vector<float>(reach_probs[player].size());
+     fill(chance_utility.begin(),chance_utility.end(),0);
+--- a/src/solver/PCfrSolver.cpp
++++ b/src/solver/PCfrSolver.cpp
+@@ -198,11 +198,11 @@
+ }
+ 
+ vector<float> PCfrSolver::cfr(int player, shared_ptr<GameTreeNode> node, const vector<float> &reach_probs, int iter,
+-                                    uint64_t current_board,int deal) {
++                                    uint64_t current_board,int deal, const vector<float>& own_reach) {
+     switch(node->getType()) {
+         case GameTreeNode::ACTION: {
+             shared_ptr<ActionNode> action_node = std::dynamic_pointer_cast<ActionNode>(node);
+-            return actionUtility(player, action_node, reach_probs, iter, current_board,deal);
++            return actionUtility(player, action_node, reach_probs, iter, current_board,deal,own_reach);
+         }case GameTreeNode::SHOWDOWN: {
+             shared_ptr<ShowdownNode> showdown_node = std::dynamic_pointer_cast<ShowdownNode>(node);
+             return showdownUtility(player, showdown_node, reach_probs, iter, current_board,deal);
+@@ -211,7 +211,7 @@
+             return terminalUtility(player, terminal_node, reach_probs, iter, current_board,deal);
+         }case GameTreeNode::CHANCE: {
+             shared_ptr<ChanceNode> chance_node = std::dynamic_pointer_cast<ChanceNode>(node);
+-            return chanceUtility(player, chance_node, reach_probs, iter, current_board,deal);
++            return chanceUtility(player, chance_node, reach_probs, iter, current_board,deal,own_reach);
+         }default:
+             throw runtime_error("node type unknown");
+     }
+@@ -219,14 +219,14 @@
+ 
+ vector<float>
+ PCfrSolver::chanceUtility(int player, shared_ptr<ChanceNode> node, const vector<float> &reach_probs, int iter,
+-                         uint64_t current_board,int deal) {
++                         uint64_t current_board,int deal, const vector<float>& own_reach) {
+     vector<Card>& cards = this->deck.getCards();
+     //float[] cardWeights = getCardsWeights(player,reach_probs[1 - player],current_board);
+ 
+     int card_num = node->getCards().size();
+     if(card_num % 4 != 0) throw runtime_error("card num cannot round 4");
+     // 可能的发牌情况,2代表每个人的holecard是两张
+-    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 2;
++    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 4;
+     int oppo = 1 - player;
+ 
+     //vector<float> chance_utility(reach_probs[player].size());
+@@ -350,7 +350,15 @@
+             results[one_card->getNumberInDeckInt()] = vector<float>(this->ranges[player].size());
+             //TaskParams taskParams = TaskParams();
+         }else {
+-            vector<float> child_utility = this->cfr(player, one_child, new_reach_probs, iter, new_board_long, new_deal);
++            // Pocket 1.4: only the opponent counterfactual vector includes
++            // the chance factor. Own reach excludes chance, but a public
++            // card may invalidate a private hand for this entire subtree.
++            vector<float> next_own(own_reach);
++            for (size_t h = 0; h < next_own.size(); ++h) {
++                if (Card::boardsHasIntercept(card_long, playerPrivateCard[h].toBoardLong()))
++                    next_own[h] = 0.f;
++            }
++            vector<float> child_utility = this->cfr(player, one_child, new_reach_probs, iter, new_board_long, new_deal, next_own);
+             results[one_card->getNumberInDeckInt()] = child_utility;
+         }
+     }
+@@ -398,7 +406,7 @@
+ 
+ vector<float>
+ PCfrSolver::actionUtility(int player, shared_ptr<ActionNode> node, const vector<float> &reach_probs, int iter,
+-                         uint64_t current_board,int deal) {
++                         uint64_t current_board,int deal, const vector<float>& own_reach) {
+     int oppo = 1 - player;
+     const vector<PrivateCards>& node_player_private_cards = this->ranges[node->getPlayer()];
+ 
+@@ -446,6 +454,7 @@
+     int node_player = node->getPlayer();
+ 
+     vector<vector<float>> results(actions.size());
++    vector<float> next_own(node_player == player ? own_reach.size() : 0);
+     for (int action_id = 0; action_id < actions.size(); action_id++) {
+ 
+         if (node_player != player) {
+@@ -456,11 +465,15 @@
+             }
+             //#pragma omp task shared(results,action_id)
+             results[action_id] = this->cfr(player, children[action_id], new_reach_prob, iter,
+-                                           current_board,deal);
++                                           current_board,deal,own_reach);
+         }else {
+             //#pragma omp task shared(results,action_id)
++            // Use the actor's strategy before this pass changes regrets.
++            // Never skip a zero own-reach hand: its regrets are counterfactual.
++            for (size_t h = 0; h < own_reach.size(); ++h)
++                next_own[h] = own_reach[h] * current_strategy[h + action_id * own_reach.size()];
+             results[action_id] = this->cfr(player, children[action_id], reach_probs, iter,
+-                                           current_board,deal);
++                                           current_board,deal,next_own);
+         }
+ 
+     }
+@@ -513,7 +526,7 @@
+ 
+         if(!this->distributing_task) {
+             if (iter > this->warmup) {
+-                trainable->updateRegrets(regrets, iter + 1, reach_probs);
++                trainable->updateRegrets(regrets, iter + 1, own_reach);
+             }/*else if(iter < this->warmup){
+             vector<int> deals = this->getAllAbstractionDeal(deal);
+             shared_ptr<Trainable> one_trainable = node->getTrainable(deals[0]);
+@@ -526,7 +539,7 @@
+                 for (int one_deal : deals) {
+                     shared_ptr<Trainable> one_trainable = node->getTrainable(one_deal);
+                     if (standard_trainable == nullptr) {
+-                        one_trainable->updateRegrets(regrets, iter + 1, reach_probs);
++                        one_trainable->updateRegrets(regrets, iter + 1, own_reach);
+                         standard_trainable = one_trainable;
+                     } else {
+                         one_trainable->copyStrategy(standard_trainable);
+@@ -728,7 +741,13 @@
+ 
+     br.printExploitability(tree->getRoot(), 0, tree->getRoot()->getPot(), initial_board_long);
+ 
++    // Pocket 1.4. This build repurposes the original discounted_cfr
++    // trainer slot for alternating CFR+ with linear, realization-weighted averages.
++    cout << "Pocket 1.4 | CFR+ | pre-update linear own reach" << endl;
+     vector<vector<float>> reach_probs = this->getReachProbs();
++    const vector<vector<float>> own_root = {
++        vector<float>(ranges[0].size(), 1.f), vector<float>(ranges[1].size(), 1.f)
++    };
+     ofstream fileWriter;
+     if(!this->logfile.empty())fileWriter.open(this->logfile);
+ 
+@@ -743,7 +762,7 @@
+                 //#pragma omp single
+                 {
+                     //this->distributing_task = true;
+-                    cfr(player_id, this->tree->getRoot(), reach_probs[1 - player_id], i, this->initial_board_long,0);
++                    cfr(player_id, this->tree->getRoot(), reach_probs[1 - player_id], i, this->initial_board_long,0,own_root[player_id]);
+                     //throw runtime_error("returning...");
+                 }
+             }
+--- a/src/trainable/DiscountedCfrTrainable.cpp
++++ b/src/trainable/DiscountedCfrTrainable.cpp
+@@ -14,7 +14,7 @@
+     this->r_plus = vector<float>(this->action_number * this->card_number);
+     this->r_plus_sum = vector<float>(this->card_number);
+ 
+-    this->cum_r_plus = vector<float>(this->action_number * this->card_number);
++    this->cum_r_plus = vector<double>(this->action_number * this->card_number);
+     //this->cum_r_plus_sum = vector<float>(this->card_number);
+ }
+ 
+@@ -29,7 +29,7 @@
+     vector<float> average_strategy;
+     average_strategy = vector<float>(this->action_number * this->card_number);
+     for (int private_id = 0; private_id < this->card_number; private_id++) {
+-        float r_plus_sum = 0;
++        double r_plus_sum = 0;
+         for (int action_id = 0; action_id < action_number; action_id++) {
+             int index = action_id * this->card_number + private_id;
+             r_plus_sum += this->cum_r_plus[index];
+@@ -54,6 +54,7 @@
+ void DiscountedCfrTrainable::copyStrategy(shared_ptr<Trainable> other_trainable){
+     shared_ptr<DiscountedCfrTrainable> trainable = dynamic_pointer_cast<DiscountedCfrTrainable>(other_trainable);
+     this->r_plus.assign(trainable->r_plus.begin(),trainable->r_plus.end());
++    this->r_plus_sum = trainable->r_plus_sum;
+     this->cum_r_plus.assign(trainable->cum_r_plus.begin(),trainable->cum_r_plus.end());
+ }
+ 
+@@ -80,47 +81,26 @@
+     return current_strategy;
+ }
+ 
+-void DiscountedCfrTrainable::updateRegrets(const vector<float>& regrets, int iteration_number, const vector<float>& reach_probs) {
+-
+-#ifdef DEBUG
+-    if(regrets.size() != this->action_number * this->card_number) throw runtime_error("length not match");
+-#endif
+-
+-    auto alpha_coef = pow(iteration_number, this->alpha);
+-    alpha_coef = alpha_coef / (1 + alpha_coef);
+-
+-    //Arrays.fill(this.r_plus_sum,0);
+-    fill(r_plus_sum.begin(),r_plus_sum.end(),0);
+-    //fill(cum_r_plus_sum.begin(),cum_r_plus_sum.end(),0);
+-    for (int action_id = 0;action_id < action_number;action_id ++) {
+-        for(int private_id = 0;private_id < this->card_number;private_id ++){
+-            int index = action_id * this->card_number + private_id;
+-            float one_reg = regrets[index];
+-
+-            // 更新 R+
+-            this->r_plus[index] = one_reg + this->r_plus[index];
+-            if(this->r_plus[index] > 0){
+-                this->r_plus[index] *= alpha_coef;
+-            }else{
+-                this->r_plus[index] *= beta;
+-            }
+-
+-            this->r_plus_sum[private_id] += max(float(0.0),this->r_plus[index]);
+-
+-            // 更新累计策略
+-            // this.cum_r_plus[index] += this.r_plus[index] * iteration_number;
+-            // this.cum_r_plus_sum[private_id] += this.cum_r_plus[index];
++void DiscountedCfrTrainable::updateRegrets(const vector<float>& regrets, int iteration_number, const vector<float>& own_reach) {
++    // Pocket 1.4. Each deal has a separate trainable. Accumulate the
++    // pre-update strategy using the product of this player's earlier
++    // action probabilities only. Opponent/chance are already in regrets.
++    if (own_reach.size() != static_cast<size_t>(card_number) ||
++        regrets.size() != r_plus.size() || iteration_number <= 0)
++        throw runtime_error("Pocket CFR+ shape or iteration mismatch");
++    for (int h = 0; h < card_number; ++h) {
++        const float denom = r_plus_sum[h];
++        const double weight = double(iteration_number) * own_reach[h];
++        float total = 0.f;
++        for (int a = 0; a < action_number; ++a) {
++            const int k = a * card_number + h;
++            const float p = denom > 0.f ? r_plus[k] / denom : 1.f / action_number;
++            cum_r_plus[k] += weight * p;
++            // Regret matching+ clips the accumulated regret, not the delta.
++            r_plus[k] = max(0.f, r_plus[k] + regrets[k]);
++            total += r_plus[k];
+         }
+-    }
+-    vector<float> current_strategy = this->getcurrentStrategyNoCache();
+-    float strategy_coef = pow(((float)iteration_number / (iteration_number + 1)),gamma);
+-    for (int action_id = 0;action_id < action_number;action_id ++) {
+-        for(int private_id = 0;private_id < this->card_number;private_id ++) {
+-            int index = action_id * this->card_number + private_id;
+-            this->cum_r_plus[index] *= this->theta;
+-            this->cum_r_plus[index] += current_strategy[index] * strategy_coef;// * reach_probs[private_id];
+-            //this->cum_r_plus_sum[private_id] += this->cum_r_plus[index] ;
+-        }
++        r_plus_sum[h] = total;
+     }
+ }
+ 

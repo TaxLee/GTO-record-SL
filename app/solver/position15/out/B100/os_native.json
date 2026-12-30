@@ -1,0 +1,25 @@
+{
+  "key": "B100",
+  "n": [
+    581,
+    872
+  ],
+  "orbits": [
+    189,
+    271
+  ],
+  "pairs": 461970,
+  "pairedOrbits": 48927,
+  "nodes": 26,
+  "infosets": 18889,
+  "mass": 293772.54120000004,
+  "efgNodes": 3669715,
+  "osInfosets": 5980,
+  "directSteps": 3,
+  "maxPolicyDiff": 0.0,
+  "entries": 17020,
+  "final": {
+    "ip": 13.031508835999892,
+    "nash": 0.0006839780502954085
+  }
+}

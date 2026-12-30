@@ -1,0 +1,1 @@
+{"id":"D200","scenario":"UTG:BB:200:3bet:Qs8s6s","pot":90,"stack":756,"seats":["UTG","BB"],"depth":200,"prior":200,"board":["Qs","8s","6s"],"sizes":[[33.333333,66.666667],[66.666667],[100]],"steps":[100,200,400,800],"raise":[60,100,100],"ip":["AsKs","JsTs","Ks9s"],"wip":[0.58,1.0,0.31],"oop":["AsTs","As5s","9s7s","Ks4s"],"woop":[0.08,0.39,0.13,0.08]}

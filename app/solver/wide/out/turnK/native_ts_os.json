@@ -1,0 +1,23 @@
+{
+  "nodes": 352028,
+  "infosets": 11676,
+  "classes": [
+    1,
+    48
+  ],
+  "merged": false,
+  "expandedInfosets": 11676,
+  "id": "turnK",
+  "ts": {
+    "ip": 42.294642394943146,
+    "nash": 0.020058860503676,
+    "iteration": 800,
+    "maxError": 3.552713678800501e-15
+  },
+  "os": {
+    "ip": 42.29464178164784,
+    "nash": 0.020061380467195633,
+    "iteration": 800,
+    "maxError": 1.7763568394002505e-15
+  }
+}

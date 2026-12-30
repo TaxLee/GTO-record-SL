@@ -1,0 +1,434 @@
+import { Preflop15 } from './Preflop15.tsx'
+import { useState, useRef, useEffect, type ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  BookOpen,
+  ChartNoAxesColumn,
+  ChevronLeft,
+  Clock3,
+  GalleryHorizontalEnd,
+  NotebookPen,
+  Settings as Gear,
+  X,
+  Undo2,
+} from 'lucide-react'
+import './style.css'
+import { Quick } from './Quick'
+import { Home, History, Detail, Settings } from './Pages'
+import { Table, Setup, Hands } from './Table'
+import { Learn, Stats } from './Insights'
+import './stakes.css'
+import './river.css'
+import './cards.css'
+import './review.css'
+import './replay.css'
+import './equity.css'
+import './trainer.css'
+import './solver.css'
+import './personal.css'
+import { exampleHand, exampleRule } from './examples'
+import { ReviewHub } from './ReviewHub'
+import { Replay } from './Replay'
+import { Equity } from './Equity'
+import { SolverLab } from './SolverLab'
+import { Academy } from './Academy'
+import { Coach } from './Coach'
+import { TreeLab } from './TreeLab'
+import { Decision } from './Decision'
+import { Trainer } from './Trainer'
+import { today, type Hand } from './model'
+import { type Props, type Data, type Rule, type Session } from './model'
+import { backupJSON, validate, loadDB, persist, download } from './storage'
+const tabs = ['记账', '历史', '复盘', '统计', '学习']
+const pages = [0, 1, 9, 2, 3]
+const icons = [NotebookPen, Clock3, GalleryHorizontalEnd, ChartNoAxesColumn, BookOpen]
+const titles = [
+  '德扑账本',
+  '历史记录',
+  '个人统计',
+  '学习中心',
+  '数据与设置',
+  '牌局详情',
+  '修改记录',
+  '整桌记账',
+  '手牌复盘',
+  '复盘中心',
+  '手牌回放',
+  'Equity 计算器',
+  'GTO 专项训练',
+  '求解器实验室',
+  'GTO 进阶课',
+  '私人教练',
+  '多街实验室',
+  'EV 实战训练',
+  '翻前位置与范围',
+]
+type Page = {
+  reload?: number
+  question?: string
+  handId?: string
+  sample?: boolean
+  seed?: { dead?: string[]; board: string; players: { name: string; cards: string }[] }
+  input?: Hand
+  kind: number
+  id?: string
+  rule?: Rule
+}
+function entryPath(): Page[] {
+  const to: Record<string, number> = {
+    '#review': 9,
+    '#stats': 2,
+    '#learn': 3,
+    '#solver': 13,
+    '#academy': 14,
+    '#coach': 15,
+    '#tree': 16,
+    '#ev': 17,
+    '#full': 17,
+    '#depth': 17,
+    '#preflop': 18,
+    '#equity': 11,
+    '#training': 12,
+  }
+  const k = to[location.hash] ?? 0
+  return k > 9
+    ? [
+        { kind: k === 14 || k === 15 || k === 12 || k === 17 || k === 18 ? 3 : 9 },
+        {
+          kind: k,
+          question: location.hash === '#full' ? 'F40' : location.hash === '#depth' ? 'D100' : undefined,
+        },
+      ]
+    : [{ kind: k }]
+}
+function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
+  const [data, set] = useState(initial.data),
+    current = useRef(initial),
+    past = useRef<Data[]>([])
+  const [path, route] = useState<Page[]>(() => entryPath())
+  const [toast, say] = useState<{ msg: string; action: boolean } | null>(null),
+    timer = useRef(0)
+  const [failure, fail] = useState(false)
+  const base = path[0].kind,
+    page = path.at(-1)!
+
+  function notify(msg: string, action = false) {
+    clearTimeout(timer.current)
+    say({ msg, action })
+    timer.current = window.setTimeout(() => say(null), action ? 5000 : 3500)
+  }
+  function commit(next: Data, msg: string, remember = true) {
+    try {
+      validate(next)
+    } catch (e) {
+      notify('保存失败，请检查输入和金额范围')
+      throw e
+    }
+    if (remember) past.current = [...past.current.slice(-19), current.current.data]
+    const snapshot = { version: current.current.version + 1, data: next }
+    current.current = snapshot
+    set(next)
+    persist(snapshot).catch(() => {
+      say(null)
+      fail(true)
+    })
+    if (msg) notify(msg, remember)
+  }
+  function unsavedActions() {
+    return !window.dispatchEvent(new Event('pocket:discard-check', { cancelable: true }))
+  }
+  function tab(kind: number) {
+    if (unsavedActions()) return
+    route([{ kind }])
+    window.scrollTo(0, 0)
+  }
+  function push(next: Page) {
+    route((old) => [...old, next])
+    window.scrollTo(0, 0)
+  }
+  function back() {
+    if (page.kind === 10 && unsavedActions()) return
+    route((old) => (old.length > 1 ? old.slice(0, -1) : [{ kind: 0 }]))
+    window.scrollTo(0, 0)
+  }
+  function undo() {
+    if (unsavedActions()) return
+    const prev = past.current.pop()
+    if (!prev) return notify('暂无可撤销的操作')
+    commit(prev, '已撤销', false)
+    route((old) => {
+      const missing = old.findIndex((pg) => {
+        const session = prev.sessions.find((s) => s.id === pg.id)
+        return (
+          (pg.id && !session) ||
+          (pg.handId && !(session?.hands ?? prev.studies)?.some((h) => h.id === pg.handId))
+        )
+      })
+      const replay = old.findIndex((p) => p.kind === 10)
+      if (replay > 0 && missing < 0)
+        return old
+          .slice(0, replay + 1)
+          .map((p) => (p.kind === 10 ? { ...p, reload: (p.reload ?? 0) + 1 } : p))
+      return missing < 0 ? old : old.slice(0, missing)
+    })
+  }
+  function save(s: Session, msg?: string) {
+    const d = current.current.data,
+      exists = d.sessions.some((x) => x.id === s.id)
+    const sessions = exists ? d.sessions.map((x) => (x.id === s.id ? s : x)) : [s, ...d.sessions]
+    const templates = !exists
+      ? d.templates.map((t) => (t.id === s.rule.id ? { ...t, used: Date.now() } : t))
+      : d.templates
+    commit({ ...d, sessions, templates }, msg ?? '已保存')
+  }
+  const p: Props = {
+    data,
+    save,
+    undo,
+    notify,
+    back,
+    remove(id) {
+      if (!confirm('删除这一场及其手牌记录？')) return
+      const d = current.current.data
+      commit({ ...d, sessions: d.sessions.filter((s) => s.id !== id) }, '记录已删除')
+      for (const type of ['quick', 'setup', 'table', 'hand']) {
+        try {
+          localStorage.removeItem('pocket:v1:' + type + ':' + id)
+        } catch {}
+      }
+      tab(1)
+    },
+    setTemplates(t) {
+      commit({ ...current.current.data, templates: t }, '模板已更新')
+    },
+    open(s) {
+      route((old) => {
+        const i = old.findIndex((pg) => pg.kind === 5 && pg.id === s.id)
+        if (i >= 0) return old.slice(0, i + 1)
+        return [...(old.at(-1)?.kind === 7 ? old.slice(0, -1) : old), { kind: 5, id: s.id }]
+      })
+      window.scrollTo(0, 0)
+    },
+    edit(s) {
+      push({ kind: s.players ? 7 : 6, id: s.id, rule: s.rule })
+    },
+    start(rule, s) {
+      push({ kind: 7, rule, id: s?.id })
+    },
+    hands(s) {
+      push({ kind: 8, id: s.id })
+    },
+  }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && path.length > 1) back()
+    }
+    function deepLink() {
+      if (!unsavedActions()) {
+        route(entryPath())
+        window.scrollTo(0, 0)
+      }
+    }
+    window.addEventListener('hashchange', deepLink)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('hashchange', deepLink)
+    }
+  }, [path])
+  function content(pg: Page): ReactNode {
+    const go = (kind: number, question?: string) => push({ kind, question, sample: kind === 10 })
+    const s = data.sessions.find((a) => a.id === pg.id)
+    const independent: Session = {
+      id: 'independent-library',
+      date: today(),
+      title: '独立复盘',
+      note: '',
+      created: 0,
+      rule: { id: 'study', name: '独立复盘', cap: 0, rate: null },
+      hands: data.studies ?? [],
+    }
+    const session = s ?? independent
+    const write = (updated: Session, msg?: string) =>
+      s
+        ? save(updated, msg)
+        : commit({ ...current.current.data, studies: updated.hands }, msg ?? '已保存独立复盘')
+    const replay = (h: Hand, parent?: Session) => push({ kind: 10, id: parent?.id, handId: h.id })
+    const deal = pg.sample ? exampleHand : session.hands.find((h) => h.id === pg.handId)
+    const rule = pg.sample ? exampleRule : { ...session.rule, ...deal?.study }
+    switch (pg.kind) {
+      case 0:
+        return <Home {...p} goHistory={() => tab(1)} />
+      case 1:
+        return <History {...p} />
+      case 2:
+        return <Stats {...p} />
+      case 3:
+        return <Learn {...p} go={go} train={() => push({ kind: 12 })} />
+      case 4:
+        return <Settings {...p} commit={commit} />
+      case 5:
+        return s && (s.players ? <Table {...p} session={s} /> : <Detail {...p} session={s} />)
+      case 6:
+        return s && !s.players && <Quick {...p} session={s} />
+      case 7:
+        return <Setup {...p} rule={pg.rule} existing={s} />
+      case 8:
+        return <Hands {...p} session={session} independent={!s} save={write} replay={(h) => replay(h, s)} />
+      case 9:
+        return (
+          <ReviewHub
+            data={data}
+            go={(kind) => push({ kind, sample: kind === 10 })}
+            manage={(s) => push({ kind: 8, id: s?.id })}
+            replay={replay}
+          />
+        )
+      case 10:
+        return (
+          deal && (
+            <Replay
+              hand={deal}
+              rule={rule}
+              back={back}
+              onSave={
+                pg.sample
+                  ? undefined
+                  : (h) =>
+                      write(
+                        { ...session, hands: session.hands.map((x) => (x.id === h.id ? h : x)) },
+                        '已保存行动记录',
+                      )
+              }
+              onEquity={(seed) => push({ kind: 11, seed })}
+              onSolve={(input) => push({ kind: 13, input, rule })}
+            />
+          )
+        )
+      case 11:
+        return <Equity seed={pg.seed} />
+      case 12:
+        return <Trainer ev={() => go(17)} />
+      case 13:
+        return (
+          <SolverLab
+            hand={pg.input}
+            rule={pg.rule}
+            tree={() => push({ kind: 16, input: pg.input, rule: pg.rule })}
+          />
+        )
+      case 14:
+        return <Academy go={go} initialQuestion={pg.question} />
+      case 15:
+        return <Coach data={data} go={go} replay={replay} />
+      case 17:
+        return <Decision initial={pg.question} go={go} />
+      case 18:
+        return <Preflop15 initial={pg.question} go={go} />
+      case 16:
+        return <TreeLab onPractice={() => go(17)} go={go} hand={pg.input} rule={pg.rule} />
+    }
+  }
+  return (
+    <>
+      <header className="mast">
+        <div className="mastIn">
+          <button className="brand" onClick={() => tab(0)}>
+            <img src="/spade.svg" width="34" height="34" alt="" />
+            Pocket <span>德扑账本</span>
+          </button>
+          <nav>
+            {tabs.map((t, i) => {
+              const Icon = icons[i]
+              return (
+                <button
+                  key={t}
+                  aria-current={pages[i] === base && page.kind !== 4 ? 'page' : undefined}
+                  onClick={() => tab(pages[i])}
+                >
+                  <Icon />
+                  {t}
+                </button>
+              )
+            })}
+          </nav>
+          <button
+            aria-label="数据与设置"
+            className="settingsBtn"
+            onClick={() => (page.kind === 4 ? back() : push({ kind: 4 }))}
+          >
+            <Gear size={22} />
+          </button>
+        </div>
+      </header>
+      {path.map((pg, i) => (
+        <main
+          className={pg.kind === 0 ? 'wide' : ''}
+          key={[i, pg.kind, pg.id, pg.reload].join('-')}
+          hidden={i !== path.length - 1}
+        >
+          {pg.kind !== 0 && (
+            <div className="pageTitle">
+              {i > 0 && (
+                <button onClick={back} aria-label="返回">
+                  <ChevronLeft />
+                </button>
+              )}
+              <h1>{pg.kind === 8 && !pg.id ? '独立复盘' : titles[pg.kind]}</h1>
+            </div>
+          )}
+          {content(pg)}
+        </main>
+      ))}
+      {toast && (
+        <div className="toast" role="status">
+          <span>{toast.msg}</span>
+          {toast.action && (
+            <button onClick={undo}>
+              <Undo2 size={16} />
+              撤销
+            </button>
+          )}
+          <button aria-label="关闭" onClick={() => say(null)}>
+            <X size={16} />
+          </button>
+        </div>
+      )}
+      {failure && (
+        <div className="fail">
+          <div className="card stack">
+            <h2>本次更改未能写入设备</h2>
+            另一窗口可能修改了账本，或设备存储空间已满。请先导出当前内容，重新打开后核对并导入。
+            <button
+              className="primary"
+              onClick={() => download('Pocket-recovery.json', backupJSON(data), 'application/json')}
+            >
+              导出当前内容
+            </button>
+            <button className="secondary" onClick={() => location.reload()}>
+              重新打开
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+const root = createRoot(document.getElementById('root')!)
+loadDB()
+  .then((initial) => {
+    validate(initial.data)
+    root.render(<App initial={initial} />)
+  })
+  .catch(() =>
+    root.render(
+      <main className="card stack">
+        <h2>无法打开本地账本</h2>请允许此网站使用浏览器存储。若在应用内，请改用系统浏览器打开。
+        <button className="primary" onClick={() => location.reload()}>
+          重试
+        </button>
+      </main>,
+    ),
+  )
+if (import.meta.env.PROD && 'serviceWorker' in navigator)
+  navigator.serviceWorker.register('/sw.js').catch(() => console.warn('离线缓存暂不可用'))

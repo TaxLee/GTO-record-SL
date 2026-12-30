@@ -1,0 +1,35 @@
+--- a/src/solver/BestResponse.cpp
++++ b/src/solver/BestResponse.cpp
+@@ -115,7 +115,7 @@
+ 
+     int card_num = node->getCards().size();
+     // 可能的发牌情况,2代表每个人的holecard是两张
+-    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 2;
++    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 4;
+ 
+     vector<float> chance_utility = vector<float>(reach_probs[player].size());
+     fill(chance_utility.begin(),chance_utility.end(),0);
+--- a/src/solver/PCfrSolver.cpp
++++ b/src/solver/PCfrSolver.cpp
+@@ -226,7 +226,7 @@
+     int card_num = node->getCards().size();
+     if(card_num % 4 != 0) throw runtime_error("card num cannot round 4");
+     // 可能的发牌情况,2代表每个人的holecard是两张
+-    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 2;
++    int possible_deals = node->getCards().size() - Card::long2board(current_board).size() - 4;
+     int oppo = 1 - player;
+ 
+     //vector<float> chance_utility(reach_probs[player].size());
+--- a/src/trainable/DiscountedCfrTrainable.cpp
++++ b/src/trainable/DiscountedCfrTrainable.cpp
+@@ -117,8 +117,8 @@
+     for (int action_id = 0;action_id < action_number;action_id ++) {
+         for(int private_id = 0;private_id < this->card_number;private_id ++) {
+             int index = action_id * this->card_number + private_id;
+-            this->cum_r_plus[index] *= this->theta;
+-            this->cum_r_plus[index] += current_strategy[index] * strategy_coef;// * reach_probs[private_id];
++            this->cum_r_plus[index] *= strategy_coef;
++            this->cum_r_plus[index] += current_strategy[index];// * reach_probs[private_id];
+             //this->cum_r_plus_sum[private_id] += this->cum_r_plus[index] ;
+         }
+     }

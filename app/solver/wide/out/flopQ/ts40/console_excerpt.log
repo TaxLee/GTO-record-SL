@@ -1,0 +1,14 @@
+EXEC FROM FILE
+<<<START SOLVING>>>
+Using 2 threads
+Iter: 0
+player 0 exploitability 53.304382
+player 1 exploitability 59.93578
+Total exploitability 47.1834 precent
+Pocket 1.4 | CFR+ | pre-update linear own reach
+-------------------
+Iter: 40
+player 0 exploitability 2.0436082
+player 1 exploitability 1.4303546
+Total exploitability 1.4474845 precent
+time used: 15.376

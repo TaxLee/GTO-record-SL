@@ -1,0 +1,11 @@
+flopQ layout 0.4738304920028895
+flopQ {'nodes': 1064116, 'infosets': 90533, 'classes': [1, 33, 757], 'merged': True, 'expandedInfosets': 289368} 4.5
+flopQ OpenSpiel 1 6.5
+flopQ OpenSpiel 5 16.5
+flopQ OpenSpiel 10 23.2
+flopQ OpenSpiel 40 85.6
+flopQ OpenSpiel 100 280.1
+flopQ OpenSpiel 120 330.4
+flopQ OpenSpiel 200 488.3
+flopQ OpenSpiel 300 706.1
+flopQ OpenSpiel 400 989.5

@@ -1,0 +1,11 @@
+test_blocked_and_duplicate_inputs (test_wide.Verification.test_blocked_and_duplicate_inputs) ... ok
+test_deals (test_wide.Verification.test_deals) ... ok
+test_kicker_and_tie (test_wide.Verification.test_kicker_and_tie) ... ok
+test_last_street_and_terminal_calls (test_wide.Verification.test_last_street_and_terminal_calls) ... ok
+test_merge_respects_all_pairs (test_wide.Verification.test_merge_respects_all_pairs) ... ok
+test_native_tiny_and_equal_pots (test_wide.Verification.test_native_tiny_and_equal_pots) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.542s
+
+OK

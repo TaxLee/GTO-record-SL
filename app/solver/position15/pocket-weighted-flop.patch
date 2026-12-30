@@ -1,0 +1,186 @@
+diff --git a/src/solver/PCfrSolver.cpp b/src/solver/PCfrSolver.cpp
+--- a/src/solver/PCfrSolver.cpp
++++ b/src/solver/PCfrSolver.cpp
+@@ -1,3 +1,4 @@
++#include "PocketRunout.h"
+ //
+ // Created by Xuefeng Huang on 2020/1/31.
+ //
+@@ -220,6 +221,9 @@
+ vector<float>
+ PCfrSolver::chanceUtility(int player, shared_ptr<ChanceNode> node, const vector<float> &reach_probs, int iter,
+                          uint64_t current_board,int deal, const vector<float>& own_reach) {
++    if(deal==0 && pocket15::forced.enabled)
++        return pocket15::forced.apply(player,reach_probs,node->getPot());
++
+     vector<Card>& cards = this->deck.getCards();
+     //float[] cardWeights = getCardsWeights(player,reach_probs[1 - player],current_board);
+ 
+@@ -729,6 +733,7 @@
+ }
+ 
+ void PCfrSolver::train() {
++    pocket15::forced.init(tree->getRoot(),rrm,ranges,initial_board_long,deck.getCards().size());
+ 
+     vector<vector<PrivateCards>> player_privates(this->player_number);
+     player_privates[0] = pcm.getPreflopCards(0);
+@@ -765,6 +770,19 @@
+                     cfr(player_id, this->tree->getRoot(), reach_probs[1 - player_id], i, this->initial_board_long,0,own_root[player_id]);
+                     //throw runtime_error("returning...");
+                 }
++            }
++        }
++        if (const char *schedule=std::getenv("POCKET_SNAPSHOTS")) {
++            std::istringstream in(schedule);
++            int step;
++            while (in >> step) if (i+1==step) {
++                int depth=std::getenv("POCKET_DEPTH") ? std::stoi(std::getenv("POCKET_DEPTH")) : 1;
++                auto name="step"+std::to_string(step)+".json";
++                std::ofstream out(name+".tmp");
++                out << this->dumps(false,depth);
++                out.close();
++                if (!out || std::rename((name+".tmp").c_str(),name.c_str())!=0) throw runtime_error("snapshot write failed");
++                cout << "Saved " << name << " in " << (timeSinceEpochMillisec()-begintime) << " ms" << endl;
+             }
+         }
+         if(i % this->print_interval == 0 && i != 0 && i >= this->warmup) {
+diff --git a/src/solver/BestResponse.cpp b/src/solver/BestResponse.cpp
+--- a/src/solver/BestResponse.cpp
++++ b/src/solver/BestResponse.cpp
+@@ -1,3 +1,4 @@
++#include "PocketRunout.h"
+ //
+ // Created by Xuefeng Huang on 2020/2/1.
+ //
+@@ -111,6 +112,9 @@
+ vector<float>
+ BestResponse::chanceBestReponse(shared_ptr<ChanceNode> node, int player,const vector<vector<float>>& reach_probs,
+                                 uint64_t current_board, int deal) {
++    if(deal==0 && pocket15::forced.enabled)
++        return pocket15::forced.apply(player,reach_probs[1-player],node->getPot());
++
+     vector<Card>& cards = this->deck.getCards();
+ 
+     int card_num = node->getCards().size();
+diff --git a/src/tools/PrivateRangeConverter.cpp b/src/tools/PrivateRangeConverter.cpp
+--- a/src/tools/PrivateRangeConverter.cpp
++++ b/src/tools/PrivateRangeConverter.cpp
+@@ -1,3 +1,4 @@
++#include <cmath>
+ //
+ // Created by Xuefeng Huang on 2020/1/31.
+ //
+@@ -21,7 +22,8 @@
+         if(cardstr_arr.size() == 2){
+             weight = atof(cardstr_arr[1].c_str());
+         }
+-        if(weight <= 0.005){
++        if(!std::isfinite(weight) || weight<0) throw runtime_error("invalid hand weight");
++        if(weight == 0){
+             continue;
+         }
+ 
+diff --git a/src/solver/PocketRunout.h b/src/solver/PocketRunout.h
+new file mode 100644
+--- /dev/null
++++ b/src/solver/PocketRunout.h
+@@ -0,0 +1,99 @@
++// Pocket v1.5. Used only for a flop model with no decisions after the flop.
++// AGPL-3.0 as in the upstream TexasSolver console sources.
++#pragma once
++#include <nodes/ActionNode.h>
++#include <nodes/ChanceNode.h>
++#include <nodes/ShowdownNode.h>
++#include <ranges/RiverRangeManager.h>
++#include <fstream>
++#include <cstdlib>
++#include <vector>
++#include <memory>
++
++namespace pocket15 {
++struct FlopMatrix {
++    bool enabled=false;
++    std::vector<double> value[2];
++    int count[2]={};
++
++    // A runout is contractible only when every remaining action is a forced
++    // check. Traversing both chance nodes without checking is legal all-in play.
++    static void requireForced(std::shared_ptr<GameTreeNode> node) {
++        if (node->getType()==GameTreeNode::SHOWDOWN) return;
++        if (node->getType()==GameTreeNode::CHANCE)
++            return requireForced(std::static_pointer_cast<ChanceNode>(node)->getChildren());
++        if (node->getType()==GameTreeNode::ACTION) {
++            auto a=std::static_pointer_cast<ActionNode>(node);
++            if (a->getActions().size()==1 && a->getActions().at(0).getAction()==GameTreeNode::CHECK)
++                return requireForced(a->getChildrens().at(0));
++        }
++        throw std::runtime_error("POCKET_RUNOUT requires forced checks or all-in after flop");
++    }
++    void prepare(const std::shared_ptr<GameTreeNode>& node) {
++        if (node->getType()==GameTreeNode::CHANCE) return requireForced(node);
++        if (node->getType()==GameTreeNode::ACTION)
++            for (auto &child : std::static_pointer_cast<ActionNode>(node)->getChildrens()) prepare(child);
++    }
++    void init(const std::shared_ptr<GameTreeNode>& root, RiverRangeManager& rrm,
++              vector<vector<PrivateCards>>& range, uint64_t board, int cards) {
++        enabled = std::getenv("POCKET_RUNOUT")!=nullptr;
++        if (!enabled) return;
++        if(cards!=52 || Card::long2board(board).size()!=3) throw std::runtime_error("Expected Hold'em flop");
++        prepare(root);
++        count[0]=int(range[0].size()); count[1]=int(range[1].size());
++        int n=count[0], m=count[1];
++        std::vector<unsigned long long> masks[2];
++        for(int p=0;p<2;++p) for(auto& h:range[p])masks[p].push_back(h.toBoardLong());
++        std::vector<int> diff(n*m), total(n*m);
++        // Same seven cards in either order. Each turn-river set counts twice
++        // in the ordered game. A legal pair must see exactly C(45,2)=990 sets.
++        for (int a=0;a<52;++a) for(int b=0;b<a;++b) {
++            uint64_t both=Card::boardInt2long(a)|Card::boardInt2long(b);
++            if(board & both)continue;
++            const auto& A=rrm.getRiverCombos(0,range[0],board|both);
++            const auto& B=rrm.getRiverCombos(1,range[1],board|both);
++            for (const auto &i:A) {
++                const auto ii=i.reach_prob_index;
++                const auto mask=masks[0][ii];
++                for (const auto &j:B) {
++                    const auto jj=j.reach_prob_index;
++                    if(mask&masks[1][jj])continue;
++                    const auto pos=ii*m+jj;
++                    ++total[pos];
++                    diff[pos]+=(i.rank<j.rank)-(i.rank>j.rank);
++                }
++            }
++        }
++        value[0].resize(n*m);value[1].resize(n*m);
++        std::ofstream out("win_twice.csv.tmp");
++        for (int i=0;i<n;++i)for(int j=0;j<m;++j){
++            int pos=i*m+j;
++            bool valid=!(masks[0][i]&masks[1][j]);
++            if(total[pos]!=(valid?990:0)) throw std::runtime_error("Bad runout mass");
++            // 2W+T = (W+T+L)+(W-L), invalid entries use -1.
++            out << (valid ? total[pos]+diff[pos] : -1) << (j+1==m?'\n':',');
++            value[0][pos]=double(diff[pos])/990.;
++            value[1][j*n+i]=-value[0][pos];
++        }
++        out.close();
++        if (!out || std::rename("win_twice.csv.tmp","win_twice.csv")!=0)throw std::runtime_error("Failed to publish equity counts");
++        cout << "Pocket 1.5 | exact forced runout | " << n << " x " << m << endl;
++    }
++    std::vector<float> apply(int player, const std::vector<float>& opponent, double pot) const {
++        const int n=count[player],m=count[1-player];
++        if(int(opponent.size())!=m) throw std::runtime_error("Opponent reach dimension");
++        std::vector<float> result(n);
++        for(int i=0;i<n;++i) {
++            const double *row=value[player].data()+i*m;
++            double sum=0;
++            #pragma omp simd reduction(+:sum)
++            for(int j=0;j<m;++j) sum+=row[j]*opponent[j];
++            result[i]=float(sum*pot*.5);
++        }
++        return result;
++    }
++};
++// Solver CLI handles one root at a time. Rebuilt per solve, including a second
++// solve on the same board. Only called in the root thread before branching.
++inline thread_local FlopMatrix forced;
++}

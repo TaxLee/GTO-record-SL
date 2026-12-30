@@ -1,0 +1,48 @@
+{
+  "first": 51,
+  "last": 100,
+  "oldWeight": 1275,
+  "newWeight": 5050,
+  "windowWeight": 3775,
+  "weights": "original iteration index",
+  "zeroPolicy": "uniform",
+  "nodes": 198,
+  "streets": [
+    {
+      "legal": 56,
+      "physical": 56,
+      "zero": 23,
+      "zeroActions": 98,
+      "negativeRoundoff": 36,
+      "maxNegative": 3.469446951953614e-18,
+      "maxMixError": 2.220446049250313e-16,
+      "maxMassError": 2.220446049250313e-16,
+      "minResolvedRatio": 0.00045807931911275116,
+      "maxDiscardedReach": 6.938893903907228e-18
+    },
+    {
+      "legal": 4200,
+      "physical": 9660,
+      "zero": 2452,
+      "zeroActions": 6720,
+      "negativeRoundoff": 2724,
+      "maxNegative": 6.938893903907228e-18,
+      "maxMixError": 3.3306690738754696e-16,
+      "maxMassError": 4.440892098500626e-16,
+      "minResolvedRatio": 3.4073655894787183e-13,
+      "maxDiscardedReach": 6.938893903907228e-18
+    },
+    {
+      "legal": 233691,
+      "physical": 883158,
+      "zero": 155025,
+      "zeroActions": 372407,
+      "negativeRoundoff": 149247,
+      "maxNegative": 1.3877787807814457e-16,
+      "maxMixError": 4.440892098500626e-16,
+      "maxMassError": 5.551115123125783e-16,
+      "minResolvedRatio": 7.597377317101736e-14,
+      "maxDiscardedReach": 1.3877787807814457e-16
+    }
+  ]
+}

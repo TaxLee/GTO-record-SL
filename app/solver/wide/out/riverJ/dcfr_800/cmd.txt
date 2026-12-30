@@ -1,0 +1,19 @@
+set_pot 100
+set_effective_stack 200
+set_board Js,Ts,4d,7h,2s
+set_range_ip AsKs,AsQs,As9s,As5s,KsQs,Ks9s,Qs9s,9s8s,8s6s,6s5s,9d8d,9h8h,9c8c,JcJh,TdTh,4c4h,7d7s,JhTh,JdTd,AsAd,KsKh,QsQc,AsJd,AcJh,KsJc,QhJh,AcTh,AsKc,AsQh,KsQd,KdQd,Qc9c,Kc9c,8h6h,6c5c,As8d
+set_range_oop As8s,As6s,As4s,As3s,KsQs,Ks8s,Qs9s,Qs8s,9s8s,8s6s,6s5s,5s4s,9d8d,9c8c,9h8h,4h4s,7d7c,TcTh,JdTd,Jc7c,Tc7c,Jh4h,KdJd,KsJh,QcJc,AsTh,AcTc,KsTd,9c9s,8d8s,As9c,As5c,KsQh,Qh9h,8c6c,6h5h
+set_bet_sizes ip,river,bet,50,100
+set_bet_sizes ip,river,raise,100
+set_bet_sizes oop,river,bet,50,100
+set_bet_sizes oop,river,raise,100
+set_allin_threshold 1000
+build_tree
+set_thread_num 2
+set_accuracy -1
+set_max_iteration 800
+set_print_interval 799
+set_use_isomorphism 0
+start_solve
+set_dump_rounds 1
+dump_result result.json

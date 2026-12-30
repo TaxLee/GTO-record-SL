@@ -1,0 +1,50 @@
+{
+  "first": 1,
+  "cutAt": 400,
+  "earlyCoefficient": 0.05,
+  "last": 800,
+  "oldWeight": 76190.0,
+  "newWeight": 320400,
+  "windowWeight": 244210.0,
+  "weights": "original iteration index times earlyCoefficient through cutAt, then original iteration index",
+  "zeroPolicy": "uniform",
+  "nodes": 322,
+  "streets": [
+    {
+      "legal": 4410,
+      "physical": 4410,
+      "zero": 0,
+      "zeroActions": 0,
+      "negativeRoundoff": 0,
+      "maxNegative": 0.0,
+      "maxMixError": 4.440892098500626e-16,
+      "maxMassError": 3.3306690738754696e-16,
+      "minResolvedRatio": 0.025641025641024516,
+      "maxDiscardedReach": 0.0
+    },
+    {
+      "legal": 476168,
+      "physical": 1013320,
+      "zero": 0,
+      "zeroActions": 0,
+      "negativeRoundoff": 0,
+      "maxNegative": 0.0,
+      "maxMixError": 6.661338147750939e-16,
+      "maxMassError": 6.661338147750939e-16,
+      "minResolvedRatio": 0.025641025641023864,
+      "maxDiscardedReach": 0.0
+    },
+    {
+      "legal": 32881356,
+      "physical": 114413040,
+      "zero": 0,
+      "zeroActions": 0,
+      "negativeRoundoff": 0,
+      "maxNegative": 0.0,
+      "maxMixError": 8.881784197001252e-16,
+      "maxMassError": 9.992007221626409e-16,
+      "minResolvedRatio": 0.02564102564102026,
+      "maxDiscardedReach": 0.0
+    }
+  ]
+}

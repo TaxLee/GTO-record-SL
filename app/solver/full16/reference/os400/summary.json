@@ -1,0 +1,123 @@
+{
+  "source": "os400.npz",
+  "size": 103889137,
+  "diagnosticOnly": true,
+  "sha256": "92a22e1d96e9b1821cd24ca8ad27d767002dcad06222267312e25c9d02bed68e",
+  "crossCheck": {
+    "checkedPairs": 16,
+    "orderedRunoutsPerPair": 1980,
+    "maxDiff": {
+      "t00": 4.405364961712621e-13,
+      "t010": 2.1316282072803006e-12,
+      "t020": 4.831690603168681e-13,
+      "t10": 2.5579538487363607e-13,
+      "t20": 9.947598300641403e-13,
+      "t0110": 7.105427357601002e-15,
+      "t0210": 7.105427357601002e-15,
+      "t110": 7.105427357601002e-15,
+      "t210": 7.105427357601002e-15
+    }
+  },
+  "tree": {
+    "nodes": 120118,
+    "classes": [
+      48,
+      99
+    ],
+    "efgInfosets": 735,
+    "merged": true,
+    "checks": {
+      "prob": 0.0,
+      "conditionalPay": 1.447582396901949e-14
+    }
+  },
+  "base": {
+    "returns": {
+      "ip": 36.983009279248115,
+      "oop": 53.016990720751885,
+      "flopNash": 0.03207623833444906,
+      "flopGains": [
+        0.011233648265156049,
+        0.02084259006929301
+      ]
+    },
+    "pyspiel": {
+      "ip": 36.98300927924808,
+      "flopNash": 0.0320762383344988
+    },
+    "maxRootError": 4.973799150320701e-14,
+    "actionAudit": {
+      "checkedActions": 5330,
+      "zeroCounterfactualActions": 0,
+      "maxAbsQ": 3.410605131648481e-13,
+      "maxAbsReach": 1.3877787807814457e-17
+    }
+  },
+  "trial": {
+    "40": {
+      "returns": {
+        "ip": 36.89124605437936,
+        "oop": 53.10875394562064,
+        "flopNash": 0.7568939118265181,
+        "flopGains": [
+          0.44789116739601553,
+          0.3090027444305026
+        ]
+      },
+      "pyspiel": {
+        "ip": 36.89124605437933,
+        "flopNash": 0.7568939118265545
+      },
+      "maxRootError": 3.6415315207705135e-14,
+      "vsBase": {
+        "infosets": 2050,
+        "commonReachAtLeast1eMinus5": 1226,
+        "eligibleForScoring": false,
+        "meanTV": 0.17465061165817328,
+        "meanMaxAbsQOverCurrentPot": 0.031153480516596978,
+        "meanMaxLossChangeOverCurrentPot": 0.029760202321197176,
+        "tvOver3ppAtCommonReach": 732,
+        "maxQOver1pctAtCommonReach": 1064,
+        "lossChangeOverHalfPctAtCommonReach": 1115
+      }
+    },
+    "100": {
+      "returns": {
+        "ip": 36.982382523463585,
+        "oop": 53.017617476536415,
+        "flopNash": 0.2213947228774238,
+        "flopGains": [
+          0.09618487224716432,
+          0.12520985063025947
+        ]
+      },
+      "pyspiel": {
+        "ip": 36.98238252346355,
+        "flopNash": 0.2213947228773474
+      },
+      "maxRootError": 7.638334409421077e-14,
+      "vsBase": {
+        "infosets": 2050,
+        "commonReachAtLeast1eMinus5": 1226,
+        "eligibleForScoring": false,
+        "meanTV": 0.09072821753577123,
+        "meanMaxAbsQOverCurrentPot": 0.01965739208382065,
+        "meanMaxLossChangeOverCurrentPot": 0.019099301150308428,
+        "tvOver3ppAtCommonReach": 607,
+        "maxQOver1pctAtCommonReach": 891,
+        "lossChangeOverHalfPctAtCommonReach": 1065
+      },
+      "vsPrevious": {
+        "infosets": 2050,
+        "commonReachAtLeast1eMinus5": 1347,
+        "eligibleForScoring": false,
+        "meanTV": 0.13307312696910326,
+        "meanMaxAbsQOverCurrentPot": 0.02347543575147212,
+        "meanMaxLossChangeOverCurrentPot": 0.01791436848358471,
+        "tvOver3ppAtCommonReach": 731,
+        "maxQOver1pctAtCommonReach": 1050,
+        "lossChangeOverHalfPctAtCommonReach": 1195
+      }
+    }
+  }
+}

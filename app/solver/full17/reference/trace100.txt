@@ -1,0 +1,11 @@
+100 BB small100, stack 356, board Qs8s6s5sAh, t0000, OOP Ks4s.
+Trace generated before the own-regret update of plus17.cpp, directly after the assignment to norm.x[i]=0 in rec.
+s==1, k==4, i==3, bi==472. Columns: iteration, Q_check, Q_bet, prior_R_check, prior_R_bet, p_check, p_bet, opponent realization weight for JsTs.
+Q columns are unnormalized counterfactual values.
+1 0 0 0 0 0.5 0.5 0
+2 0 0 0 0 0.5 0.5 0
+3 0 0 0 0 0.5 0.5 0
+4 13.896479095377304 13.896479095377304 0 0 0.5 0.5 0.30881064656394008
+5 24.180831031233609 24.180831031233613 0 0 0.5 0.5 0.53735180069408017
+6 34.055551189254658 34.055551189254665 0 3.5527136788005009e-15 0 1 0.75679002642788129
+7 43.162738399099581 43.162738399099574 0 3.5527136788005009e-15 0 1 0.95917196442443509

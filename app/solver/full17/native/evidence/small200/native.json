@@ -1,0 +1,127 @@
+{
+  "case": {
+    "id": "D200",
+    "scenario": "UTG:BB:200:3bet:Qs8s6s",
+    "pot": 90,
+    "stack": 756,
+    "seats": [
+      "UTG",
+      "BB"
+    ],
+    "depth": 200,
+    "prior": 200,
+    "board": [
+      "Qs",
+      "8s",
+      "6s"
+    ],
+    "sizes": [
+      [
+        33.333333,
+        66.666667
+      ],
+      [
+        66.666667
+      ],
+      [
+        100
+      ]
+    ],
+    "steps": [
+      100,
+      200,
+      400,
+      800
+    ],
+    "raise": [
+      60,
+      100,
+      100
+    ],
+    "ip": [
+      "AsKs",
+      "JsTs",
+      "Ks9s"
+    ],
+    "wip": [
+      0.58,
+      1.0,
+      0.31
+    ],
+    "oop": [
+      "AsTs",
+      "As5s",
+      "9s7s",
+      "Ks4s"
+    ],
+    "woop": [
+      0.08,
+      0.39,
+      0.13,
+      0.08
+    ]
+  },
+  "menu": 322,
+  "legalPairs": 6,
+  "nativeRangeOrderValid": true,
+  "nativeFloat32WeightsValid": true,
+  "iterations": [
+    {
+      "n": 1,
+      "actions": [
+        175,
+        32844,
+        3445764
+      ],
+      "paths": [
+        18,
+        88,
+        216
+      ],
+      "normalization": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sha256": "a4452d761b383e9c5fd462bc1dbcaba8a6a62a22b1aa621ec717b0bb888b537f"
+    },
+    {
+      "n": 2,
+      "actions": [
+        175,
+        32844,
+        3445764
+      ],
+      "paths": [
+        18,
+        88,
+        216
+      ],
+      "normalization": [
+        5.960464477539063e-08,
+        1.1920928955078125e-07,
+        5.960464477539063e-08
+      ],
+      "sha256": "d645fbeff880552a35cc5ecaeb7f0f7f6c282766d3dc0524b9df3daecaccc2b7"
+    },
+    {
+      "n": 4,
+      "actions": [
+        175,
+        32844,
+        3445764
+      ],
+      "paths": [
+        18,
+        88,
+        216
+      ],
+      "normalization": [
+        5.960464477539063e-08,
+        5.960464477539063e-08,
+        1.1920928955078125e-07
+      ],
+      "sha256": "84108dbb22c1e868d820a475c872624272aae9e5276607179db7d9792dd5d2a4"
+    }
+  ]
+}

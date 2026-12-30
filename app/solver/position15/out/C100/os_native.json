@@ -1,0 +1,25 @@
+{
+  "key": "C100",
+  "n": [
+    273,
+    175
+  ],
+  "orbits": [
+    187,
+    119
+  ],
+  "pairs": 42028,
+  "pairedOrbits": 20190,
+  "nodes": 16,
+  "infosets": 3584,
+  "mass": 8877.007300000001,
+  "efgNodes": 908738,
+  "osInfosets": 2448,
+  "directSteps": 10,
+  "maxPolicyDiff": 0.0,
+  "entries": 6732,
+  "final": {
+    "ip": 49.09999953125061,
+    "nash": 0.0015880094158138292
+  }
+}

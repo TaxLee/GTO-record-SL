@@ -1,0 +1,13 @@
+EXEC FROM FILE
+<<<START SOLVING>>>
+Using 2 threads
+Iter: 0
+player 0 exploitability 53.304382
+player 1 exploitability 59.93578
+Total exploitability 47.1834 precent
+-------------------
+Iter: 400
+player 0 exploitability 0.3969325
+player 1 exploitability -0.37061214
+Total exploitability 0.010966821 precent
+time used: 59.289

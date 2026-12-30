@@ -1,0 +1,23 @@
+{
+  "linear": {
+    "iterations": 401,
+    "legal_actions": 932328,
+    "max_abs_normalized_difference": 0.0,
+    "above_1e_12": 0,
+    "aq_call": 0.3249291108937015
+  },
+  "quadratic": {
+    "iterations": 401,
+    "legal_actions": 932328,
+    "max_abs_normalized_difference": 2.220446049250313e-16,
+    "above_1e_12": 0,
+    "aq_call": 0.33126049987032635
+  },
+  "dcfr": {
+    "iterations": 401,
+    "legal_actions": 932328,
+    "max_abs_normalized_difference": 2.220446049250313e-16,
+    "above_1e_12": 0,
+    "aq_call": 0.33117608222890144
+  }
+}

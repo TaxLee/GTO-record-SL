@@ -1,0 +1,25 @@
+{
+  "key": "U40",
+  "n": [
+    138,
+    272
+  ],
+  "orbits": [
+    48,
+    99
+  ],
+  "pairs": 32452,
+  "pairedOrbits": 4447,
+  "nodes": 10,
+  "infosets": 2050,
+  "mass": 4129.721272000001,
+  "efgNodes": 120118,
+  "osInfosets": 735,
+  "directSteps": 250,
+  "maxPolicyDiff": 0.0,
+  "entries": 1911,
+  "final": {
+    "ip": 40.1370063286976,
+    "nash": 0.0010526748265222707
+  }
+}

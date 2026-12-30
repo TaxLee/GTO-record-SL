@@ -1,0 +1,4 @@
+turnK {'ids': 11676, 'snapshots': 70056, 'closedRiver': 9660, 'maxClosedError': np.float64(1.7053025658242404e-13), 'nativeError': {'dcfr': 7.105427357601002e-15, 'linear': 3.552713678800501e-15, 'os': 1.7763568394002505e-15}}
+riverA {'ids': 320, 'snapshots': 2560, 'closedRiver': 288, 'maxClosedError': np.float64(8.526512829121202e-14), 'nativeError': {'dcfr': 8.526512829121202e-14, 'linear': 5.684341886080802e-14, 'os': 2.149391775674303e-13}}
+riverJ {'ids': 360, 'snapshots': 2880, 'closedRiver': 324, 'maxClosedError': np.float64(1.7053025658242404e-13), 'nativeError': {'dcfr': 1.6753265441593612e-13, 'linear': 6.23945339839338e-14, 'os': 2.919886554764162e-14}}
+flopQ {'ids': 6866, 'snapshots': 41196, 'closedRiver': 2222, 'maxClosedError': np.float64(1.7053025658242404e-13), 'nativeError': {'dcfr': 4.973799150320701e-14, 'os': 1.4210854715202004e-14, 'linear': 4.263256414560601e-14}}

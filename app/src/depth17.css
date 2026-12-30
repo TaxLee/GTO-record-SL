@@ -1,0 +1,166 @@
+.depth17 {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.depth17 .board17 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.board17 > div:first-child {
+  display: flex;
+  gap: 4px;
+  --card-w: clamp(32px, 9vw, 47px);
+}
+.board17 > div:last-child {
+  display: grid;
+  gap: 3px;
+}
+.depth17 .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  min-height: 42px;
+}
+.depth17 .separator17 {
+  border-top: 1px solid #d6e1e8;
+}
+.ev14 .depth17 table {
+  width: 100%;
+  font-size: clamp(12px, 3.4vw, 15px);
+  margin: 0;
+  line-height: 1.4;
+}
+.ev14 .depth17 table :is(th, td) {
+  padding: 9px 3px;
+  text-align: right;
+  white-space: normal;
+}
+.ev14 .depth17 table th:first-child {
+  text-align: left;
+  font-weight: 550;
+}
+.ev14 .depth17 th[scope='row'] {
+  color: #344c64;
+  background: none;
+}
+.depth17 .rates17 td:nth-child(2),
+.depth17 .rates17 td:nth-child(3) {
+  width: 23%;
+}
+.depth17 .rates17 td:last-child {
+  color: #50647a;
+}
+.depth17 .seg16 button {
+  min-height: 42px;
+  font-size: clamp(12px, 3.55vw, 15px);
+}
+.depth17 .seg16[aria-label='策略来源'] {
+  background: #edf4f1;
+}
+.depth17 .seg16[aria-label='策略来源'] button[aria-pressed='true'] {
+  background: white;
+  color: #065846;
+  box-shadow: 0 1px 4px #a4b8b955;
+}
+.bar17,
+.bar17 i {
+  height: 5px;
+  display: block;
+  border-radius: 6px;
+}
+.bar17 {
+  background: #e7edf3;
+  margin-top: 6px;
+}
+.bar17 i {
+  background: #5680b3;
+}
+td:nth-child(3) .bar17 i {
+  background: #008674;
+}
+.mix17,
+.restart17 {
+  display: grid;
+  gap: 11px;
+  background: #f1f6f7;
+  border-radius: 14px;
+  padding: 13px;
+  color: #213f52;
+}
+.depth17 .mix17 .between {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.bands17 {
+  display: flex;
+  height: 13px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.pole17 {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: center;
+  font-size: 14px;
+}
+.pole17 small {
+  display: block;
+  padding-top: 3px;
+}
+.tone17-0 {
+  background: #ca7941;
+}
+.tone17-1 {
+  background: #92a8bf;
+}
+.tone17-2 {
+  background: #007763;
+}
+.legend17 {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  color: #33495d;
+  flex-wrap: wrap;
+}
+.legend17 i {
+  display: inline-block;
+  margin-right: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.depth17 .ev-info[open] > :not(summary) {
+  margin-top: 12px;
+}
+.depth17 .local17 table {
+  font-size: clamp(11px, 3.15vw, 14px);
+}
+.depth17 .local17 table :is(th, td) {
+  padding-inline: 1px;
+}
+.depth17 .ev-info small {
+  display: block;
+}
+@media (max-width: 365px) {
+  .depth17 .restart17 {
+    padding: 8px;
+  }
+  .depth17 .ev-pair {
+    grid-template-columns: 1fr;
+  }
+}
+.warning17 {
+  padding: 13px 15px;
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  color: #694818;
+  background: #fff4de;
+  border-radius: 12px;
+}

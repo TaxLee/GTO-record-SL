@@ -1,0 +1,27 @@
+set_pot 90
+set_effective_stack 116
+set_board Qs,8s,6s
+set_range_ip AsAh:0.1,AsAc:0.1,AsAd:0.1,AhAc:0.1,AhAd:0.1,AcAd:0.1,AsKs:0.38,AhKh:0.38,AcKc:0.38,AdKd:0.38,AhQh:0.79,AcQc:0.79,AdQd:0.79,AsJs:0.92,AhJh:0.92,AcJc:0.92,AdJd:0.92,AsTs:0.78,AhTh:0.78,AcTc:0.78,AdTd:0.78,As9s:0.0784,Ah9h:0.0784,Ac9c:0.0784,Ad9d:0.0784,Ah8h:0.0784,Ac8c:0.0784,Ad8d:0.0784,As7s:0.0784,Ah7h:0.0784,Ac7c:0.0784,Ad7d:0.0784,AsKh:0.38,AsKc:0.38,AsKd:0.38,AhKs:0.38,AhKc:0.38,AhKd:0.38,AcKs:0.38,AcKh:0.38,AcKd:0.38,AdKs:0.38,AdKh:0.38,AdKc:0.38,KsKh:0.1,KsKc:0.1,KsKd:0.1,KhKc:0.1,KhKd:0.1,KcKd:0.1,KhQh:0.92,KcQc:0.92,KdQd:0.92,KsJs:0.6,KhJh:0.6,KcJc:0.6,KdJd:0.6,KsTs:0.78,KhTh:0.78,KcTc:0.78,KdTd:0.78,Ks9s:0.0784,Kh9h:0.0784,Kc9c:0.0784,Kd9d:0.0784,AsQh:0.92,AsQc:0.92,AsQd:0.92,AhQc:0.92,AhQd:0.92,AcQh:0.92,AcQd:0.92,AdQh:0.92,AdQc:0.92,KsQh:1.0,KsQc:1.0,KsQd:1.0,KhQc:1.0,KhQd:1.0,KcQh:1.0,KcQd:1.0,KdQh:1.0,KdQc:1.0,QhQc:0.38,QhQd:0.38,QcQd:0.38,QhJh:0.66,QcJc:0.66,QdJd:0.66,QhTh:0.66,QcTc:0.66,QdTd:0.66,Qh9h:0.1372,Qc9c:0.1372,Qd9d:0.1372,AsJh:1.0,AsJc:1.0,AsJd:1.0,AhJs:1.0,AhJc:1.0,AhJd:1.0,AcJs:1.0,AcJh:1.0,AcJd:1.0,AdJs:1.0,AdJh:1.0,AdJc:1.0,JsJh:0.79,JsJc:0.79,JsJd:0.79,JhJc:0.79,JhJd:0.79,JcJd:0.79,JsTs:0.66,JhTh:0.66,JcTc:0.66,JdTd:0.66,TsTh:0.92,TsTc:0.92,TsTd:0.92,ThTc:0.92,ThTd:0.92,TcTd:0.92,9s9h:0.66,9s9c:0.66,9s9d:0.66,9h9c:0.66,9h9d:0.66,9c9d:0.66,8h8c:0.66,8h8d:0.66,8c8d:0.66,7s7h:0.66,7s7c:0.66,7s7d:0.66,7h7c:0.66,7h7d:0.66,7c7d:0.66
+set_range_oop AsAh:1.0,AsAc:1.0,AsAd:1.0,AhAc:1.0,AhAd:1.0,AcAd:1.0,AsKs:0.89,AhKh:0.89,AcKc:0.89,AdKd:0.89,AhQh:0.59,AcQc:0.59,AdQd:0.59,AsJs:0.32,AhJh:0.32,AcJc:0.32,AdJd:0.32,AsTs:0.16,AhTh:0.16,AcTc:0.16,AdTd:0.16,As9s:0.08,Ah9h:0.08,Ac9c:0.08,Ad9d:0.08,Ah8h:0.08,Ac8c:0.08,Ad8d:0.08,As7s:0.08,Ah7h:0.08,Ac7c:0.08,Ad7d:0.08,Ah6h:0.08,Ac6c:0.08,Ad6d:0.08,As5s:0.33,Ah5h:0.33,Ac5c:0.33,Ad5d:0.33,As4s:0.15,Ah4h:0.15,Ac4c:0.15,Ad4d:0.15,As3s:0.15,Ah3h:0.15,Ac3c:0.15,Ad3d:0.15,As2s:0.15,Ah2h:0.15,Ac2c:0.15,Ad2d:0.15,AsKh:0.89,AsKc:0.89,AsKd:0.89,AhKs:0.89,AhKc:0.89,AhKd:0.89,AcKs:0.89,AcKh:0.89,AcKd:0.89,AdKs:0.89,AdKh:0.89,AdKc:0.89,KsKh:1.0,KsKc:1.0,KsKd:1.0,KhKc:1.0,KhKd:1.0,KcKd:1.0,KhQh:0.25,KcQc:0.25,KdQd:0.25,KsJs:0.09,KhJh:0.09,KcJc:0.09,KdJd:0.09,KsTs:0.12,KhTh:0.12,KcTc:0.12,KdTd:0.12,Ks9s:0.08,Kh9h:0.08,Kc9c:0.08,Kd9d:0.08,Kh8h:0.08,Kc8c:0.08,Kd8d:0.08,Ks7s:0.08,Kh7h:0.08,Kc7c:0.08,Kd7d:0.08,Kh6h:0.08,Kc6c:0.08,Kd6d:0.08,Ks5s:0.08,Kh5h:0.08,Kc5c:0.08,Kd5d:0.08,Ks4s:0.08,Kh4h:0.08,Kc4c:0.08,Kd4d:0.08,Ks3s:0.08,Kh3h:0.08,Kc3c:0.08,Kd3d:0.08,Ks2s:0.08,Kh2h:0.08,Kc2c:0.08,Kd2d:0.08,AsQh:0.32,AsQc:0.32,AsQd:0.32,AhQc:0.32,AhQd:0.32,AcQh:0.32,AcQd:0.32,AdQh:0.32,AdQc:0.32,KsQh:0.16,KsQc:0.16,KsQd:0.16,KhQc:0.16,KhQd:0.16,KcQh:0.16,KcQd:0.16,KdQh:0.16,KdQc:0.16,QhQc:0.89,QhQd:0.89,QcQd:0.89,QhJh:0.09,QcJc:0.09,QdJd:0.09,QhTh:0.07,QcTc:0.07,QdTd:0.07,Qh9h:0.08,Qc9c:0.08,Qd9d:0.08,Qh8h:0.08,Qc8c:0.08,Qd8d:0.08,Qh7h:0.08,Qc7c:0.08,Qd7d:0.08,Qh6h:0.08,Qc6c:0.08,Qd6d:0.08,Qh5h:0.08,Qc5c:0.08,Qd5d:0.08,Qh4h:0.08,Qc4c:0.08,Qd4d:0.08,Qh3h:0.08,Qc3c:0.08,Qd3d:0.08,AsJh:0.16,AsJc:0.16,AsJd:0.16,AhJs:0.16,AhJc:0.16,AhJd:0.16,AcJs:0.16,AcJh:0.16,AcJd:0.16,AdJs:0.16,AdJh:0.16,AdJc:0.16,KsJh:0.02,KsJc:0.02,KsJd:0.02,KhJs:0.02,KhJc:0.02,KhJd:0.02,KcJs:0.02,KcJh:0.02,KcJd:0.02,KdJs:0.02,KdJh:0.02,KdJc:0.02,QhJs:0.02,QhJc:0.02,QhJd:0.02,QcJs:0.02,QcJh:0.02,QcJd:0.02,QdJs:0.02,QdJh:0.02,QdJc:0.02,JsJh:0.59,JsJc:0.59,JsJd:0.59,JhJc:0.59,JhJd:0.59,JcJd:0.59,JsTs:0.07,JhTh:0.07,JcTc:0.07,JdTd:0.07,Js9s:0.07,Jh9h:0.07,Jc9c:0.07,Jd9d:0.07,Jh8h:0.02,Jc8c:0.02,Jd8d:0.02,AsTh:0.02,AsTc:0.02,AsTd:0.02,AhTs:0.02,AhTc:0.02,AhTd:0.02,AcTs:0.02,AcTh:0.02,AcTd:0.02,AdTs:0.02,AdTh:0.02,AdTc:0.02,TsTh:0.32,TsTc:0.32,TsTd:0.32,ThTc:0.32,ThTd:0.32,TcTd:0.32,Ts9s:0.07,Th9h:0.07,Tc9c:0.07,Td9d:0.07,Th8h:0.07,Tc8c:0.07,Td8d:0.07,9s9h:0.09,9s9c:0.09,9s9d:0.09,9h9c:0.09,9h9d:0.09,9c9d:0.09,9h8h:0.07,9c8c:0.07,9d8d:0.07,9s7s:0.07,9h7h:0.07,9c7c:0.07,9d7d:0.07,8h8c:0.09,8h8d:0.09,8c8d:0.09,8h7h:0.07,8c7c:0.07,8d7d:0.07,8h6h:0.07,8c6c:0.07,8d6d:0.07,7h6h:0.07,7c6c:0.07,7d6d:0.07,7s5s:0.07,7h5h:0.07,7c5c:0.07,7d5d:0.07,6h5h:0.07,6c5c:0.07,6d5d:0.07,6h4h:0.07,6c4c:0.07,6d4d:0.07,5s4s:0.07,5h4h:0.07,5c4c:0.07,5d4d:0.07
+set_bet_sizes ip,flop,bet,33.333333,66.666667
+set_bet_sizes ip,flop,raise,60
+set_bet_sizes oop,flop,bet,33.333333,66.666667
+set_bet_sizes oop,flop,raise,60
+set_bet_sizes ip,turn,bet,66.666667
+set_bet_sizes ip,turn,raise,100
+set_bet_sizes oop,turn,bet,66.666667
+set_bet_sizes oop,turn,raise,100
+set_bet_sizes oop,turn,donk,66.666667
+set_bet_sizes ip,river,bet,100
+set_bet_sizes ip,river,raise,100
+set_bet_sizes oop,river,bet,100
+set_bet_sizes oop,river,raise,100
+set_bet_sizes oop,river,donk,100
+set_allin_threshold 1000
+build_tree
+set_thread_num 2
+set_accuracy -1
+set_max_iteration 4
+set_print_interval 3
+set_use_isomorphism 0
+start_solve

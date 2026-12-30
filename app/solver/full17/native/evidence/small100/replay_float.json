@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "count": 1889712,
+    "nonzero": 0,
+    "maxAbs": 0.0,
+    "replaySha256": "0893e339228c01b6ead056377869950b2fa6286ff73c7be041c864bd4430f038",
+    "nativeSha256": "da4e03c0197a312a6405d3c7cf25ff12135edf13e41af85cdbb9096ab87ce3ae"
+  },
+  {
+    "n": 2,
+    "count": 1889712,
+    "nonzero": 0,
+    "maxAbs": 0.0,
+    "replaySha256": "2556121f8d5ce3b02996530b2f2511a393d12f0d502a3083a8a27eab1ffb6774",
+    "nativeSha256": "d322c10109d74cdef403e88462781e6a466b40e3aa22a8f2e42c2f610692ae1c"
+  },
+  {
+    "n": 4,
+    "count": 1889712,
+    "nonzero": 0,
+    "maxAbs": 0.0,
+    "replaySha256": "70546907bcb6e006de04bc33bbb9edf4fdd3825ec85470b7470fa15c17843694",
+    "nativeSha256": "140a09ea3d9f72c9173d0c05781f80bd64a832a51082c3db8c4007bb17c588b5"
+  }
+]

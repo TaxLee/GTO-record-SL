@@ -1,0 +1,564 @@
+{
+  "epsilon": 1e-10,
+  "tolerance": 1e-10,
+  "ip_centered": -6.992117555926043,
+  "shape": [
+    31126,
+    31716
+  ],
+  "rows": [
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.6028130519146606,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026365,
+        "max_flow_or_negativity_error": 1.969882590380223e-12
+      },
+      "max": {
+        "frequency": 0.6028130522939301,
+        "parent": 1.0,
+        "worst_case_ev": -6.99211755602607,
+        "max_flow_or_negativity_error": 4.666250802006627e-14
+      },
+      "path": "t0",
+      "cards": "",
+      "actor": 0,
+      "hand": "AsQs",
+      "act": "b90"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.752326267590565,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026084,
+        "max_flow_or_negativity_error": 1.2101430968414206e-14
+      },
+      "max": {
+        "frequency": 0.7523262680638864,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026162,
+        "max_flow_or_negativity_error": 3.8673826046371184e-13
+      },
+      "path": "t0",
+      "cards": "",
+      "actor": 0,
+      "hand": "JsTs",
+      "act": "b90"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.7532236073194062,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026081,
+        "max_flow_or_negativity_error": 1.965094753586527e-14
+      },
+      "max": {
+        "frequency": 0.753223661418137,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026255,
+        "max_flow_or_negativity_error": 2.813749233609997e-13
+      },
+      "path": "t2",
+      "cards": "",
+      "actor": 0,
+      "hand": "AsQs",
+      "act": "c"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.246776338581863,
+        "parent": 1.0,
+        "worst_case_ev": -6.9921175560262405,
+        "max_flow_or_negativity_error": 2.813749233609997e-13
+      },
+      "max": {
+        "frequency": 0.24677638959165754,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026258,
+        "max_flow_or_negativity_error": 2.6423307986078726e-14
+      },
+      "path": "t2",
+      "cards": "",
+      "actor": 0,
+      "hand": "AsQs",
+      "act": "r150"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.0,
+        "parent": 1.0,
+        "worst_case_ev": -6.99211755602612,
+        "max_flow_or_negativity_error": 7.010828093978231e-14
+      },
+      "max": {
+        "frequency": 3.08955114269871e-09,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026148,
+        "max_flow_or_negativity_error": 1.7763568394002505e-14
+      },
+      "path": "t2",
+      "cards": "",
+      "actor": 0,
+      "hand": "AsQs",
+      "act": "f"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.9547421413807289,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026148,
+        "max_flow_or_negativity_error": 1.7763568394002505e-14
+      },
+      "max": {
+        "frequency": 0.9547421507360706,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026354,
+        "max_flow_or_negativity_error": 5.1159076974727234e-14
+      },
+      "path": "t2",
+      "cards": "",
+      "actor": 0,
+      "hand": "JsTs",
+      "act": "c"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.045257849263929444,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026354,
+        "max_flow_or_negativity_error": 5.1159076974727234e-14
+      },
+      "max": {
+        "frequency": 0.04525785861930243,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026077,
+        "max_flow_or_negativity_error": 2.5091040356528538e-14
+      },
+      "path": "t2",
+      "cards": "",
+      "actor": 0,
+      "hand": "JsTs",
+      "act": "r150"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.0,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026066,
+        "max_flow_or_negativity_error": 2.4868995751603507e-14
+      },
+      "max": {
+        "frequency": 2.0792971630355082e-09,
+        "parent": 1.0,
+        "worst_case_ev": -6.992117556026368,
+        "max_flow_or_negativity_error": 7.726584397673083e-13
+      },
+      "path": "t2",
+      "cards": "",
+      "actor": 0,
+      "hand": "JsTs",
+      "act": "f"
+    },
+    {
+      "own_parent_range": [
+        0.3971869477060639,
+        0.3971869480853163
+      ],
+      "min": {
+        "frequency": 0.582566017104151,
+        "parent": 0.3971869479137496,
+        "worst_case_ev": -6.992117556026056,
+        "max_flow_or_negativity_error": 5.644366011576801e-15
+      },
+      "max": {
+        "frequency": 0.582566041976957,
+        "parent": 0.3971869479382861,
+        "worst_case_ev": -6.992117556026653,
+        "max_flow_or_negativity_error": 3.646721813410636e-12
+      },
+      "path": "t000",
+      "cards": "2c",
+      "actor": 0,
+      "hand": "AsQs",
+      "act": "b40"
+    },
+    {
+      "own_parent_range": [
+        0.24767373193613124,
+        0.24767373240941792
+      ],
+      "min": {
+        "frequency": 0.7025013634380394,
+        "parent": 0.24767373219529973,
+        "worst_case_ev": -6.992117556027807,
+        "max_flow_or_negativity_error": 4.547592494640498e-09
+      },
+      "max": {
+        "frequency": 0.7025013933899497,
+        "parent": 0.24767373222592506,
+        "worst_case_ev": -6.992117556026077,
+        "max_flow_or_negativity_error": 2.243344399133207e-14
+      },
+      "path": "t000",
+      "cards": "2c",
+      "actor": 0,
+      "hand": "JsTs",
+      "act": "b40"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.005461390523850598,
+        "parent": 1.0,
+        "worst_case_ev": 6.992117555826019,
+        "max_flow_or_negativity_error": 8.548717289613705e-15
+      },
+      "max": {
+        "frequency": 0.005461390914990026,
+        "parent": 1.0,
+        "worst_case_ev": 6.992117555826022,
+        "max_flow_or_negativity_error": 1.2545520178264269e-14
+      },
+      "path": "t",
+      "cards": "",
+      "actor": 1,
+      "hand": "KdQd",
+      "act": "b90"
+    },
+    {
+      "own_parent_range": [
+        1.0,
+        1.0
+      ],
+      "min": {
+        "frequency": 0.04535278830679701,
+        "parent": 1.0,
+        "worst_case_ev": 6.9921175558260265,
+        "max_flow_or_negativity_error": 4.163336342344337e-15
+      },
+      "max": {
+        "frequency": 0.045352791554522084,
+        "parent": 1.0,
+        "worst_case_ev": 6.992117555826026,
+        "max_flow_or_negativity_error": 6.5503158452884236e-15
+      },
+      "path": "t",
+      "cards": "",
+      "actor": 1,
+      "hand": "8d8c",
+      "act": "b90"
+    },
+    {
+      "own_parent_range": [
+        0.9945386090850464,
+        0.9945386094761373
+      ],
+      "min": {
+        "frequency": 0.20472534895398037,
+        "parent": 0.9945386090850322,
+        "worst_case_ev": 6.992117555826018,
+        "max_flow_or_negativity_error": 3.6637359812630166e-15
+      },
+      "max": {
+        "frequency": 0.20472535057702385,
+        "parent": 0.9945386094761411,
+        "worst_case_ev": 6.992117555826027,
+        "max_flow_or_negativity_error": 2.4147350785597155e-15
+      },
+      "path": "t02",
+      "cards": "",
+      "actor": 1,
+      "hand": "KdQd",
+      "act": "c"
+    },
+    {
+      "own_parent_range": [
+        0.954647208445048,
+        0.954647211693345
+      ],
+      "min": {
+        "frequency": -0.0,
+        "parent": 0.9546472108084129,
+        "worst_case_ev": 6.9921175558244695,
+        "max_flow_or_negativity_error": 7.131067515594149e-12
+      },
+      "max": {
+        "frequency": -0.0,
+        "parent": 0.954647210795355,
+        "worst_case_ev": 6.992117554243467,
+        "max_flow_or_negativity_error": 5.18384993264398e-09
+      },
+      "path": "t02",
+      "cards": "",
+      "actor": 1,
+      "hand": "8d8c",
+      "act": "c"
+    },
+    {
+      "own_parent_range": [
+        0.005461390523859948,
+        0.0054613909149620506
+      ],
+      "min": {
+        "frequency": 0.6808337259636896,
+        "parent": 0.005461390588209155,
+        "worst_case_ev": 6.992117555826035,
+        "max_flow_or_negativity_error": 4.8118837479047394e-15
+      },
+      "max": {
+        "frequency": 0.680833736039618,
+        "parent": 0.00546139058820921,
+        "worst_case_ev": 6.992117555826027,
+        "max_flow_or_negativity_error": 1.5522205638402539e-15
+      },
+      "path": "t21",
+      "cards": "",
+      "actor": 1,
+      "hand": "KdQd",
+      "act": "c"
+    },
+    {
+      "own_parent_range": [
+        0.0453527883067576,
+        0.0453527915546762
+      ],
+      "min": {
+        "frequency": 0.9999999998699536,
+        "parent": 0.04535278912385481,
+        "worst_case_ev": 6.992117555826025,
+        "max_flow_or_negativity_error": 1.3195392793395389e-15
+      },
+      "max": {
+        "frequency": 1.0,
+        "parent": 0.04535278914494649,
+        "worst_case_ev": 6.992117555826031,
+        "max_flow_or_negativity_error": 2.55351295663786e-15
+      },
+      "path": "t21",
+      "cards": "",
+      "actor": 1,
+      "hand": "8d8c",
+      "act": "c"
+    },
+    {
+      "own_parent_range": [
+        0.9945386090850159,
+        0.9945386094761476
+      ],
+      "min": {
+        "frequency": 0.1730585373657479,
+        "parent": 0.9945386093663271,
+        "worst_case_ev": 6.9921175558260265,
+        "max_flow_or_negativity_error": 1.1102230246251565e-15
+      },
+      "max": {
+        "frequency": 0.1730585489670087,
+        "parent": 0.9945386090850329,
+        "worst_case_ev": 6.992117555826025,
+        "max_flow_or_negativity_error": 4.66397041518094e-13
+      },
+      "path": "t00",
+      "cards": "2c",
+      "actor": 1,
+      "hand": "KdQd",
+      "act": "b90"
+    },
+    {
+      "own_parent_range": [
+        0.9546472084456454,
+        0.9546472116931345
+      ],
+      "min": {
+        "frequency": 0.5339359288680753,
+        "parent": 0.9546472107813007,
+        "worst_case_ev": 6.992117555826033,
+        "max_flow_or_negativity_error": 5.828670879282072e-16
+      },
+      "max": {
+        "frequency": 0.5339359658167013,
+        "parent": 0.9546472084454064,
+        "worst_case_ev": 6.9921175558260344,
+        "max_flow_or_negativity_error": 3.3306690738754696e-16
+      },
+      "path": "t00",
+      "cards": "2c",
+      "actor": 1,
+      "hand": "8d8c",
+      "act": "b90"
+    },
+    {
+      "own_parent_range": [
+        0.7206967458478639,
+        0.7206969423328857
+      ],
+      "min": {
+        "frequency": 0.3999995965081116,
+        "parent": 0.7206969423346439,
+        "worst_case_ev": 6.992117555826028,
+        "max_flow_or_negativity_error": 1.27675647831893e-15
+      },
+      "max": {
+        "frequency": 0.40000015691350715,
+        "parent": 0.7206969423346439,
+        "worst_case_ev": 6.992117555826028,
+        "max_flow_or_negativity_error": 1.27675647831893e-15
+      },
+      "path": "t000002",
+      "cards": "2c 7h",
+      "actor": 1,
+      "hand": "KdQd",
+      "act": "c"
+    },
+    {
+      "own_parent_range": [
+        0.7206967458271477,
+        0.7206969423402438
+      ],
+      "min": {
+        "frequency": 0.04799995158917335,
+        "parent": 0.7206969423278793,
+        "worst_case_ev": 6.99211755582603,
+        "max_flow_or_negativity_error": 3.4416913763379853e-15
+      },
+      "max": {
+        "frequency": 0.048000355012729125,
+        "parent": 0.7206969423278793,
+        "worst_case_ev": 6.99211755582603,
+        "max_flow_or_negativity_error": 3.4416913763379853e-15
+      },
+      "path": "t000002",
+      "cards": "2c 7h",
+      "actor": 1,
+      "hand": "KdQd",
+      "act": "r150"
+    },
+    {
+      "own_parent_range": [
+        0.20756066247548133,
+        0.20756080081534242
+      ],
+      "min": {
+        "frequency": 0.0,
+        "parent": 0.2075608008231164,
+        "worst_case_ev": 6.992117555825973,
+        "max_flow_or_negativity_error": 6.271984779830078e-13
+      },
+      "max": {
+        "frequency": 1.4011333517707792e-06,
+        "parent": 0.20756080082306688,
+        "worst_case_ev": 6.992117555826011,
+        "max_flow_or_negativity_error": 4.016385142345083e-15
+      },
+      "path": "t000002",
+      "cards": "2c 7h",
+      "actor": 1,
+      "hand": "8d8c",
+      "act": "c"
+    },
+    {
+      "own_parent_range": [
+        0.2075606624761376,
+        0.2075608008132768
+      ],
+      "min": {
+        "frequency": 0.9999985991939543,
+        "parent": 0.2075608008013589,
+        "worst_case_ev": 6.992117555826029,
+        "max_flow_or_negativity_error": 1.1518563880485999e-14
+      },
+      "max": {
+        "frequency": 1.0000000000000684,
+        "parent": 0.2075607078887677,
+        "worst_case_ev": 6.992117555826031,
+        "max_flow_or_negativity_error": 1.810270683355597e-14
+      },
+      "path": "t000002",
+      "cards": "2c 7h",
+      "actor": 1,
+      "hand": "8d8c",
+      "act": "r150"
+    },
+    {
+      "own_parent_range": [
+        0.9546472084453332,
+        0.9546472116932281
+      ],
+      "min": {
+        "frequency": -0.0,
+        "parent": 0.954647208445168,
+        "worst_case_ev": 6.992117555825919,
+        "max_flow_or_negativity_error": 2.1187174307214592e-13
+      },
+      "max": {
+        "frequency": 0.9999999999999997,
+        "parent": 0.9546472108151293,
+        "worst_case_ev": 6.992117555825964,
+        "max_flow_or_negativity_error": 2.1042583753773503e-13
+      },
+      "path": "t00",
+      "cards": "Qd",
+      "actor": 1,
+      "hand": "8d8c",
+      "act": "b40"
+    },
+    {
+      "own_parent_range": [
+        0.9546472084453966,
+        0.9546472116932333
+      ],
+      "min": {
+        "frequency": -0.0,
+        "parent": 0.9546472107910285,
+        "worst_case_ev": 6.9921175558260344,
+        "max_flow_or_negativity_error": 3.3306690738754696e-16
+      },
+      "max": {
+        "frequency": 1.0,
+        "parent": 0.9546472107910289,
+        "worst_case_ev": 6.992117555826033,
+        "max_flow_or_negativity_error": 2.7755575615628914e-16
+      },
+      "path": "t00",
+      "cards": "Qd",
+      "actor": 1,
+      "hand": "8d8c",
+      "act": "b90"
+    }
+  ],
+  "elapsed_seconds": 489.9359721839992
+}

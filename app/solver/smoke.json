@@ -1,0 +1,22 @@
+{
+  "1": {
+    "paths": 14,
+    "probabilities": 95,
+    "maxAbs": 9.934107481068821e-09
+  },
+  "2": {
+    "paths": 14,
+    "probabilities": 95,
+    "maxAbs": 7.430712377631821e-07
+  },
+  "5": {
+    "paths": 14,
+    "probabilities": 95,
+    "maxAbs": 1.547923967698539e-06
+  },
+  "13": {
+    "paths": 14,
+    "probabilities": 95,
+    "maxAbs": 2.6250846445474707e-06
+  }
+}

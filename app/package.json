@@ -1,0 +1,24 @@
+{
+  "name": "pocket-log",
+  "version": "1.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "tsc --noEmit && vite build && node sw.mjs",
+    "test": "node --import tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "lucide-react": "^0.544.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vite": "^7.1.7",
+    "tsx": "^4.20.5"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "1600": {
+    "unstable": 8,
+    "border": 2,
+    "pass": 7,
+    "low": 18,
+    "conflict": 1
+  },
+  "3200": {
+    "conflict": 2,
+    "pass": 11,
+    "low": 18,
+    "unstable": 5
+  }
+}

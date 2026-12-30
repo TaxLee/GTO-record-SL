@@ -1,0 +1,16 @@
+{
+  "nodes": 24733,
+  "infosets": 320,
+  "classes": [
+    1
+  ],
+  "merged": false,
+  "expandedInfosets": 320,
+  "id": "riverA",
+  "dcfr": {
+    "ip": 72.89688733916904,
+    "nash": 0.0001550477078371415,
+    "iteration": 3200,
+    "maxError": 8.526512829121202e-14
+  }
+}

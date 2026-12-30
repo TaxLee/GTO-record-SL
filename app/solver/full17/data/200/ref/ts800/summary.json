@@ -1,0 +1,40 @@
+{
+  "source": "ts800.bin",
+  "depth": 200,
+  "profileSHA256": "ab4c4a1717ed231ddf4319411099a8908d6629db1817f9f77deba80a2a9ea8cc",
+  "version": "2.0.2",
+  "tree": {
+    "nodes": 354464,
+    "classes": [
+      64,
+      115
+    ],
+    "efgInfosets": 1611,
+    "merged": true,
+    "checks": {
+      "prob": 0.0,
+      "conditionalPay": 2.2480602228317722e-14
+    }
+  },
+  "flopNodes": 18,
+  "infosets": 4410,
+  "matrix": {
+    "ip": 43.16038976762003,
+    "oop": 46.83961023237997,
+    "flopNash": 0.02316678788131199,
+    "flopGains": [
+      0.013056109062240084,
+      0.010110678819071905
+    ]
+  },
+  "native": {
+    "ip": 43.16038976762,
+    "flopNash": 0.02316678788132709
+  },
+  "checks": {
+    "checkedActions": 12250,
+    "zeroCounterfactualActions": 0,
+    "maxAbsQ": 2.2737367544323206e-12,
+    "maxAbsReach": 1.734723475976807e-17
+  }
+}

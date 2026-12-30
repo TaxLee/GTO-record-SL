@@ -1,0 +1,135 @@
+.sl .row svg {
+  color: #6c44d6;
+}
+.sl-presets,
+.sl-chips,
+.sl-roles,
+.sl-io {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.sl-roles {
+  grid-template-columns: minmax(0, 1fr) 35px minmax(0, 1fr);
+  align-items: end;
+}
+.sl-io {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sl .secondary {
+  padding: 8px 5px;
+  font-size: 14px;
+}
+.sl-presets [aria-pressed='true'] {
+  background: #2859ed;
+  color: white;
+}
+.sl small {
+  display: block;
+  line-height: 1.6;
+}
+.sl pre {
+  font-size: 12px;
+  background: #f2f5fa;
+  padding: 10px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.sl details {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #546179;
+}
+.sl summary,
+.sl a {
+  color: #2752d0;
+  cursor: pointer;
+}
+.sl summary {
+  font-weight: 600;
+}
+.sl details[open] summary {
+  margin-bottom: 8px;
+}
+.sl-info {
+  padding: 14px;
+  background: #f1f5fc;
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #415374;
+  overflow-wrap: anywhere;
+}
+.sl-info p,
+.sl-info details {
+  margin: 7px 0 0;
+}
+.sl-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  margin: 14px 0 0;
+  --card-w: 34px;
+}
+.sl-row b {
+  color: #2752d0;
+}
+.sl-bar {
+  height: 9px;
+  border-radius: 6px;
+  background: #e1e8f3;
+  overflow: hidden;
+  margin: 7px 0 4px;
+}
+.sl-bar div {
+  height: 100%;
+  background: #2859ed;
+}
+.sl-report h4 {
+  margin: 0;
+}
+.sl-badge {
+  border-radius: 6px;
+  background: #e4f7ee;
+  color: #087959;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.sl-report small {
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 440px) {
+  .sl-row {
+    --card-w: 25px;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .sl-row small {
+    font-size: 12px;
+  }
+  .sl .secondary,
+  .sl-chips label {
+    font-size: 13px;
+  }
+  .sl-presets,
+  .sl-chips {
+    gap: 6px;
+  }
+  .sl input {
+    padding-inline: 7px;
+  }
+  .sl-info {
+    padding: 10px;
+  }
+  .sl-info .between {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .sl-report h3 {
+    font-size: 16px;
+  }
+}

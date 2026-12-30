@@ -1,0 +1,18 @@
+{
+  "nodes": 3552301,
+  "infosets": 289368,
+  "classes": [
+    1,
+    49,
+    2352
+  ],
+  "merged": false,
+  "expandedInfosets": 289368,
+  "id": "flopQ",
+  "dcfr": {
+    "ip": 60.38174547120452,
+    "nash": 0.011789034215984207,
+    "iteration": 400,
+    "maxError": 4.973799150320701e-14
+  }
+}

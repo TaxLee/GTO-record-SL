@@ -1,0 +1,110 @@
+.ps-bb.card {
+  padding-block: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ps-bb > summary > div {
+  font-size: 17px;
+  flex: 1;
+}
+.ps-bb > summary > b {
+  max-width: 50%;
+  text-align: right;
+  font-size: 18px;
+}
+.ps-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 14px 0;
+}
+.ps-metrics span {
+  background: #f3f6fc;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--im);
+  padding: 11px 14px;
+}
+.ps-metrics b {
+  display: block;
+  color: var(--it);
+  font-size: 18px;
+}
+.ps-recent {
+  display: grid;
+  gap: 7px;
+  padding: 6px 0 14px;
+}
+.ps-recent .between {
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 15px;
+}
+.ps-day {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(56px, 24%);
+  gap: 8px;
+  font-size: 14px;
+  align-items: center;
+}
+.ps-day > div {
+  position: relative;
+  background: #f0f3f9;
+  height: 9px;
+  border-radius: 6px;
+}
+.ps-day > div:before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 50%;
+  width: 1px;
+  background: #b7c4dd;
+}
+.ps-day i {
+  position: absolute;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--green);
+}
+.ps-day b {
+  text-align: right;
+}
+.ps-row {
+  display: grid;
+  grid-template-columns: 1fr 0.6fr 1.15fr 1.15fr;
+  gap: 4px;
+  align-items: center;
+  text-align: right;
+  width: 100%;
+  font-size: 14px;
+}
+.ps-row > :first-child {
+  text-align: left;
+}
+.ps-groups > .ps-row {
+  color: var(--im);
+  padding-right: 24px;
+}
+.ps-groups > details,
+.ps-excluded {
+  border-top: 1px solid var(--edge);
+}
+.ps-excluded {
+  margin-top: 10px;
+}
+.ps-bb button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 9px 11px;
+  background: #f6f8fc;
+  text-align: left;
+  font-size: 14px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+}
+.ps-bb button > :last-child {
+  text-align: right;
+  max-width: 50%;
+}

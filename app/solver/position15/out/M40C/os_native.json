@@ -1,0 +1,25 @@
+{
+  "key": "M40C",
+  "n": [
+    5,
+    5
+  ],
+  "orbits": [
+    5,
+    5
+  ],
+  "pairs": 22,
+  "pairedOrbits": 22,
+  "nodes": 10,
+  "infosets": 50,
+  "mass": 10.9852,
+  "efgNodes": 600,
+  "osInfosets": 50,
+  "directSteps": 800,
+  "maxPolicyDiff": 0.0,
+  "entries": 130,
+  "final": {
+    "ip": 61.579155226676335,
+    "nash": 0.006763267859163591
+  }
+}

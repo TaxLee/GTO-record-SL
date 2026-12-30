@@ -1,0 +1,48 @@
+--- a/src/solver/PCfrSolver.cpp
++++ b/src/solver/PCfrSolver.cpp
+@@ -741,9 +741,9 @@
+ 
+     br.printExploitability(tree->getRoot(), 0, tree->getRoot()->getPot(), initial_board_long);
+ 
+-    // Pocket 1.4. This build repurposes the original discounted_cfr
+-    // trainer slot for alternating CFR+ with linear, realization-weighted averages.
+-    cout << "Pocket 1.4 | CFR+ | pre-update linear own reach" << endl;
++    // Pocket 1.4. Discounted regret matching. Average pre-update
++    // strategies with squared iteration weights and own reach.
++    cout << "Pocket 1.4 | DCFR | pre-update quadratic own reach" << endl;
+     vector<vector<float>> reach_probs = this->getReachProbs();
+     const vector<vector<float>> own_root = {
+         vector<float>(ranges[0].size(), 1.f), vector<float>(ranges[1].size(), 1.f)
+--- a/src/trainable/DiscountedCfrTrainable.cpp
++++ b/src/trainable/DiscountedCfrTrainable.cpp
+@@ -87,18 +87,24 @@
+     // action probabilities only. Opponent/chance are already in regrets.
+     if (own_reach.size() != static_cast<size_t>(card_number) ||
+         regrets.size() != r_plus.size() || iteration_number <= 0)
+-        throw runtime_error("Pocket CFR+ shape or iteration mismatch");
++        throw runtime_error("Pocket DCFR shape or iteration mismatch");
++    // Optional discounted-regret comparison. Same regret recursion as the
++    // Pocket 1.3 float solver. Aggregate the strategy that was actually
++    // played using its own realization weight and the square of the round.
++    const double power = std::pow(double(iteration_number), 1.5);
++    const double discount = power / (power + 1.);
+     for (int h = 0; h < card_number; ++h) {
+         const float denom = r_plus_sum[h];
+-        const double weight = double(iteration_number) * own_reach[h];
++        const double weight = double(iteration_number) * iteration_number * own_reach[h];
+         float total = 0.f;
+         for (int a = 0; a < action_number; ++a) {
+             const int k = a * card_number + h;
+-            const float p = denom > 0.f ? r_plus[k] / denom : 1.f / action_number;
++            const float p = denom > 0.f ? max(0.f, r_plus[k]) / denom : 1.f / action_number;
+             cum_r_plus[k] += weight * p;
+-            // Regret matching+ clips the accumulated regret, not the delta.
+-            r_plus[k] = max(0.f, r_plus[k] + regrets[k]);
+-            total += r_plus[k];
++            r_plus[k] += regrets[k];
++            if (r_plus[k] > 0.f) r_plus[k] *= discount;
++            else r_plus[k] *= 0.5f;
++            total += max(0.f, r_plus[k]);
+         }
+         r_plus_sum[h] = total;
+     }

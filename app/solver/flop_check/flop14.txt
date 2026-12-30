@@ -1,0 +1,29 @@
+set_pot 120
+set_effective_stack 150
+set_board Qh,8s,6s
+set_range_ip AsQs,JsTs
+set_range_oop KdQd,8d8c
+set_bet_sizes ip,flop,bet,33.333333,75
+set_bet_sizes ip,flop,raise,40,80
+set_bet_sizes oop,flop,bet,33.333333,75
+set_bet_sizes oop,flop,raise,40,80
+set_bet_sizes ip,turn,bet,33.333333,75
+set_bet_sizes ip,turn,raise,40,80
+set_bet_sizes oop,turn,bet,33.333333,75
+set_bet_sizes oop,turn,raise,40,80
+set_bet_sizes oop,turn,donk,33.333333,75
+set_bet_sizes ip,river,bet,33.333333,75
+set_bet_sizes ip,river,raise,40,80
+set_bet_sizes oop,river,bet,33.333333,75
+set_bet_sizes oop,river,raise,40,80
+set_bet_sizes oop,river,donk,33.333333,75
+set_allin_threshold 1000
+build_tree
+set_thread_num 2
+set_accuracy -1
+set_max_iteration 401
+set_print_interval 100
+set_use_isomorphism 0
+start_solve
+set_dump_rounds 3
+dump_result result.json

@@ -1,0 +1,9 @@
+start turnK merge False
+turnK {'nodes': 352028, 'infosets': 11676, 'classes': [1, 48], 'merged': False, 'expandedInfosets': 11676} 3.1
+turnK dcfr {'ip': 42.29395608275217, 'nash': 0.002688582253968619} delta 7.105427357601002e-15 17.2
+start riverA merge False
+riverA {'nodes': 24733, 'infosets': 320, 'classes': [1], 'merged': False, 'expandedInfosets': 320} 0.2
+riverA dcfr {'ip': 72.89688733916904, 'nash': 0.0001550477078371415} delta 8.526512829121202e-14 0.9
+start riverJ merge False
+riverJ {'nodes': 29836, 'infosets': 360, 'classes': [1], 'merged': False, 'expandedInfosets': 360} 0.2
+riverJ dcfr {'ip': 49.28583545660839, 'nash': 0.00026145451836789846} delta 1.6753265441593612e-13 1.2

@@ -1,0 +1,4 @@
+start riverA merge False
+riverA {'nodes': 24733, 'infosets': 320, 'classes': [1], 'merged': False, 'expandedInfosets': 320} 0.1
+riverA ts {'ip': 72.89724166247649, 'nash': 0.002287881732952357} delta 5.684341886080802e-14 0.3
+riverA os {'ip': 72.89724166276545, 'nash': 0.002287887002838218} delta 2.149391775674303e-13 0.5

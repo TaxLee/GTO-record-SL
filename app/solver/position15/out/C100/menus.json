@@ -1,0 +1,190 @@
+{
+  "t": {
+    "player": 1,
+    "actions": [
+      "CHECK",
+      "BET 18",
+      "BET 53"
+    ],
+    "paid": [
+      0,
+      0
+    ]
+  },
+  "t0": {
+    "player": 0,
+    "actions": [
+      "CHECK",
+      "BET 18",
+      "BET 53"
+    ],
+    "paid": [
+      0,
+      0
+    ]
+  },
+  "t01": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 82",
+      "FOLD"
+    ],
+    "paid": [
+      18,
+      0
+    ]
+  },
+  "t011": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 204",
+      "FOLD"
+    ],
+    "paid": [
+      18,
+      82
+    ]
+  },
+  "t0111": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 286",
+      "FOLD"
+    ],
+    "paid": [
+      222,
+      82
+    ]
+  },
+  "t01111": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      222,
+      368
+    ]
+  },
+  "t02": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 159",
+      "FOLD"
+    ],
+    "paid": [
+      53,
+      0
+    ]
+  },
+  "t021": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 315",
+      "FOLD"
+    ],
+    "paid": [
+      53,
+      159
+    ]
+  },
+  "t0211": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      368,
+      159
+    ]
+  },
+  "t1": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 82",
+      "FOLD"
+    ],
+    "paid": [
+      0,
+      18
+    ]
+  },
+  "t11": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 204",
+      "FOLD"
+    ],
+    "paid": [
+      82,
+      18
+    ]
+  },
+  "t111": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 286",
+      "FOLD"
+    ],
+    "paid": [
+      82,
+      222
+    ]
+  },
+  "t1111": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      368,
+      222
+    ]
+  },
+  "t2": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 159",
+      "FOLD"
+    ],
+    "paid": [
+      0,
+      53
+    ]
+  },
+  "t21": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 315",
+      "FOLD"
+    ],
+    "paid": [
+      159,
+      53
+    ]
+  },
+  "t211": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      159,
+      368
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "river140",
+    "iterations": 6000,
+    "linear_pct": 0.0011116266250610352,
+    "dcfr_pct": 0.003999471664428711,
+    "open_pct": 0.0011140634810366233,
+    "lower_nash": "linear"
+  },
+  {
+    "id": "river280",
+    "iterations": 6000,
+    "linear_pct": 0.0,
+    "dcfr_pct": 0.0,
+    "open_pct": 1.3886574480790972e-06,
+    "lower_nash": "tie"
+  },
+  {
+    "id": "river420",
+    "iterations": 6000,
+    "linear_pct": 0.009287893772125244,
+    "dcfr_pct": 0.004795193672180176,
+    "open_pct": 0.009287536713583488,
+    "lower_nash": "dcfr"
+  },
+  {
+    "id": "turn2x2",
+    "iterations": 2001,
+    "linear_pct": 0.023138098305561055,
+    "dcfr_pct": 0.012606686982887064,
+    "open_pct": 0.021005164655806634,
+    "lower_nash": "dcfr"
+  },
+  {
+    "id": "flop2x2",
+    "iterations": 401,
+    "linear_pct": 0.06382783238592316,
+    "dcfr_pct": 0.09946240188454987,
+    "open_pct": 0.05898832187113771,
+    "lower_nash": "linear"
+  }
+]

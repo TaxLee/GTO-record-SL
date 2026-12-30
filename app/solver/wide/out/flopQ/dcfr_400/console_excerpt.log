@@ -1,0 +1,14 @@
+EXEC FROM FILE
+<<<START SOLVING>>>
+Using 2 threads
+Iter: 0
+player 0 exploitability 53.304382
+player 1 exploitability 59.93578
+Total exploitability 47.1834 precent
+Pocket 1.4 | DCFR | pre-update quadratic own reach
+-------------------
+Iter: 400
+player 0 exploitability 0.38440692
+player 1 exploitability -0.37261343
+Total exploitability 0.004913956 precent
+time used: 150.28

@@ -1,0 +1,40 @@
+{
+  "source": "os1000.bin",
+  "depth": 100,
+  "profileSHA256": "69e12df1bc2966a50f050b7b277d66b1ba045fd5b039fd597778f308c2b8edf6",
+  "version": "2.0.2",
+  "tree": {
+    "nodes": 287165,
+    "classes": [
+      64,
+      106
+    ],
+    "efgInfosets": 1360,
+    "merged": true,
+    "checks": {
+      "prob": 0.0,
+      "conditionalPay": 1.5871166580119655e-14
+    }
+  },
+  "flopNodes": 16,
+  "infosets": 3736,
+  "matrix": {
+    "ip": 39.697502799018444,
+    "oop": 50.302497200981556,
+    "flopNash": 0.02345534666575233,
+    "flopGains": [
+      0.006227897164011509,
+      0.01722744950174082
+    ]
+  },
+  "native": {
+    "ip": 39.697502799018366,
+    "flopNash": 0.023455346665730126
+  },
+  "checks": {
+    "checkedActions": 10274,
+    "zeroCounterfactualActions": 0,
+    "maxAbsQ": 1.5916157281026244e-12,
+    "maxAbsReach": 2.0816681711721685e-17
+  }
+}

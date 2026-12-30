@@ -1,0 +1,310 @@
+{
+  "t": {
+    "player": 1,
+    "actions": [
+      "CHECK",
+      "BET 7",
+      "BET 17",
+      "BET 28"
+    ],
+    "paid": [
+      0,
+      0
+    ]
+  },
+  "t0": {
+    "player": 0,
+    "actions": [
+      "CHECK",
+      "BET 7",
+      "BET 17",
+      "BET 28"
+    ],
+    "paid": [
+      0,
+      0
+    ]
+  },
+  "t01": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 29",
+      "FOLD"
+    ],
+    "paid": [
+      7,
+      0
+    ]
+  },
+  "t011": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 70",
+      "FOLD"
+    ],
+    "paid": [
+      7,
+      29
+    ]
+  },
+  "t0111": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 154",
+      "FOLD"
+    ],
+    "paid": [
+      77,
+      29
+    ]
+  },
+  "t01111": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      77,
+      183
+    ]
+  },
+  "t02": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 51",
+      "FOLD"
+    ],
+    "paid": [
+      17,
+      0
+    ]
+  },
+  "t021": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 108",
+      "FOLD"
+    ],
+    "paid": [
+      17,
+      51
+    ]
+  },
+  "t0211": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 237",
+      "FOLD"
+    ],
+    "paid": [
+      125,
+      51
+    ]
+  },
+  "t02111": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      125,
+      288
+    ]
+  },
+  "t03": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 75",
+      "FOLD"
+    ],
+    "paid": [
+      28,
+      0
+    ]
+  },
+  "t031": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 150",
+      "FOLD"
+    ],
+    "paid": [
+      28,
+      75
+    ]
+  },
+  "t0311": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 315",
+      "FOLD"
+    ],
+    "paid": [
+      178,
+      75
+    ]
+  },
+  "t03111": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      178,
+      390
+    ]
+  },
+  "t1": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 29",
+      "FOLD"
+    ],
+    "paid": [
+      0,
+      7
+    ]
+  },
+  "t11": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 70",
+      "FOLD"
+    ],
+    "paid": [
+      29,
+      7
+    ]
+  },
+  "t111": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 154",
+      "FOLD"
+    ],
+    "paid": [
+      29,
+      77
+    ]
+  },
+  "t1111": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      183,
+      77
+    ]
+  },
+  "t2": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 51",
+      "FOLD"
+    ],
+    "paid": [
+      0,
+      17
+    ]
+  },
+  "t21": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 108",
+      "FOLD"
+    ],
+    "paid": [
+      51,
+      17
+    ]
+  },
+  "t211": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 237",
+      "FOLD"
+    ],
+    "paid": [
+      51,
+      125
+    ]
+  },
+  "t2111": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      288,
+      125
+    ]
+  },
+  "t3": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 75",
+      "FOLD"
+    ],
+    "paid": [
+      0,
+      28
+    ]
+  },
+  "t31": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "RAISE 150",
+      "FOLD"
+    ],
+    "paid": [
+      75,
+      28
+    ]
+  },
+  "t311": {
+    "player": 0,
+    "actions": [
+      "CALL",
+      "RAISE 315",
+      "FOLD"
+    ],
+    "paid": [
+      75,
+      178
+    ]
+  },
+  "t3111": {
+    "player": 1,
+    "actions": [
+      "CALL",
+      "FOLD"
+    ],
+    "paid": [
+      390,
+      178
+    ]
+  }
+}

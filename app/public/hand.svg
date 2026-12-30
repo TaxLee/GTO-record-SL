@@ -1,0 +1,37 @@
+<svg viewBox="0 0 290 225" width="290" height="225" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <linearGradient id="face" x2=".72" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#f5f9ff"/><stop offset="1" stop-color="#afc6ff"/></linearGradient>
+ <linearGradient id="chip" x2="1" y2="1"><stop stop-color="#7bbafa"/><stop offset=".4" stop-color="#3070ed"/><stop offset="1" stop-color="#153cba"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#1234a3"/><stop offset=".4" stop-color="#569cff"/><stop offset=".8" stop-color="#1944ba"/><stop offset="1" stop-color="#0e2992"/></linearGradient>
+ <filter id="shade" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="1" dy="7" stdDeviation="6" flood-color="#062689" flood-opacity=".52"/></filter>
+ <path id="heart" d="M0 -16 C-24 -46 -56 -10 -23 15 L0 36 L23 15 C56 -10 24 -46 0 -16"/>
+ <path id="spade" d="M0 -35 C-10 -23 -35 -10 -35 6 C-35 29 -10 31 -4 18 Q-5 28 -12 35 H12 Q5 28 4 18 C10 31 35 29 35 6 C35 -10 10 -23 0 -35"/>
+ <g id="card"><rect y="3" width="109" height="151" rx="10" fill="#94adfb"/><rect width="109" height="151" rx="10" fill="url(#face)" stroke="#fff" stroke-width="1.4"/></g>
+ <path id="a" fill-rule="evenodd" d="M9 29l7-19h4l7 19h-4l-1.5-4.2h-7L13 29zm6.5-7.4h5L18 14z"/>
+ <g id="disk">
+ <path d="M-46 0a46 23 0 0 0 92 0v10a46 23 0 0 1 -92 0Z" fill="url(#rim)" stroke="#123cae" stroke-width="1"/>
+ <path d="M-42 9l7 6v10l-7-5zm27 12l13 2v10l-13-2zm35-1l11-4v10l-11 4zM42 9l3-5v10l-3 5z" fill="#c9dcff"/>
+ <g transform="scale(1 .5)">
+ <circle r="46" fill="url(#chip)" stroke="#adcaff" stroke-width="1.5"/>
+ <circle r="39.7" stroke="#fff" fill="none" stroke-width="12" stroke-dasharray="11.5 19.68" transform="rotate(6)"/>
+ <circle r="31" fill="#2557d3" stroke="#92beff" stroke-width="1.6"/>
+ <circle r="26" fill="url(#chip)" stroke="#1248b6" stroke-width="1.7"/>
+ <use xlink:href="#spade" transform="scale(.5)" fill="#daeaff"/>
+ </g></g>
+</defs>
+<g filter="url(#shade)">
+ <g transform="translate(42 39) rotate(-16 55 75)" fill="#102352">
+ <use xlink:href="#card"/><use xlink:href="#a"/><use xlink:href="#spade" transform="translate(18 41) scale(.22)"/><use xlink:href="#spade" transform="translate(54 76) scale(.84)"/>
+ </g>
+</g>
+<g filter="url(#shade)">
+ <g transform="translate(120 33) rotate(13 55 75)" fill="#f14459">
+ <use xlink:href="#card"/><use xlink:href="#a"/><use xlink:href="#heart" transform="translate(18 41) scale(.22)"/><use xlink:href="#heart" transform="translate(54 76) scale(.84)"/>
+ <use xlink:href="#a" transform="translate(109 151) rotate(180)"/><use xlink:href="#heart" transform="translate(91 110) rotate(180) scale(.22)"/>
+ </g>
+</g>
+<g filter="url(#shade)" transform="translate(78 177) rotate(-4) scale(.92)">
+ <use xlink:href="#disk" y="4"/><use xlink:href="#disk" x="-1" y="-8"/><use xlink:href="#disk" y="-20"/><use xlink:href="#disk" x="2" y="-32"/>
+</g>
+<g filter="url(#shade)" transform="translate(131 185) rotate(9) scale(.87)"><use xlink:href="#disk"/></g>
+</svg>

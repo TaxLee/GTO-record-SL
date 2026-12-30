@@ -1,0 +1,24 @@
+--- a/src/solver/PCfrSolver.cpp
++++ b/src/solver/PCfrSolver.cpp
+@@ -742,8 +742,8 @@
+     br.printExploitability(tree->getRoot(), 0, tree->getRoot()->getPot(), initial_board_long);
+ 
+     // Pocket 1.4. This build repurposes the original discounted_cfr
+-    // trainer slot for alternating CFR+ with linear, realization-weighted averages.
+-    cout << "Pocket 1.4 | CFR+ | pre-update linear own reach" << endl;
++    // trainer slot for alternating CFR+ with quadratic, realization-weighted averages.
++    cout << "Pocket 1.4 | CFR+ | pre-update quadratic own reach" << endl;
+     vector<vector<float>> reach_probs = this->getReachProbs();
+     const vector<vector<float>> own_root = {
+         vector<float>(ranges[0].size(), 1.f), vector<float>(ranges[1].size(), 1.f)
+--- a/src/trainable/DiscountedCfrTrainable.cpp
++++ b/src/trainable/DiscountedCfrTrainable.cpp
+@@ -90,7 +90,7 @@
+         throw runtime_error("Pocket CFR+ shape or iteration mismatch");
+     for (int h = 0; h < card_number; ++h) {
+         const float denom = r_plus_sum[h];
+-        const double weight = double(iteration_number) * own_reach[h];
++        const double weight = double(iteration_number) * iteration_number * own_reach[h];
+         float total = 0.f;
+         for (int a = 0; a < action_number; ++a) {
+             const int k = a * card_number + h;

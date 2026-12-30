@@ -1,0 +1,40 @@
+{
+  "source": "ts600.bin",
+  "depth": 100,
+  "profileSHA256": "dcf1b08d4fef197c13c9bb9ccf9867e0c1f11190f2bea03ad0ab594da3fa550d",
+  "version": "2.0.2",
+  "tree": {
+    "nodes": 287165,
+    "classes": [
+      64,
+      106
+    ],
+    "efgInfosets": 1360,
+    "merged": true,
+    "checks": {
+      "prob": 0.0,
+      "conditionalPay": 1.0429976275507498e-14
+    }
+  },
+  "flopNodes": 16,
+  "infosets": 3736,
+  "matrix": {
+    "ip": 39.69915155907117,
+    "oop": 50.30084844092883,
+    "flopNash": 0.023386596827000616,
+    "flopGains": [
+      0.0021591607008861757,
+      0.02122743612611444
+    ]
+  },
+  "native": {
+    "ip": 39.69915155907123,
+    "flopNash": 0.023386596827129402
+  },
+  "checks": {
+    "checkedActions": 10274,
+    "zeroCounterfactualActions": 0,
+    "maxAbsQ": 9.663381206337363e-13,
+    "maxAbsReach": 2.0816681711721685e-17
+  }
+}

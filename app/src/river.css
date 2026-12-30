@@ -1,0 +1,78 @@
+.in-scope .river-lab h3 {
+  margin-bottom: 10px;
+}
+.in-scope .river-lab input[type='range'] {
+  display: block;
+  margin: 0;
+  padding: 0;
+  height: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  border: none;
+  accent-color: var(--ic);
+}
+.river-control span,
+.river-math strong:not(.pos, .neg),
+.river-line strong {
+  color: var(--ic);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.river-math {
+  margin-top: 14px;
+  border-radius: 13px;
+  padding: 12px 14px;
+  background: #f1f5ff;
+  line-height: 1.65;
+  font-size: 0.94rem;
+}
+.river-math .between {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+.river-math strong {
+  font-size: 1.25rem;
+}
+.river-line {
+  border-top: 1px solid var(--il);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.river-split {
+  margin-top: 7px;
+}
+.river-split .between {
+  color: #536580;
+  font-size: 0.9rem;
+}
+.river-split b {
+  color: var(--it);
+}
+.river-bar {
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 7px;
+  background: #f0ad47;
+  overflow: hidden;
+}
+.river-bar div {
+  height: 100%;
+  border-right: 2px solid white;
+  background: var(--ic);
+}
+.in-scope .river-lab .river-sizes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+@media (max-width: 380px) {
+  .in-scope .river-lab .card {
+    padding: 14px;
+  }
+}
+@media (max-width: 345px) {
+  .in-scope .river-lab .river-sizes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "linear": {
+    "1": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 9.934107481068821e-09
+    },
+    "2": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 7.430712377631821e-07
+    },
+    "5": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 1.547923967698539e-06
+    },
+    "13": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 2.6250846445474707e-06
+    }
+  },
+  "quadratic": {
+    "1": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 9.934107481068821e-09
+    },
+    "2": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 8.55861565507432e-07
+    },
+    "5": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 1.8733733389009188e-06
+    },
+    "13": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 3.1898002379460166e-06
+    }
+  },
+  "dcfr": {
+    "1": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 9.934107481068821e-09
+    },
+    "2": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 8.55861565507432e-07
+    },
+    "5": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 2.358467564911315e-06
+    },
+    "13": {
+      "paths": 14,
+      "probabilities": 95,
+      "maxAbs": 1.5113135595212768e-06
+    }
+  }
+}

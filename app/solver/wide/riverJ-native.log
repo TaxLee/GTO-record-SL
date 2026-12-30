@@ -1,0 +1,4 @@
+start riverJ merge False
+riverJ {'nodes': 29836, 'infosets': 360, 'classes': [1], 'merged': False, 'expandedInfosets': 360} 0.2
+riverJ ts {'ip': 49.28647399802686, 'nash': 0.002645168585489799} delta 6.23945339839338e-14 0.6
+riverJ os {'ip': 49.28647399964752, 'nash': 0.0026451623098427968} delta 2.919886554764162e-14 0.9

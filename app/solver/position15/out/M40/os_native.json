@@ -1,0 +1,17 @@
+{
+  "nodes": 1163777,
+  "infosets": 109246,
+  "classes": [
+    1,
+    35,
+    800
+  ],
+  "merged": true,
+  "expandedInfosets": 329520,
+  "maxPolicyDiff": 0.0,
+  "directSteps": 5,
+  "final": {
+    "ip": 60.959523679994085,
+    "nash": 0.026209253679892797
+  }
+}

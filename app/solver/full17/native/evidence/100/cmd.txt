@@ -1,0 +1,27 @@
+set_pot 90
+set_effective_stack 356
+set_board Qs,8s,6s
+set_range_ip AsAh:0.17,AsAc:0.17,AsAd:0.17,AhAc:0.17,AhAd:0.17,AcAd:0.17,AsKs:0.48,AhKh:0.48,AcKc:0.48,AdKd:0.48,AhQh:0.85,AcQc:0.85,AdQd:0.85,AsJs:0.92,AhJh:0.92,AcJc:0.92,AdJd:0.92,AsTs:0.9,AhTh:0.9,AcTc:0.9,AdTd:0.9,As9s:0.19,Ah9h:0.19,Ac9c:0.19,Ad9d:0.19,Ah8h:0.19,Ac8c:0.19,Ad8d:0.19,As7s:0.19,Ah7h:0.19,Ac7c:0.19,Ad7d:0.19,As5s:0.02,Ah5h:0.02,Ac5c:0.02,Ad5d:0.02,As4s:0.15,Ah4h:0.15,Ac4c:0.15,Ad4d:0.15,As3s:0.15,Ah3h:0.15,Ac3c:0.15,Ad3d:0.15,As2s:0.15,Ah2h:0.15,Ac2c:0.15,Ad2d:0.15,AsKh:0.48,AsKc:0.48,AsKd:0.48,AhKs:0.48,AhKc:0.48,AhKd:0.48,AcKs:0.48,AcKh:0.48,AcKd:0.48,AdKs:0.48,AdKh:0.48,AdKc:0.48,KsKh:0.17,KsKc:0.17,KsKd:0.17,KhKc:0.17,KhKd:0.17,KcKd:0.17,KhQh:0.92,KcQc:0.92,KdQd:0.92,KsJs:0.9,KhJh:0.9,KcJc:0.9,KdJd:0.9,KsTs:0.9,KhTh:0.9,KcTc:0.9,KdTd:0.9,Ks9s:0.19,Kh9h:0.19,Kc9c:0.19,Kd9d:0.19,AsQh:0.92,AsQc:0.92,AsQd:0.92,AhQc:0.92,AhQd:0.92,AcQh:0.92,AcQd:0.92,AdQh:0.92,AdQc:0.92,KsQh:0.96,KsQc:0.96,KsQd:0.96,KhQc:0.96,KhQd:0.96,KcQh:0.96,KcQd:0.96,KdQh:0.96,KdQc:0.96,QhQc:0.48,QhQd:0.48,QcQd:0.48,QhJh:0.96,QcJc:0.96,QdJd:0.96,QhTh:0.96,QcTc:0.96,QdTd:0.96,Qh9h:0.25,Qc9c:0.25,Qd9d:0.25,AsJh:0.96,AsJc:0.96,AsJd:0.96,AhJs:0.96,AhJc:0.96,AhJd:0.96,AcJs:0.96,AcJh:0.96,AcJd:0.96,AdJs:0.96,AdJh:0.96,AdJc:0.96,JsJh:0.85,JsJc:0.85,JsJd:0.85,JhJc:0.85,JhJd:0.85,JcJd:0.85,JsTs:0.96,JhTh:0.96,JcTc:0.96,JdTd:0.96,Js9s:0.25,Jh9h:0.25,Jc9c:0.25,Jd9d:0.25,TsTh:0.92,TsTc:0.92,TsTd:0.92,ThTc:0.92,ThTd:0.92,TcTd:0.92,Ts9s:0.25,Th9h:0.25,Tc9c:0.25,Td9d:0.25,9s9h:0.96,9s9c:0.96,9s9d:0.96,9h9c:0.96,9h9d:0.96,9c9d:0.96,9h8h:0.25,9c8c:0.25,9d8d:0.25,8h8c:0.96,8h8d:0.96,8c8d:0.96,7s7h:0.96,7s7c:0.96,7s7d:0.96,7h7c:0.96,7h7d:0.96,7c7d:0.96,6h6c:0.25,6h6d:0.25,6c6d:0.25,5s5h:0.25,5s5c:0.25,5s5d:0.25,5h5c:0.25,5h5d:0.25,5c5d:0.25
+set_range_oop AsAh:0.96,AsAc:0.96,AsAd:0.96,AhAc:0.96,AhAd:0.96,AcAd:0.96,AsKs:0.85,AhKh:0.85,AcKc:0.85,AdKd:0.85,AhQh:0.55,AcQc:0.55,AdQd:0.55,AsJs:0.28,AhJh:0.28,AcJc:0.28,AdJd:0.28,AsTs:0.12,AhTh:0.12,AcTc:0.12,AdTd:0.12,As9s:0.08,Ah9h:0.08,Ac9c:0.08,Ad9d:0.08,Ah8h:0.08,Ac8c:0.08,Ad8d:0.08,As7s:0.08,Ah7h:0.08,Ac7c:0.08,Ad7d:0.08,Ah6h:0.08,Ac6c:0.08,Ad6d:0.08,As5s:0.36,Ah5h:0.36,Ac5c:0.36,Ad5d:0.36,As4s:0.18,Ah4h:0.18,Ac4c:0.18,Ad4d:0.18,As3s:0.18,Ah3h:0.18,Ac3c:0.18,Ad3d:0.18,As2s:0.18,Ah2h:0.18,Ac2c:0.18,Ad2d:0.18,AsKh:0.85,AsKc:0.85,AsKd:0.85,AhKs:0.85,AhKc:0.85,AhKd:0.85,AcKs:0.85,AcKh:0.85,AcKd:0.85,AdKs:0.85,AdKh:0.85,AdKc:0.85,KsKh:0.96,KsKc:0.96,KsKd:0.96,KhKc:0.96,KhKd:0.96,KcKd:0.96,KhQh:0.28,KcQc:0.28,KdQd:0.28,KsJs:0.12,KhJh:0.12,KcJc:0.12,KdJd:0.12,KsTs:0.08,KhTh:0.08,KcTc:0.08,KdTd:0.08,Ks9s:0.08,Kh9h:0.08,Kc9c:0.08,Kd9d:0.08,Kh8h:0.08,Kc8c:0.08,Kd8d:0.08,Ks7s:0.08,Kh7h:0.08,Kc7c:0.08,Kd7d:0.08,Kh6h:0.08,Kc6c:0.08,Kd6d:0.08,Ks5s:0.08,Kh5h:0.08,Kc5c:0.08,Kd5d:0.08,Ks4s:0.08,Kh4h:0.08,Kc4c:0.08,Kd4d:0.08,Ks3s:0.08,Kh3h:0.08,Kc3c:0.08,Kd3d:0.08,Ks2s:0.08,Kh2h:0.08,Kc2c:0.08,Kd2d:0.08,AsQh:0.28,AsQc:0.28,AsQd:0.28,AhQc:0.28,AhQd:0.28,AcQh:0.28,AcQd:0.28,AdQh:0.28,AdQc:0.28,KsQh:0.12,KsQc:0.12,KsQd:0.12,KhQc:0.12,KhQd:0.12,KcQh:0.12,KcQd:0.12,KdQh:0.12,KdQc:0.12,QhQc:0.85,QhQd:0.85,QcQd:0.85,QhJh:0.12,QcJc:0.12,QdJd:0.12,QhTh:0.1,QcTc:0.1,QdTd:0.1,Qh9h:0.08,Qc9c:0.08,Qd9d:0.08,Qh8h:0.08,Qc8c:0.08,Qd8d:0.08,Qh7h:0.08,Qc7c:0.08,Qd7d:0.08,Qh6h:0.08,Qc6c:0.08,Qd6d:0.08,Qh5h:0.08,Qc5c:0.08,Qd5d:0.08,Qh4h:0.08,Qc4c:0.08,Qd4d:0.08,Qh3h:0.08,Qc3c:0.08,Qd3d:0.08,AsJh:0.12,AsJc:0.12,AsJd:0.12,AhJs:0.12,AhJc:0.12,AhJd:0.12,AcJs:0.12,AcJh:0.12,AcJd:0.12,AdJs:0.12,AdJh:0.12,AdJc:0.12,KsJh:0.02,KsJc:0.02,KsJd:0.02,KhJs:0.02,KhJc:0.02,KhJd:0.02,KcJs:0.02,KcJh:0.02,KcJd:0.02,KdJs:0.02,KdJh:0.02,KdJc:0.02,QhJs:0.02,QhJc:0.02,QhJd:0.02,QcJs:0.02,QcJh:0.02,QcJd:0.02,QdJs:0.02,QdJh:0.02,QdJc:0.02,JsJh:0.55,JsJc:0.55,JsJd:0.55,JhJc:0.55,JhJd:0.55,JcJd:0.55,JsTs:0.1,JhTh:0.1,JcTc:0.1,JdTd:0.1,Js9s:0.1,Jh9h:0.1,Jc9c:0.1,Jd9d:0.1,Jh8h:0.02,Jc8c:0.02,Jd8d:0.02,AsTh:0.02,AsTc:0.02,AsTd:0.02,AhTs:0.02,AhTc:0.02,AhTd:0.02,AcTs:0.02,AcTh:0.02,AcTd:0.02,AdTs:0.02,AdTh:0.02,AdTc:0.02,TsTh:0.28,TsTc:0.28,TsTd:0.28,ThTc:0.28,ThTd:0.28,TcTd:0.28,Ts9s:0.1,Th9h:0.1,Tc9c:0.1,Td9d:0.1,Th8h:0.1,Tc8c:0.1,Td8d:0.1,9s9h:0.12,9s9c:0.12,9s9d:0.12,9h9c:0.12,9h9d:0.12,9c9d:0.12,9h8h:0.1,9c8c:0.1,9d8d:0.1,9s7s:0.1,9h7h:0.1,9c7c:0.1,9d7d:0.1,8h8c:0.12,8h8d:0.12,8c8d:0.12,8h7h:0.1,8c7c:0.1,8d7d:0.1,8h6h:0.1,8c6c:0.1,8d6d:0.1,7s7h:0.02,7s7c:0.02,7s7d:0.02,7h7c:0.02,7h7d:0.02,7c7d:0.02,7h6h:0.1,7c6c:0.1,7d6d:0.1,7s5s:0.1,7h5h:0.1,7c5c:0.1,7d5d:0.1,6h6c:0.02,6h6d:0.02,6c6d:0.02,6h5h:0.1,6c5c:0.1,6d5d:0.1,6h4h:0.1,6c4c:0.1,6d4d:0.1,5s5h:0.02,5s5c:0.02,5s5d:0.02,5h5c:0.02,5h5d:0.02,5c5d:0.02,5s4s:0.1,5h4h:0.1,5c4c:0.1,5d4d:0.1,4s4h:0.02,4s4c:0.02,4s4d:0.02,4h4c:0.02,4h4d:0.02,4c4d:0.02
+set_bet_sizes ip,flop,bet,33.333333,66.666667
+set_bet_sizes ip,flop,raise,60
+set_bet_sizes oop,flop,bet,33.333333,66.666667
+set_bet_sizes oop,flop,raise,60
+set_bet_sizes ip,turn,bet,66.666667
+set_bet_sizes ip,turn,raise,100
+set_bet_sizes oop,turn,bet,66.666667
+set_bet_sizes oop,turn,raise,100
+set_bet_sizes oop,turn,donk,66.666667
+set_bet_sizes ip,river,bet,100
+set_bet_sizes ip,river,raise,100
+set_bet_sizes oop,river,bet,100
+set_bet_sizes oop,river,raise,100
+set_bet_sizes oop,river,donk,100
+set_allin_threshold 1000
+build_tree
+set_thread_num 1
+set_accuracy -1
+set_max_iteration 4
+set_print_interval 3
+set_use_isomorphism 0
+start_solve

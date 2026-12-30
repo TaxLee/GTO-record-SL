@@ -1,0 +1,16 @@
+{
+  "nodes": 29836,
+  "infosets": 360,
+  "classes": [
+    1
+  ],
+  "merged": false,
+  "expandedInfosets": 360,
+  "id": "riverJ",
+  "dcfr": {
+    "ip": 49.28583545660839,
+    "nash": 0.00026145451836789846,
+    "iteration": 3200,
+    "maxError": 1.6753265441593612e-13
+  }
+}

@@ -1,0 +1,140 @@
+.stakes,
+.st-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  min-width: 0;
+}
+.stakes {
+  gap: 14px;
+  font-size: 15px;
+}
+.stakes * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.st-block + .st-block {
+  border-top: 1px solid var(--edge);
+  padding-top: 9px;
+}
+.st-head {
+  min-height: 32px;
+  font-weight: 600;
+}
+.stakes .st-head button,
+.tl .stakes .st-head button {
+  color: var(--blue);
+  font-size: 0.875rem;
+  min-height: 44px;
+  margin: -6px 0;
+  padding: 0;
+}
+.st-picks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.st-picks button,
+.tl .stakes .st-picks button {
+  padding: 0 1px;
+  border: 1px solid #dce3ef;
+  border-radius: 10px;
+  color: #374962;
+  background: #fff;
+  min-height: 44px;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  font-weight: 550;
+}
+.st-picks button[aria-pressed='true'],
+.tl .stakes .st-picks button[aria-pressed='true'] {
+  background: #edf3ff;
+  border-color: #5082fc;
+  color: #1549db;
+  font-weight: 650;
+}
+.st-summary,
+.st-bb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: #32548c;
+  line-height: 1.5;
+}
+.st-summary svg {
+  color: #3470e8;
+}
+.st-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 0.875rem;
+  align-items: end;
+  color: #52647c;
+}
+.st-fields input {
+  margin-top: 5px;
+  color: #152139;
+}
+.st-fields strong {
+  line-height: 46px;
+  text-align: center;
+  color: #788ba7;
+}
+.st-error {
+  font-size: 0.88rem;
+}
+.q-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.q-tools .more {
+  gap: 4px;
+}
+.q-tools .more:first-child {
+  color: #2455d5;
+}
+.quick .q-rules {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  margin-bottom: 18px;
+}
+.q-rules > .st-picks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.q-rules > .st-head {
+  margin: 10px 0 5px;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.quick .q-summary {
+  font-size: 0.875rem;
+  color: #3f5b8f;
+  margin: -4px 0 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 400px) {
+  .st-picks {
+    gap: 4px;
+  }
+  .st-picks button,
+  .tl .stakes .st-picks button {
+    font-size: 0.86rem;
+  }
+  .st-fields {
+    gap: 5px;
+  }
+}
+
+.quick .amount button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 5px;
+  font-size: 0.9rem;
+}
+.quick .q-rules > .st-head {
+  font-size: 0.9375rem;
+}

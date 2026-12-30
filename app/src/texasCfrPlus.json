@@ -1,0 +1,104 @@
+[
+  {
+    "format": "pocket.result.v1",
+    "request": {
+      "format": "pocket.solve.v1",
+      "game": "NLHE-HU-river-check-bet-fold-call-v1",
+      "board": [
+        "Qh",
+        "8s",
+        "6s",
+        "2c",
+        "7h"
+      ],
+      "pot": 280,
+      "bet": 140,
+      "effectiveStack": 860,
+      "ip": [
+        "AsQs",
+        "JsTs"
+      ],
+      "oop": [
+        "KdQd"
+      ]
+    },
+    "engine": "TexasSolver 1.4 / CFR+",
+    "iterations": 6000,
+    "ipBet": [
+      1.0,
+      0.33337676525115967
+    ],
+    "oopCall": [
+      0.6666661500930786
+    ],
+    "nashConv": 0.0031125545501708984
+  },
+  {
+    "format": "pocket.result.v1",
+    "request": {
+      "format": "pocket.solve.v1",
+      "game": "NLHE-HU-river-check-bet-fold-call-v1",
+      "board": [
+        "Qh",
+        "8s",
+        "6s",
+        "2c",
+        "7h"
+      ],
+      "pot": 280,
+      "bet": 280,
+      "effectiveStack": 860,
+      "ip": [
+        "AsQs",
+        "JsTs"
+      ],
+      "oop": [
+        "KdQd"
+      ]
+    },
+    "engine": "TexasSolver 1.4 / CFR+",
+    "iterations": 6000,
+    "ipBet": [
+      1.0,
+      0.5
+    ],
+    "oopCall": [
+      0.5
+    ],
+    "nashConv": 0.0
+  },
+  {
+    "format": "pocket.result.v1",
+    "request": {
+      "format": "pocket.solve.v1",
+      "game": "NLHE-HU-river-check-bet-fold-call-v1",
+      "board": [
+        "Qh",
+        "8s",
+        "6s",
+        "2c",
+        "7h"
+      ],
+      "pot": 280,
+      "bet": 420,
+      "effectiveStack": 860,
+      "ip": [
+        "AsQs",
+        "JsTs"
+      ],
+      "oop": [
+        "KdQd"
+      ]
+    },
+    "engine": "TexasSolver 1.4 / CFR+",
+    "iterations": 6000,
+    "ipBet": [
+      1.0,
+      0.6000487804412842
+    ],
+    "oopCall": [
+      0.39988741278648376
+    ],
+    "nashConv": 0.026006102561950684
+  }
+]
