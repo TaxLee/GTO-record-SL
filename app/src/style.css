@@ -495,13 +495,85 @@ main.wide {
 .log > .between {
   min-height: 44px;
 }
-.ledgerRows > button {
+.historyTools,
+.historyRow,
+.historyCheck {
+  display: flex;
+  align-items: center;
+}
+.historyTools {
+  position: sticky;
+  top: var(--header-size);
+  z-index: 3;
+  background: var(--surface);
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-block: 5px;
+  border-bottom: 1px solid var(--edge);
+}
+.historyTools .muted {
+  margin-right: auto;
+}
+.historyCheck {
+  min-height: 44px;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.historyCheck input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.historyRow .historyCheck {
+  align-self: stretch;
+  flex: 0 0 44px;
+  padding-left: 10px;
+  margin-left: -10px;
+}
+.historyRow:has(:checked) {
+  position: relative;
+  isolation: isolate;
+}
+.historyRow:has(:checked)::before {
+  content: '';
+  position: absolute;
+  inset: 3px -10px;
+  z-index: -1;
+  border-radius: 12px;
+  background: var(--layer);
+}
+.historyRow button {
+  min-width: 0;
+}
+.historyRow input,
+.historyRow button {
+  scroll-margin-top: 60px;
+}
+.historyDelete {
+  background: var(--bad-bg);
+  color: var(--red);
+  border-radius: 11px;
+  padding-inline: 13px;
+  font-size: 15px;
+}
+.historyDelete:disabled {
+  opacity: 1;
+  color: var(--muted);
+  background: var(--layer);
+}
+.ledgerRows button {
   width: 100%;
   display: flex;
   gap: 12px;
   padding: 16px 0;
   text-align: left;
 }
+.historyRow + .historyRow,
 .ledgerRows > button + button,
 .actions > * + * {
   border-top: 1px solid var(--edge);
@@ -760,11 +832,62 @@ main.wide {
     min-height: 48px;
     font-size: 16px;
   }
-  .ledgerRows > button {
+  .ledgerRows button {
     gap: 7px;
   }
   .ledgerRows strong {
     font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .historyRow .rIcon {
+    display: none;
+  }
+  .historyRow button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%) 16px;
+    row-gap: 4px;
+  }
+  .historyRow .rName {
+    display: contents;
+  }
+  .historyRow .rName small {
+    grid-area: 2 / 1 / 3 / 3;
+    margin-top: 0;
+  }
+  .historyRow strong {
+    max-width: none;
+  }
+  .historyRow button > svg {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+  .historyTools {
+    column-gap: 8px;
+  }
+  .historyDelete {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .historyTools {
+    column-gap: 6px;
+  }
+  .historyTools .historyCheck {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .historyTools .link + .historyDelete {
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  .historyTools .link + .historyDelete svg {
+    display: none;
+  }
+  .historyTools .muted {
+    font-size: 13px;
+  }
+  .historyTools .historyDelete {
+    margin-left: auto;
   }
 }
 @media (max-width: 400px) {

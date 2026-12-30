@@ -844,6 +844,122 @@ async function previewLedger(app, data, version = 3) {
   await app.tick()
 }
 
+async function openHistory(t, db) {
+  const a = await openApp(t, db)
+  const rule = { id: 'fri', name: '朋友局', rate: 100, cap: 12000, sb: 5, bb: 10 }
+  const hand = { id: 'hand', board: '', note: '跟注', rows: [] }
+  const sessions = ['练习', '周末甲', '周末乙'].map((title, i) => ({
+    id: 's' + i, date: '2024-01-0' + (i + 1), created: i + 1, title, note: '', quick: 1000,
+    rule: i ? rule : { ...rule, id: 'solo', name: '常规局' },
+    hands: i === 2 ? [hand] : [],
+  }))
+  const studies = [{ ...hand, id: 'study', study: { cap: 0, sb: 5, bb: 10 } }]
+  await a.click('数据与设置')
+  await previewLedger(a, { sessions, templates: [rule], studies })
+  await a.click('确认导入')
+  await a.click('关闭')
+  await a.click('历史')
+  return a
+}
+
+test('历史批量 · 单选、查看详情、取消删除和确认删除', async (t) => {
+  const a = await openHistory(t)
+  const original = await a.data()
+  assert.ok(a.btn('删除').disabled)
+  await a.click(a.one('.historyRow input'))
+  assert.ok(a.one('.historyTools input').indeterminate)
+  assert.match(a.text(), /已选 1\/3 场/)
+  await a.click(a.one('.historyRow button'))
+  assert.ok(a.btn('删除记录'))
+  await a.click('返回')
+  assert.ok(a.one('.historyRow input').checked)
+  const confirm = a.w.confirm
+  a.w.confirm = () => false
+  await a.click('删除')
+  assert.deepEqual(await a.data(), original)
+  assert.ok(a.one('.historyRow input').checked)
+  a.w.confirm = confirm
+  await a.click('删除')
+  assert.match(a.dialogs.at(-1), /1 场牌局及其手牌记录/)
+  assert.deepEqual(await a.data(), { ...original, sessions: original.sessions.filter(s => s.id !== 's2') })
+  assert.ok(a.btn('删除').disabled)
+  await a.click('撤销')
+  assert.deepEqual(await a.data(), original)
+})
+
+test('历史批量 · 搜索、日期和模板变化清空选择，全选只删除筛选结果并持久化', async (t) => {
+  const db = new IDBFactory()
+  const a = await openHistory(t, db)
+  const original = await a.data()
+  const selectAll = () => a.click(a.one('.historyTools input'))
+  await selectAll()
+  await a.input('.log input[type=search]', '周末')
+  assert.ok(a.btn('删除').disabled)
+  assert.equal(a.all('.historyRow').length, 2)
+  await selectAll()
+  await a.click('筛选')
+  await a.input('.log input[type=date]', '2024-01-02')
+  assert.ok(a.btn('删除').disabled)
+  assert.equal(a.all('.historyRow').length, 1)
+  await selectAll()
+  await a.click('清空筛选')
+  assert.ok(a.btn('删除').disabled)
+  await selectAll()
+  await a.input('.log select', '朋友局')
+  assert.ok(a.btn('删除').disabled)
+  await selectAll()
+  assert.match(a.text(), /已选 2\/2 场/)
+  await a.click('删除')
+  assert.match(a.dialogs.at(-1), /2 场牌局及其手牌记录/)
+  assert.match(a.text(), /没有符合条件的牌局/)
+  assert.equal(a.one('.log select').value, '朋友局')
+  const reload = await openApp(t, db)
+  assert.deepEqual(await reload.data(), { ...original, sessions: original.sessions.filter(s => s.id === 's0') })
+  await a.click('清空筛选')
+  assert.equal(a.all('.historyRow').length, 1)
+  await a.click('撤销')
+  assert.deepEqual(await a.data(), original)
+  assert.ok(a.btn('删除').disabled)
+})
+
+test('历史批量 · 全选切换、删除全部和整批撤销，保留模板和独立复盘', async (t) => {
+  const a = await openHistory(t)
+  const original = await a.data()
+  const selectAll = () => a.click(a.one('.historyTools label'))
+  await selectAll()
+  assert.ok(a.all('.historyRow input').every(el => el.checked))
+  await selectAll()
+  assert.ok(a.btn('删除').disabled)
+  await a.click(a.one('.historyRow input', 1))
+  await selectAll()
+  assert.ok(a.one('.historyTools input').checked)
+  assert.equal(a.one('.historyTools input').indeterminate, false)
+  await a.click('删除')
+  assert.deepEqual(await a.data(), { ...original, sessions: [] })
+  assert.equal(a.all('.historyTools').length, 0)
+  assert.match(a.text(), /还没有牌局记录/)
+  assert.match(a.one('.toast').textContent, /已删除 3 场记录/)
+  await a.click('撤销')
+  assert.deepEqual(await a.data(), original)
+  assert.equal(a.all('.historyRow input:checked').length, 0)
+})
+
+test('历史批量 · 另一窗口已写入时拒绝整批删除，保留所有已保存记录', async (t) => {
+  const db = new IDBFactory()
+  const a = await openHistory(t, db)
+  await a.click(a.one('.historyTools input'))
+  const b = await openApp(t, db)
+  await b.input('[aria-label="输赢金额"]', '50')
+  await b.click('保存记录')
+  const newer = await b.data()
+  assert.equal(newer.sessions.length, 4)
+  a.btn('删除').click()
+  for (let i = 0; i < 50 && !a.all('.fail').length; i++) await delay(20)
+  assert.ok(a.one('.fail'))
+  assert.deepEqual(await a.data(), newer)
+  assert.equal(a.all('.historyRow input:checked').length, 3)
+})
+
 test('账本安全 · 两窗同读，保存未提交时不得撤销，冲突后保留草稿和恢复副本', async (t) => {
   const db = new IDBFactory()
   const a = await openApp(t, db)

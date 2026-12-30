@@ -46,12 +46,24 @@ function listTag(s: Session) {
     .filter(Boolean)
     .join(' · ')
 }
-function Rows({ rows, p, hide = false }: { rows: Session[]; p: Props; hide?: boolean }) {
+type RowSelection = { ids: ReadonlySet<string>; toggle: (id: string) => void }
+
+function Rows({
+  rows,
+  p,
+  hide = false,
+  selection,
+}: {
+  rows: Session[]
+  p: Props
+  hide?: boolean
+  selection?: RowSelection
+}) {
   return (
     <div className="ledgerRows">
-      {rows.map((s) => {
+      {rows.map((s, index) => {
         const n = result(s)
-        return (
+        const detail = (
           <button key={s.id} onClick={() => p.open(s)}>
             <span className={'rIcon ' + (s.players ? 'tableIcon' : '')}>
               {s.players ? <Users size={20} /> : <NotebookPen size={19} />}
@@ -65,6 +77,20 @@ function Rows({ rows, p, hide = false }: { rows: Session[]; p: Props; hide?: boo
             </strong>
             <ChevronRight size={16} />
           </button>
+        )
+        if (!selection) return detail
+        return (
+          <div className="historyRow" key={s.id}>
+            <label className="historyCheck">
+              <input
+                type="checkbox"
+                aria-label={`选择第 ${index + 1} 场，${s.date}，${label(s)}`}
+                checked={selection.ids.has(s.id)}
+                onChange={() => selection.toggle(s.id)}
+              />
+            </label>
+            {detail}
+          </div>
         )
       })}
     </div>
@@ -279,6 +305,54 @@ export function Home(p: Props & { goHistory: () => void }) {
     </div>
   )
 }
+
+function HistoryList({ rows, p, clear }: { rows: Session[]; p: Props; clear?: () => void }) {
+  const [ids, setIds] = useState<Set<string>>(() => new Set())
+  const all = rows.length > 0 && ids.size === rows.length
+  function toggle(id: string) {
+    setIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+  return (
+    <>
+      <div className={rows.length ? 'historyTools' : 'between'}>
+        {rows.length > 0 && (
+          <label className="historyCheck" title={clear ? '全选当前筛选结果' : '全选历史记录'}>
+            <input
+              type="checkbox"
+              checked={all}
+              ref={(box) => {
+                if (box) box.indeterminate = ids.size > 0 && !all
+              }}
+              onChange={() => setIds(all ? new Set() : new Set(rows.map((s) => s.id)))}
+            />
+            全选
+          </label>
+        )}
+        <span className="muted" aria-live="polite">
+          {ids.size ? `已选 ${ids.size}/${rows.length} 场` : `共 ${rows.length} 场`}
+        </span>
+        {clear && (
+          <button className="link" onClick={clear}>
+            清空筛选
+          </button>
+        )}
+        {rows.length > 0 && (
+          <button className="historyDelete" disabled={!ids.size} onClick={() => p.remove(ids)}>
+            <Trash2 size={16} />
+            删除
+          </button>
+        )}
+      </div>
+      <Rows rows={rows} p={p} selection={{ ids, toggle }} />
+    </>
+  )
+}
+
 export function History(p: Props) {
   const [q, search] = useState(''),
     [rule, select] = useState(''),
@@ -286,6 +360,12 @@ export function History(p: Props) {
     [show, expand] = useState(false)
   const rows = sorted(p.data),
     rules = [...new Set(rows.map((s) => s.rule.name))]
+  if (rule && !rules.includes(rule)) rules.push(rule)
+  function clearFilters() {
+    date('')
+    select('')
+    search('')
+  }
   const filtered = rows.filter(
     (s) =>
       (!day || day === s.date) &&
@@ -334,22 +414,13 @@ export function History(p: Props) {
           </label>
         </div>
       )}
-      <div className="between">
-        <span className="muted">共 {filtered.length} 场</span>
-        {(q || day || rule) && (
-          <button
-            className="link"
-            onClick={() => {
-              date('')
-              select('')
-              search('')
-            }}
-          >
-            清空筛选
-          </button>
-        )}
-      </div>
-      <Rows rows={filtered} p={p} />
+      {/* Drop the selection when filters or the committed ledger change, including import and undo. */}
+      <HistoryList
+        key={JSON.stringify([q, day, rule, p.ledgerVersion])}
+        rows={filtered}
+        p={p}
+        clear={q || day || rule ? clearFilters : undefined}
+      />
       {!filtered.length && <Empty>{rows.length ? '没有符合条件的牌局' : '还没有牌局记录'}</Empty>}
     </section>
   )

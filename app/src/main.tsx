@@ -222,12 +222,20 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
     undo,
     notify,
     back,
-    async remove(id) {
+    async remove(target) {
+      const single = typeof target === 'string'
+      const ids = single ? new Set([target]) : target
+      if (!ids.size || current.current.data !== data) return
+      const sessions = data.sessions.filter((s) => !ids.has(s.id))
+      if (data.sessions.length - sessions.length !== ids.size) return
       const next = [{ kind: 1 }]
-      if (!canLeave(next, '删除这一场及其手牌记录？')) return
-      const d = current.current.data
-      if (!(await commit({ ...d, sessions: d.sessions.filter((s) => s.id !== id) }, '记录已删除'))) return
-      clearOwnDrafts(id)
+      const question = single
+        ? '删除这一场及其手牌记录？'
+        : '确定删除选中的 ' + ids.size + ' 场牌局及其手牌记录？'
+      if (!canLeave(next, question)) return
+      const message = single ? '记录已删除' : '已删除 ' + ids.size + ' 场记录'
+      if (!(await commit({ ...data, sessions }, message))) return
+      ids.forEach(clearOwnDrafts)
       route(next)
       scrollPageTop()
     },

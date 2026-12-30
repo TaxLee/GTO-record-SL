@@ -50,7 +50,7 @@ export type Props = {
   data: Data
   ledgerVersion: number
   save: (s: Session, message?: string) => Promise<boolean>
-  remove: (id: string) => void
+  remove: (target: string | ReadonlySet<string>) => void
   setTemplates: (t: Rule[], message?: string) => Promise<boolean>
   open: (s: Session) => void
   edit: (s: Session) => void
