@@ -2,17 +2,18 @@ name: Pocket Pages
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, dev/v1.8-a-b1]
     paths:
       - 'app/**'
-      - 'scripts/audit-v17.py'
-      - 'scripts/check-pages.mjs'
+      - 'scripts/**'
+      - 'docs/evidence/b1/**'
+      - 'Makefile'
       - '.github/workflows/pages.yml'
 
 permissions:
   contents: read
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -33,20 +34,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci && npm ci --prefix handoff/qa
-      - run: node handoff/check.mjs web
       - run: python -m pip install -r solver/position15/requirements.txt
-      - run: node handoff/check.mjs solver
-      - run: python -IB ../scripts/audit-v17.py
-      - name: Build and check project site
-        env:
-          REPO: ${{ github.event.repository.name }}
-        run: |
-          node tools/pages.mjs "$REPO"
-          node ../scripts/check-pages.mjs "$REPO"
+      - name: Test app, review evidence, build and check project site
+        working-directory: .
+        run: make check
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main'
         with:
           path: app/dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: verify
     permissions:
       contents: read

@@ -21,6 +21,24 @@ const seeds = Array.from({ length: 120 }, (_, i) => Math.imul(i, 2654435761) >>>
 const amount = (s: string) => parseFloat(s.replaceAll(',', ''))
 const pct = (n: number) => Number((100 * n).toFixed(1)) + '%'
 
+test('专项训练损坏轮次不清空有效累计、待重练题和题目种子', () => {
+  const started = beginTraining(clearTraining(), 'mixed', fixed)
+  const q = drill(started.round!.items[0])
+  const state = chooseAnswer(started, (q.correct + 1) % q.options.length)
+  const { counts, missed, round } = state
+  assert.equal(missed.length, 1)
+  for (const bad of [null, 1, {}, { ...round, index: 6 }, { ...round, choices: [-1] }]) {
+    const restored = readTraining(JSON.stringify({ counts, missed, round: bad }))
+    assert.deepEqual(restored, { counts, missed })
+    assert.deepEqual(beginTraining(restored, 'retry').round!.items, missed)
+  }
+  const restored = readTraining(JSON.stringify({ ...state, missed: [null, ...missed, {}] }))
+  assert.deepEqual(restored, state)
+  const badCounts = [...counts]
+  badCounts[(missed[0].topic + 1) % counts.length] = { hits: 2, seen: 0 }
+  assert.deepEqual(readTraining(JSON.stringify({ ...state, counts: badCounts })), state)
+})
+
 test('ten drills deal legal cards with deterministic answers and distinct choices', () => {
   for (const [topic, n] of [2, 3, 2, 3].entries()) {
     for (let variant = 0; variant < n; variant++) {

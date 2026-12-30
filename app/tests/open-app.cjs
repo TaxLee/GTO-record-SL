@@ -1,0 +1,91 @@
+// Node 24. Runs the production React bundle in an isolated DOM. No HTTP server,
+// real browser profile, service worker or user data is accessed by this test.
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const { setTimeout: delay } = require('node:timers/promises')
+const { JSDOM, VirtualConsole } = require('jsdom')
+const { IDBFactory } = require('fake-indexeddb')
+const dist = path.resolve(__dirname, process.env.POCKET_TEST_DIST || '../dist')
+const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+const bundle = fs.readFileSync(path.join(dist, html.match(/src="[^"]*\/(assets\/[^"]+\.js)"/)[1]), 'utf8')
+
+async function openApp(t, factory = new IDBFactory(), draft = {}, setup = () => {}) {
+  const errors = [],
+    dialogs = []
+  const vc = new VirtualConsole()
+  vc.on('jsdomError', (error) => errors.push(error.cause || error))
+  vc.on('error', (...msg) => errors.push(msg.join(' ')))
+  const { window: w } = new JSDOM(html, {
+    url: 'https://pocket.test/',
+    runScripts: 'outside-only',
+    pretendToBeVisual: true,
+    virtualConsole: vc,
+  })
+  Object.assign(w, {
+    indexedDB: factory,
+    scrollTo() {},
+    structuredClone,
+    confirm(msg) {
+      dialogs.push(msg)
+      return true
+    },
+  })
+  for (const [k, v] of Object.entries(draft)) w.localStorage.setItem(k, v)
+  const all = (css) => [...w.document.querySelectorAll(css)].filter((el) => !el.closest('[hidden]'))
+  const one = (css, i = 0) => {
+    const el = all(css)[i]
+    assert.ok(el, 'Missing ' + css + ' on ' + all('main')[0]?.textContent)
+    return el
+  }
+  const text = () => one('main').textContent
+  const btn = (label) => {
+    const el = all('button').find((b) =>
+      label instanceof RegExp
+        ? label.test(b.textContent)
+        : b.textContent.trim() === label || b.getAttribute('aria-label') === label,
+    )
+    assert.ok(el, 'Missing ' + label + ' on ' + text())
+    return el
+  }
+  async function tick() {
+    await delay(30)
+    if (errors.length) throw errors[0]
+    assert.equal(all('.fail').length, 0, 'IndexedDB transaction failed')
+  }
+  async function click(label) {
+    const el = typeof label === 'object' && label.nodeType ? label : btn(label)
+    assert.ok(!el.disabled, 'Disabled control ' + el.textContent)
+    el.click()
+    await tick()
+  }
+  async function input(css, value, index) {
+    const el = one(css, index)
+    const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set
+    setter.call(el, String(value))
+    el.dispatchEvent(new w.Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }))
+    await tick()
+  }
+  async function data() {
+    const request = (r) =>
+      new Promise((resolve, reject) => {
+        r.onsuccess = () => resolve(r.result)
+        r.onerror = () => reject(r.error)
+      })
+    const db = await request(factory.open('pocket-log', 1))
+    const snapshot = await request(db.transaction('ledger').objectStore('ledger').get('main'))
+    db.close()
+    return snapshot?.data || { sessions: [], templates: [] }
+  }
+  t.after(() => {
+    w.close()
+    assert.deepEqual(errors, [])
+  })
+  setup(w)
+  w.eval(bundle)
+  for (let i = 0; i < 100 && !all('.quick').length; i++) await tick()
+  one('.quick')
+  return { one, all, input, text, btn, click, data, dialogs, w, tick }
+}
+
+module.exports = { openApp, dist }

@@ -1,5 +1,6 @@
 import { parseScenario, positionRanges, comboWeight } from './preflop15.ts'
 import { deck } from './cards'
+import { matchesEvidence, matchesRelease, two } from './evInputs'
 export type Snapshot = { p: number[]; q: number[]; reach: number }
 export type RootInfo = { ip: number; nash: number }
 export type Line16 = {
@@ -44,6 +45,7 @@ export type Spot = {
 }
 export type Match = {
   id: string
+  source?: string
   mode?: 'closed' | 'extended' | 'sample' | 'full' | 'conditional' | 'depth' | 'resolve'
   depth?: number
   osSteps?: number[]
@@ -122,7 +124,7 @@ export const streets = ['翻牌', '转牌', '河牌']
 export const street = (s: Spot) => streets[s.board.length - 3]
 export const seatLabel = (s: Spot['seat'], g?: Match) =>
   s === 'IP' ? g?.seats?.[0] || 'BTN' : g?.seats?.[1] || 'BB'
-export const two = (h: string) => [h.slice(0, 2), h.slice(2)]
+export { two }
 export function pool(matches: Match[]): Exercise[] {
   return matches.flatMap((game) => game.spots.map((spot) => ({ id: game.id + '-' + spot.id, game, spot })))
 }
@@ -195,9 +197,15 @@ export function situation({ game: g, spot: s }: Exercise) {
   }
 }
 const card = (h: string) =>
-  two(h).every((c) => deck.includes(c)) && h.length === 4 && new Set(two(h)).size === 2
+  typeof h === 'string' && two(h).every((c) => deck.includes(c)) && h.length === 4 && new Set(two(h)).size === 2
 export function validMatch(g: Match) {
   if (
+    !g ||
+    ![g.board, g.ip, g.oop, g.steps, g.bets, g.raises].every(Array.isArray) ||
+    ![g.counts, g.seats, g.osSteps, g.wip, g.woop, g.originHistory].every(
+      (xs) => xs === undefined || Array.isArray(xs),
+    ) ||
+    !matchesRelease(g) ||
     !Number.isInteger(g.pot) ||
     g.pot < 1 ||
     !Number.isInteger(g.stack) ||
@@ -261,8 +269,8 @@ export function validMatch(g: Match) {
   if (g.mode === 'conditional' || g.mode === 'resolve') {
     if (
       !g.alternate ||
-      g.before?.length !== 2 ||
-      !g.before.every((v) => Number.isFinite(v.ip) && v.nash >= 0 && Number.isFinite(v.nash)) ||
+      !complete(g.before, 2) ||
+      !g.before.every((v) => v && Number.isFinite(v.ip) && v.nash >= 0 && Number.isFinite(v.nash)) ||
       (g.mode === 'conditional' &&
         (g.board.join('') !== 'Qs8s6s9s7h' ||
           g.originHistory?.join() !== 'b30,c,x,x' ||
@@ -341,10 +349,16 @@ export function validMatch(g: Match) {
   }
   return true
 }
+// JS array iteration skips holes. An absent checkpoint or action is not evidence.
+function complete<T>(xs: (T | undefined)[] | undefined, length: number): xs is T[] {
+  return Array.isArray(xs) && xs.length === length && !xs.includes(undefined)
+}
 export function validSpot(ex: Exercise) {
   const { game: g, spot: s } = ex
   const n = g.steps.length
   if (
+    ex.id !== g.id + '-' + s.id ||
+    !matchesRelease(g, s) ||
     n < 3 ||
     (g.mode === 'depth' &&
       (g.osSteps?.length !== n ||
@@ -352,7 +366,7 @@ export function validSpot(ex: Exercise) {
     !g.steps.every((v, i) => Number.isInteger(v) && v > 0 && (!i || v > g.steps[i - 1])) ||
     ![g.ts, g.os].every(
       (xs) =>
-        xs?.length === n &&
+        complete(xs, n) &&
         xs.every(
           (x) =>
             x &&
@@ -403,17 +417,17 @@ export function validSpot(ex: Exercise) {
   if (g.id === 'anchor' && (!b || s.actions[b.index] !== 'c')) return false
   return [s.ts, s.os].every(
     (rows) =>
-      rows?.length === n &&
+      complete(rows, n) &&
       rows.every(
         (x) =>
           x &&
           Number.isFinite(x.reach) &&
           x.reach >= 0 &&
           x.reach <= 1 &&
-          x.p?.length === s.actions.length &&
+          complete(x.p, s.actions.length) &&
           x.p.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) &&
           Math.abs(x.p.reduce((a, b) => a + b, 0) - 1) < 2e-5 &&
-          x.q?.length === s.actions.length &&
+          complete(x.q, s.actions.length) &&
           x.q.every(
             (v, j) =>
               Number.isFinite(v) &&
@@ -486,8 +500,9 @@ function primary(ex: Exercise) {
   else level = 'pass'
   return { level: level as Level, gap, reach, tv, q, crossTV, crossQ, spread }
 }
-export function audit(ex: Exercise) {
+function inspect(ex: Exercise) {
   const result = primary(ex)
+  if (result.level === 'invalid') return result
   const { game: g, spot: s } = ex
   const invalid = { ...result, level: 'invalid' as Level }
   if (g.mode === 'full' && result.level === 'pass') {
@@ -510,9 +525,9 @@ export function audit(ex: Exercise) {
         !s.standard ||
         g.osWeight?.through !== 400 ||
         g.osWeight?.multiplier !== 0.05 ||
-        g.standardRoots?.length !== 3 ||
+        !complete(g.standardRoots, 3) ||
         g.depth !== 200 ||
-        !g.standardRoots.every((z) => Number.isFinite(z.ip) && Number.isFinite(z.nash) && z.nash >= 0)
+        !g.standardRoots.every((z) => z && Number.isFinite(z.ip) && Number.isFinite(z.nash) && z.nash >= 0)
       )
         return invalid
       // The standard average can only veto an admission from two independently qualified solutions.
@@ -527,16 +542,19 @@ export function audit(ex: Exercise) {
   if (g.mode !== 'conditional' && g.mode !== 'resolve') return result
   if (
     !g.alternate ||
-    !s.alt ||
-    s.original?.length !== 2 ||
-    (g.mode === 'resolve' &&
-      (!s.original.every((x) => x.reach < cut.reach - tol) || s.board.length !== g.board.length)) ||
+    !s.alt?.ts ||
+    !s.alt.os ||
+    !complete(s.original, 2) ||
+    (g.mode === 'resolve' && s.board.length !== g.board.length) ||
     !s.original.every(
       (v) =>
+        v &&
+        Number.isFinite(v.reach) &&
         v.reach > 0 &&
         v.reach <= 1 &&
-        v.q?.length === s.actions.length &&
-        v.p?.length === s.actions.length &&
+        (g.mode !== 'resolve' || v.reach < cut.reach - tol) &&
+        complete(v.q, s.actions.length) &&
+        complete(v.p, s.actions.length) &&
         v.q.every(Number.isFinite) &&
         v.p.every((p) => Number.isFinite(p) && p >= 0 && p <= 1) &&
         Math.abs(v.p.reduce((a, b) => a + b, 0) - 1) < 2e-5,
@@ -546,7 +564,8 @@ export function audit(ex: Exercise) {
   const other = primary({
     ...ex,
     game: { ...g, ts: g.alternate.ts, os: g.alternate.os },
-    spot: { ...s, ...s.alt },
+    // A missing alternate engine must never fall back to the primary engine.
+    spot: { ...s, ts: s.alt.ts, os: s.alt.os },
   })
   if (other.level === 'invalid') return invalid
   if (result.level !== 'pass') return result
@@ -564,6 +583,15 @@ export function audit(ex: Exercise) {
     )
       return sensitive
   }
+  return result
+}
+export function audit(ex: Exercise) {
+  const result = inspect(ex)
+  // First preserve diagnostic vetoes (low reach, disagreement, etc.). Only the
+  // original, unmodified evidence can authorize points after the numeric checks.
+  if (result.level !== 'pass') return result
+  if ((ex.game.mode && ex.spot.status !== 'pass') || !matchesEvidence(ex.game, ex.spot))
+    return { ...result, level: 'invalid' as Level }
   return result
 }
 export function loss(x: Snapshot, j: number) {

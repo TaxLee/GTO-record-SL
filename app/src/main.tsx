@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import './style.css'
 import { Quick } from './Quick'
+import { clearOwnDrafts, confirmDiscard, DraftPage } from './ledgerDraft'
 import { Home, History, Detail, Settings } from './Pages'
 import { Table, Setup, Hands } from './Table'
 import { Learn, Stats } from './Insights'
@@ -74,6 +75,7 @@ type Page = {
   id?: string
   rule?: Rule
 }
+const pageKey = (pg: Page, i: number) => [i, pg.kind, pg.id, pg.reload].join('-')
 function entryPath(): Page[] {
   const to: Record<string, number> = {
     '#review': 9,
@@ -101,6 +103,30 @@ function entryPath(): Page[] {
       ]
     : [{ kind: k }]
 }
+// Imports and undo retain the identity of unchanged records. Reopen editors
+// whose source changed and let useDraft reconcile any unsaved local input.
+function reloadEditors(path: Page[], before: Data, next: Data, undo: boolean) {
+  const pages: Page[] = []
+  for (const pg of path) {
+    const session = pg.id ? next.sessions.find(s => s.id === pg.id) : undefined
+    if (pg.id && !session) break
+    if (pg.handId && !(session?.hands ?? next.studies)?.some(h => h.id === pg.handId)) {
+      if (undo) break
+      continue
+    }
+    if (pg.kind === 6 && session?.players) continue
+    const changed = session
+      ? session !== before.sessions.find(s => s.id === pg.id)
+      : (pg.kind === 8 || (pg.kind === 10 && !pg.sample)) &&
+        before.studies?.some((h, i) => h !== next.studies?.[i])
+    pages.push(changed || (undo && pg.kind === 10)
+      ? { ...pg, rule: session?.rule, reload: (pg.reload ?? 0) + 1 }
+      : pg)
+    if (undo && pg.kind === 10) break
+  }
+  return pages
+}
+
 function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
   const [data, set] = useState(initial.data),
     current = useRef(initial),
@@ -108,7 +134,9 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
   const [path, route] = useState<Page[]>(() => entryPath())
   const [toast, say] = useState<{ msg: string; action: boolean } | null>(null),
     timer = useRef(0)
-  const [failure, fail] = useState(false)
+  const [failure, fail] = useState<Data>()
+  const [saving, setSaving] = useState(false)
+  const locked = useRef(false)
   const base = path[0].kind,
     page = path.at(-1)!
 
@@ -117,60 +145,65 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
     say({ msg, action })
     timer.current = window.setTimeout(() => say(null), action ? 5000 : 3500)
   }
-  function commit(next: Data, msg: string, remember = true) {
+  async function commit(next: Data, msg: string, remember = true) {
+    if (locked.current || current.current.data !== data) return false
     try {
       validate(next)
-    } catch (e) {
+    } catch {
       notify('保存失败，请检查输入和金额范围')
-      throw e
+      return false
+    }
+    locked.current = true
+    setSaving(true)
+    say(null)
+    const snapshot = { version: current.current.version + 1, data: next }
+    try {
+      await persist(snapshot)
+    } catch {
+      // Keep the last committed data and every draft intact. Offer the proposed
+      // change as an export and keep this window locked until it is reloaded.
+      fail(next)
+      setSaving(false)
+      return false
     }
     if (remember) past.current = [...past.current.slice(-19), current.current.data]
-    const snapshot = { version: current.current.version + 1, data: next }
+    else past.current.pop()
     current.current = snapshot
     set(next)
-    persist(snapshot).catch(() => {
-      say(null)
-      fail(true)
-    })
+    locked.current = false
+    setSaving(false)
     if (msg) notify(msg, remember)
+    return true
   }
-  function unsavedActions() {
-    return !window.dispatchEvent(new Event('pocket:discard-check', { cancelable: true }))
+  function canLeave(next: Page[], question?: string) {
+    if (locked.current) return false
+    const leaving = new Set(path.map(pageKey))
+    next.map(pageKey).forEach(key => leaving.delete(key))
+    return confirmDiscard(leaving, question)
+  }
+  function navigate(next: Page[]) {
+    if (!canLeave(next)) return false
+    route(next)
+    window.scrollTo(0, 0)
+    return true
   }
   function tab(kind: number) {
-    if (unsavedActions()) return
-    route([{ kind }])
-    window.scrollTo(0, 0)
+    navigate([{ kind }])
   }
   function push(next: Page) {
     route((old) => [...old, next])
     window.scrollTo(0, 0)
   }
   function back() {
-    if (page.kind === 10 && unsavedActions()) return
-    route((old) => (old.length > 1 ? old.slice(0, -1) : [{ kind: 0 }]))
-    window.scrollTo(0, 0)
+    navigate(path.length > 1 ? path.slice(0, -1) : [{ kind: 0 }])
   }
-  function undo() {
-    if (unsavedActions()) return
-    const prev = past.current.pop()
+  async function undo() {
+    const prev = past.current.at(-1)
     if (!prev) return notify('暂无可撤销的操作')
-    commit(prev, '已撤销', false)
-    route((old) => {
-      const missing = old.findIndex((pg) => {
-        const session = prev.sessions.find((s) => s.id === pg.id)
-        return (
-          (pg.id && !session) ||
-          (pg.handId && !(session?.hands ?? prev.studies)?.some((h) => h.id === pg.handId))
-        )
-      })
-      const replay = old.findIndex((p) => p.kind === 10)
-      if (replay > 0 && missing < 0)
-        return old
-          .slice(0, replay + 1)
-          .map((p) => (p.kind === 10 ? { ...p, reload: (p.reload ?? 0) + 1 } : p))
-      return missing < 0 ? old : old.slice(0, missing)
-    })
+    const pages = reloadEditors(path, data, prev, true)
+    if (!canLeave(pages)) return
+    if (!(await commit(prev, '已撤销', false))) return
+    route(pages)
   }
   function save(s: Session, msg?: string) {
     const d = current.current.data,
@@ -179,27 +212,33 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
     const templates = !exists
       ? d.templates.map((t) => (t.id === s.rule.id ? { ...t, used: Date.now() } : t))
       : d.templates
-    commit({ ...d, sessions, templates }, msg ?? '已保存')
+    return commit({ ...d, sessions, templates }, msg ?? '已保存')
+  }
+  async function importLedger(next: Data) {
+    const pages = reloadEditors(path, data, next, false)
+    if (!canLeave(pages)) return false
+    if (!(await commit(next, '备份已合并'))) return false
+    route(pages)
+    return true
   }
   const p: Props = {
     data,
+    ledgerVersion: current.current.version,
     save,
     undo,
     notify,
     back,
-    remove(id) {
-      if (!confirm('删除这一场及其手牌记录？')) return
+    async remove(id) {
+      const next = [{ kind: 1 }]
+      if (!canLeave(next, '删除这一场及其手牌记录？')) return
       const d = current.current.data
-      commit({ ...d, sessions: d.sessions.filter((s) => s.id !== id) }, '记录已删除')
-      for (const type of ['quick', 'setup', 'table', 'hand']) {
-        try {
-          localStorage.removeItem('pocket:v1:' + type + ':' + id)
-        } catch {}
-      }
-      tab(1)
+      if (!(await commit({ ...d, sessions: d.sessions.filter((s) => s.id !== id) }, '记录已删除'))) return
+      clearOwnDrafts(id)
+      route(next)
+      window.scrollTo(0, 0)
     },
-    setTemplates(t) {
-      commit({ ...current.current.data, templates: t }, '模板已更新')
+    setTemplates(t, msg) {
+      return commit({ ...current.current.data, templates: t }, msg ?? '模板已更新')
     },
     open(s) {
       route((old) => {
@@ -221,13 +260,10 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
   }
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && path.length > 1) back()
+      if (!locked.current && e.key === 'Escape' && path.length > 1) back()
     }
-    function deepLink() {
-      if (!unsavedActions()) {
-        route(entryPath())
-        window.scrollTo(0, 0)
-      }
+    function deepLink(event: HashChangeEvent) {
+      if (!navigate(entryPath()) && event.oldURL) history.replaceState(history.state, '', event.oldURL)
     }
     window.addEventListener('hashchange', deepLink)
     window.addEventListener('keydown', onKey)
@@ -266,7 +302,7 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
       case 3:
         return <Learn {...p} go={go} train={() => push({ kind: 12 })} />
       case 4:
-        return <Settings {...p} commit={commit} />
+        return <Settings {...p} commit={importLedger} />
       case 5:
         return s && (s.players ? <Table {...p} session={s} /> : <Detail {...p} session={s} />)
       case 6:
@@ -331,7 +367,7 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
   }
   return (
     <>
-      <header className="mast">
+      <header className="mast" inert={saving || !!failure}>
         <div className="mastIn">
           <button className="brand" onClick={() => tab(0)}>
             <img src="./spade.svg" width="34" height="34" alt="" />
@@ -364,8 +400,9 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
       {path.map((pg, i) => (
         <main
           className={pg.kind === 0 ? 'wide' : ''}
-          key={[i, pg.kind, pg.id, pg.reload].join('-')}
+          key={pageKey(pg, i)}
           hidden={i !== path.length - 1}
+          inert={saving || !!failure}
         >
           {pg.kind !== 0 && (
             <div className="pageTitle">
@@ -377,10 +414,11 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
               <h1>{pg.kind === 8 && !pg.id ? '独立复盘' : titles[pg.kind]}</h1>
             </div>
           )}
-          {content(pg)}
+          <DraftPage.Provider value={pageKey(pg, i)}>{content(pg)}</DraftPage.Provider>
         </main>
       ))}
-      {toast && (
+      {saving && <div className="toast" role="status">正在保存…</div>}
+      {!saving && !failure && toast && (
         <div className="toast" role="status">
           <span>{toast.msg}</span>
           {toast.action && (
@@ -401,7 +439,7 @@ function App({ initial }: { initial: Awaited<ReturnType<typeof loadDB>> }) {
             另一窗口可能修改了账本，或设备存储空间已满。请先导出当前内容，重新打开后核对并导入。
             <button
               className="primary"
-              onClick={() => download('Pocket-recovery.json', backupJSON(data), 'application/json')}
+              onClick={() => download('Pocket-recovery.json', backupJSON(failure), 'application/json')}
             >
               导出当前内容
             </button>

@@ -1,5 +1,5 @@
 import { validateTimeline } from './replay'
-import { blindsOf, convert, decimal, validStakes } from './stakes'
+import { blindsOf, convert, decimal, exceedsBlindCap, validStakes } from './stakes'
 import { balance, checkHand, invested, result, validChips } from './logic'
 import { presets, type Hand, type Data, type Rule, type Session } from './model'
 
@@ -122,13 +122,18 @@ export function validate(data: Data) {
           bb: h.study.bb,
           cap: h.study.cap,
         }
-        return (!rules.cap || rules.bb <= rules.cap) && rule(rules) && validHand(h, rules)
+        return !exceedsBlindCap(rules) && rule(rules) && validHand(h, rules)
       }))
   )
     throw Error('请核对记录、模板和数值范围')
   if (!Number.isSafeInteger(data.sessions.reduce((a, s) => a + Math.abs(result(s) ?? 0), 0)))
     throw Error('金额合计过大')
   return data
+}
+// Preserve historical snapshots exactly. New rule entries are checked by resolveStakes.
+export function cappedBlindWarnings(data: Data) {
+  return data.sessions.filter(s => exceedsBlindCap(s.rule)).length +
+    data.templates.filter(exceedsBlindCap).length
 }
 export function backupJSON(data: Data) {
   return JSON.stringify({ format: 'pocket-log', version: 3, data })
@@ -170,8 +175,12 @@ export function mergeData(local: Data, source: Data, replace: boolean) {
     const m = new Map(a.map((s) => [s.id, s]))
     for (const row of b) {
       if (!m.has(row.id)) added++
-      else if (canonical(m.get(row.id)) !== canonical(row)) conflicts++
-      if (replace || !m.has(row.id)) m.set(row.id, row)
+      else {
+        if (canonical(m.get(row.id)) === canonical(row)) continue
+        conflicts++
+        if (!replace) continue
+      }
+      m.set(row.id, row)
     }
     return [...m.values()]
   }
@@ -226,22 +235,44 @@ export function download(name: string, text: string, type: string) {
 }
 
 type Snapshot = { version: number; data: Data }
-let db: IDBDatabase
+
+// An aborted write invalidates every snapshot derived from it. Only a fresh read
+// may start a new chain, even if a different window advances the stored version.
+export function ledgerWriter(version: number, write: (s: Snapshot) => Promise<void>) {
+  let tail = Promise.resolve()
+  return (next: Snapshot) => {
+    tail = tail.then(async () => {
+      if (next.version !== version + 1) throw Error('账本版本已改变，请重新打开。')
+      await write(next)
+      version = next.version
+    })
+    return tail
+  }
+}
+let writer: ReturnType<typeof ledgerWriter>
 export function loadDB() {
   return new Promise<Snapshot>((resolve, reject) => {
     const req = indexedDB.open('pocket-log', 1)
     req.onupgradeneeded = () => req.result.createObjectStore('ledger')
     req.onerror = () => reject(req.error)
     req.onsuccess = () => {
-      db = req.result
+      const db = req.result
+      db.onversionchange = () => db.close()
       const get = db.transaction('ledger').objectStore('ledger').get('main')
-      get.onsuccess = () => resolve(get.result ?? { version: 0, data: { sessions: [], templates: [] } })
+      get.onsuccess = () => {
+        const initial = get.result ?? { version: 0, data: { sessions: [], templates: [] } }
+        writer = ledgerWriter(initial.version, next => writeSnapshot(db, next))
+        resolve(initial)
+      }
       get.onerror = () => reject(get.error)
     }
   })
 }
 // Compare versions inside the same transaction, so another open tab can't silently overwrite the ledger.
 export function persist(next: Snapshot) {
+  return writer(next)
+}
+function writeSnapshot(db: IDBDatabase, next: Snapshot) {
   return new Promise<void>((resolve, reject) => {
     const tx = db.transaction('ledger', 'readwrite'),
       store = tx.objectStore('ledger')
@@ -249,8 +280,13 @@ export function persist(next: Snapshot) {
     tx.onabort = () => reject(new Error('保存失败，可能另一窗口已修改账本，或存储空间不足。'))
     const prev = store.get('main')
     prev.onsuccess = () => {
-      if ((prev.result?.version ?? 0) !== next.version - 1) tx.abort()
-      else store.put(next, 'main')
+      if ((prev.result?.version ?? 0) !== next.version - 1) return tx.abort()
+      try {
+        store.put(next, 'main')
+      } catch {
+        // Synchronous write errors must also prevent the transaction from committing.
+        tx.abort()
+      }
     }
   })
 }

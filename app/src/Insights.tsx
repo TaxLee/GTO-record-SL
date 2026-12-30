@@ -19,6 +19,7 @@ import {
 import { money, presets, today, type Props, type Session } from './model'
 import { stats, result } from './logic'
 import { matrix, seats, lessons } from './lessons'
+import { createStudyProgress, useStudyProgress } from './studyProgress'
 import { blindKey, rateLabel, rateKey, autoRule } from './stakes'
 import { RiverLab } from './RiverLab'
 import './insights.css'
@@ -543,9 +544,9 @@ export function Stats({ data, open }: Props) {
 const topics = ['基础入门', '翻前决策', '翻后读牌', '河牌均衡']
 const courseKey = 'pocket:study:answers:v1'
 type Answers = Record<string, number>
-function loadAnswers(): Answers {
+function loadAnswers(raw: string | null): Answers {
   try {
-    const json = JSON.parse(localStorage.getItem(courseKey) || '{}')
+    const json = JSON.parse(raw || '{}')
     const previous: Answers = {}
     for (const l of lessons) {
       const answer = json[l.quiz]
@@ -556,8 +557,22 @@ function loadAnswers(): Answers {
     return {}
   }
 }
-function Course({ switchTo }: { switchTo: (tab: number) => void }) {
-  const [answers, setAnswers] = useState(loadAnswers)
+const courseProgress = createStudyProgress(courseKey, loadAnswers)
+type CourseProps = { switchTo: (tab: number) => void }
+function Course(props: CourseProps) {
+  const { state, save, notice, blocked, revision } = useStudyProgress(courseProgress, '随堂练习')
+  return (
+    <>
+      {notice}
+      <Lessons key={revision} {...props} answers={state} save={save} blocked={blocked} />
+    </>
+  )
+}
+function Lessons({ switchTo, answers, save, blocked }: CourseProps & {
+  answers: Answers
+  save: (answers: Answers) => boolean
+  blocked: boolean
+}) {
   const [topic, setTopic] = useState(() => {
     try {
       const last = Number(localStorage.getItem('pocket:study:topic'))
@@ -566,7 +581,6 @@ function Course({ switchTo }: { switchTo: (tab: number) => void }) {
       return 0
     }
   })
-  const [warn, setWarn] = useState(false)
   const [attempted, attempt] = useState<string[]>([])
   const [review, setReview] = useState<string[] | null>(null)
   const [focus, setFocus] = useState('')
@@ -575,15 +589,6 @@ function Course({ switchTo }: { switchTo: (tab: number) => void }) {
   const sections = review
     ? lessons.filter((l) => review.includes(l.quiz))
     : lessons.slice(topic * 4, topic * 4 + 4)
-  function update(data: Answers) {
-    setAnswers(data)
-    try {
-      localStorage.setItem(courseKey, JSON.stringify(data))
-      setWarn(false)
-    } catch {
-      setWarn(true)
-    }
-  }
   function changeTopic(index: number) {
     setTopic(index)
     setFocus('')
@@ -661,15 +666,15 @@ function Course({ switchTo }: { switchTo: (tab: number) => void }) {
                   {l.text.map((t) => (
                     <p key={t}>{t}</p>
                   ))}
-                  <div className="in-quiz">
+                  <div className="in-quiz" inert={blocked}>
                     <b>随堂练习</b>
                     <p>{l.quiz}</p>
                     <Segments
                       items={l.options}
                       name="练习选项"
                       onSelect={(i) => {
+                        if (!save({ ...answers, [l.quiz]: i })) return
                         if (review && !attempted.includes(l.quiz)) attempt([...attempted, l.quiz])
-                        update({ ...answers, [l.quiz]: i })
                       }}
                       value={answer ?? -1}
                     />
@@ -701,11 +706,6 @@ function Course({ switchTo }: { switchTo: (tab: number) => void }) {
             </div>
           )
         })}
-        {warn && (
-          <p role="status" className="in-note">
-            浏览器无法保存学习进度，本次答题仍可继续。
-          </p>
-        )}
         {review && !wrong.length && sections.every((l) => answers[l.quiz] === l.answer) && (
           <p className="in-note">本轮错题已全部答对。</p>
         )}
@@ -724,15 +724,13 @@ function Course({ switchTo }: { switchTo: (tab: number) => void }) {
                 重练错题（{wrong.length}）
               </button>
             ) : (
-              <small>进度保存在本机</small>
+              <small>{blocked ? '进度尚未确认' : '进度保存在本机'}</small>
             )}
             <button
               className="in-link"
+              disabled={blocked}
               onClick={() => {
-                if (confirm('清除本机的答题记录？牌局账目不受影响。')) {
-                  update({})
-                  changeTopic(0)
-                }
+                if (confirm('清除本机的答题记录？牌局账目不受影响。') && save({})) changeTopic(0)
               }}
             >
               <RotateCcw size={15} />

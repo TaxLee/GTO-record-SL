@@ -13,6 +13,7 @@ import {
 import { blank, presets, today, money, uid, type Session, type Rule, type Props } from './model'
 import { result, checkHand, validChips } from './logic'
 import { dateOK } from './storage'
+import { useDraft } from './ledgerDraft'
 import { StakesFields } from './StakesFields'
 import {
   autoRule,
@@ -57,34 +58,26 @@ function amount(d: Draft, active: Rule) {
   if (d.chips) return /^\d+$/.test(v) && validChips(+v) ? convert(d.sign * Number(v), active) : NaN
   return d.sign * parseYuan(v)
 }
-function loadDraft(key: string, session?: Session): Draft {
-  try {
-    const prev = JSON.parse(localStorage.getItem(key) || 'null')
-    if (prev?.rule)
-      return {
-        ...initial(session),
-        ...prev,
-        cap: prev.cap === undefined ? prev.rule.cap : prev.cap,
-        stakes: prev.stakes ?? makeStakes({ ...prev.rule, blinds: prev.blinds ?? prev.rule.blinds }),
-      }
-  } catch {}
-  return initial(session)
-}
 export function Quick(p: Props & { session?: Session }) {
-  const { session: s } = p,
-    key = 'pocket:v1:quick:' + (s?.id || 'new')
-  const [d, set] = useState<Draft>(() => loadDraft(key, s))
+  const s = p.session
+  const draft = useDraft<Draft>(
+    'quick:' + (s?.id || 'new'),
+    () => initial(s),
+    s ? p.ledgerVersion : undefined,
+    (prev: Draft & { blinds?: string }) => prev.rule ? {
+      ...initial(s),
+      ...prev,
+      cap: prev.cap === undefined ? prev.rule.cap : prev.cap,
+      stakes: prev.stakes ?? makeStakes({ ...prev.rule, blinds: prev.blinds ?? prev.rule.blinds }),
+    } : initial(s),
+  )
+  const d = draft.value
   const [err, error] = useState('')
   const last = useRef(0)
+  if (draft.conflict) return draft.conflict
   function change(fields: Partial<Draft>) {
-    const next = { ...d, ...fields }
-    set(next)
+    draft.put({ ...d, ...fields })
     error('')
-    try {
-      localStorage.setItem(key, JSON.stringify(next))
-    } catch {
-      error('当前浏览器无法自动保存草稿')
-    }
   }
   const { rule: current, error: stakeError } = resolveStakes(d.stakes, { ...d.rule, cap: d.cap })
   const named =
@@ -111,7 +104,7 @@ export function Quick(p: Props & { session?: Session }) {
     .filter((s) => s.rule.rate)
     .sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created)[0]?.rule
   const signText = cents === 0 ? '持平' : d.sign === 1 ? '净赢' : d.sign === -1 ? '净亏' : '持平'
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault()
     if (!dateOK(d.date) || d.date > today()) return error('请选择今天或更早的日期')
     if (stakeError || (d.chips && !active.rate)) {
@@ -157,19 +150,17 @@ export function Quick(p: Props & { session?: Session }) {
       rule: active,
     }
     last.current = Date.now()
-    try {
-      p.save(row, s ? '已修改记录' : '已保存 · ' + signText + ' ' + money(Math.abs(cents), false))
-    } catch {
+    const saved = await p.save(row, s ? '已修改记录' : '已保存 · ' + signText + ' ' + money(Math.abs(cents), false))
+    if (!saved) {
+      last.current = 0
       return error('记录未保存，请检查数值或本地存储')
     }
-    try {
-      localStorage.removeItem(key)
-    } catch {}
+    draft.clear({ ...initial(), date: d.date })
     if (s) p.back()
-    else set({ ...initial(), date: d.date })
   }
   return (
     <form className="card quick" onSubmit={submit} noValidate>
+      {draft.warning}
       <div className="between q-head">
         <h2>{s ? '修改记录' : '快速记账'}</h2>
         <label className="dateBtn">

@@ -2,7 +2,7 @@
 export PATH := $(CURDIR)/.local/node24/bin:$(CURDIR)/.local/python/bin:$(PATH)
 PYTHON ?= python3.12
 PORT ?= 17170
-.PHONY: start install web solver frozen audit pages check
+.PHONY: start install web solver frozen audit proof pages check
 
 start:
 	cd app && npm start -- --host 127.0.0.1 --port $(PORT) --strictPort
@@ -12,6 +12,7 @@ install:
 
 web:
 	cd app && node handoff/check.mjs web
+	cd app && NODE_PATH="$(CURDIR)/app/handoff/qa/node_modules" node --test --test-concurrency=1 tests/ev-progress.cjs tests/study-progress.cjs
 
 solver:
 	cd app && PYTHON="$(PYTHON)" node handoff/check.mjs solver
@@ -21,6 +22,10 @@ solver:
 frozen:
 	"$(PYTHON)" -B scripts/check-frozen.py
 
+proof:
+	"$(PYTHON)" -B -m scripts.proof18
+	"$(PYTHON)" -B -m unittest discover -s scripts/proof18 -p 'test_*.py'
+
 audit:
 	cd app && node --import tsx ../scripts/audit-state.mjs
 
@@ -28,4 +33,4 @@ pages: web
 	cd app && node tools/pages.mjs
 	node scripts/check-pages.mjs
 
-check: pages solver frozen
+check: pages solver proof frozen

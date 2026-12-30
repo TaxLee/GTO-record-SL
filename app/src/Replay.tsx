@@ -41,10 +41,12 @@ import {
   type Timeline,
 } from './replay'
 
+import { useDiscardGuard } from './ledgerDraft'
+
 type Props = {
   hand: Hand
   rule: Rule
-  onSave?: (next: Hand) => void
+  onSave?: (next: Hand) => Promise<boolean>
   onEquity: (seed: ReturnType<typeof equitySeed>) => void
   onSolve: (hand: Hand) => void
   back: () => void
@@ -263,9 +265,10 @@ function ReplayView({ hand: source, rule, onSave, onEquity, onSolve }: Props) {
         rule={rule}
         demo={!onSave}
         cancel={closeEditor}
-        save={(next) => {
-          if (onSave) onSave(next)
-          else {
+        save={async (next) => {
+          if (onSave) {
+            if (!(await onSave(next))) return
+          } else {
             setTrial(next)
             setMarks([])
           }
@@ -660,7 +663,7 @@ function Editor({
 }: {
   hand: Hand
   rule: Rule
-  save: (h: Hand) => void
+  save: (h: Hand) => Promise<void>
   cancel: () => void
   demo: boolean
 }) {
@@ -681,22 +684,7 @@ function Editor({
   const overwrites = diff.filter((d) => d.old !== null)
   const pair = blindsOf(rule)
   const { actions, stacks } = draft
-  useEffect(() => {
-    if (!changed) return
-    const warn = (e: BeforeUnloadEvent) => {
-      e.preventDefault()
-      e.returnValue = true
-    }
-    const check = (e: Event) => {
-      if (!window.confirm('放弃尚未保存的行动修改？')) e.preventDefault()
-    }
-    window.addEventListener('pocket:discard-check', check)
-    window.addEventListener('beforeunload', warn)
-    return () => {
-      window.removeEventListener('pocket:discard-check', check)
-      window.removeEventListener('beforeunload', warn)
-    }
-  }, [changed])
+  useDiscardGuard('行动修改', changed)
   function patch(change: Partial<Timeline>) {
     approve(false)
     report('')
@@ -742,10 +730,10 @@ function Editor({
     patch({ actions: moved })
     expand(i - 1)
   }
-  function submit() {
+  async function submit() {
     if (issue || !changed || (overwrites.length && !approved)) return
     try {
-      save(next)
+      await save(next)
     } catch {
       report('保存失败，请检查手牌及本地存储后重试。')
     }

@@ -12,6 +12,7 @@ import {
   beginAcademy,
   advanceAcademy,
   markAcademy,
+  answerCoach,
   summarizeAcademy,
   academySummary,
   weightedRange,
@@ -21,6 +22,27 @@ import {
   academyOptionOrder,
 } from './academyEngine'
 const same = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-10, a + ' vs ' + b)
+test('教练单题只更新作答记录，原案例和错题轮次保留游标、已选答案和判分锁', () => {
+  const ids = ['mix-1', 'mix-2', 'mix-3']
+  const correct = academyQuestions[0].solution
+  for (const retry of [false, true]) {
+    const first = markAcademy(beginAcademy(readAcademy(null), ids, retry), (correct + 1) % 3)
+    for (const paused of [first, advanceAcademy(first)]) {
+      const original = structuredClone(paused.round)
+      const single = beginAcademy(paused, ['mix-1'], true).round!
+      const result = answerCoach(paused, single, correct)!
+      assert.deepEqual(result.round.choices, [correct])
+      assert.equal(answerCoach(result.progress, result.round, correct), undefined)
+      const restored = readAcademy(JSON.stringify(result.progress))
+      assert.deepEqual(restored.round, original)
+      assert.deepEqual(restored.answers['mix-1'], { seen: 2, hits: 1, correct: true })
+      if (!restored.round!.cursor) assert.equal(markAcademy(restored, correct), restored)
+    }
+  }
+  const empty = readAcademy(null)
+  const single = beginAcademy(empty, ['mix-1'], true).round!
+  assert.equal(answerCoach(empty, single, correct)!.progress.round, undefined)
+})
 test('Academy lessons reference chapters and contain 48 legal, uniquely keyed decisions', () => {
   assert.equal(academyCases.length, 16)
   assert.equal(new Set(academyQuestions.map((q) => q.id)).size, 48)

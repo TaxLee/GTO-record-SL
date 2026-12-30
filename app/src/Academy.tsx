@@ -15,47 +15,48 @@ import {
 import { academyCases, units, type AcademyCase } from './academyCases'
 import {
   academyOptionOrder,
-  academyKey,
   academyQuestions,
-  readAcademy,
   summarizeAcademy,
   beginAcademy,
+  answerCoach,
   markAcademy,
   advanceAcademy,
   findQuestion,
   type AcademyState,
 } from './academyEngine'
+import { academyProgress, useStudyProgress } from './studyProgress'
 import { AcademyLab, Deal, RiverTest } from './AcademyLab'
 import './academy.css'
 const unitIcons = [Layers, ChartNoAxesCombined, Split, Target]
 const routes = [11, 16, 16, 13]
 const tools = ['Equity 计算器', '多街实验室', '多街实验室', '河牌求解器']
 const caseQuestions = (item: AcademyCase) => academyQuestions.filter((q) => q.item === item)
-const initial = (focus?: string) => {
-  let raw: string | null = null
-  try {
-    raw = localStorage.getItem(academyKey)
-  } catch {
-    /* only use memory */
-  }
-  const state = readAcademy(raw)
-  if (focus && findQuestion(focus)) return beginAcademy(state, [focus], true)
-  return state
-}
 type View = 'home' | 'practice' | 'results' | 'lab'
 type Props = { go: (id: number) => void; initialQuestion?: string }
 type Round = NonNullable<AcademyState['round']>
-export function Academy({ go, initialQuestion }: Props) {
-  const [state, set] = useState(() => initial(initialQuestion)),
-    [warning, warn] = useState(false)
-  const [view, change] = useState<View>(
-    initialQuestion && findQuestion(initialQuestion) ? 'practice' : 'home',
+export function Academy(props: Props) {
+  const { state, save, notice, blocked, revision } = useStudyProgress(academyProgress, '进阶课')
+  return (
+    <>
+      {notice}
+      <Course key={revision} {...props} state={state} save={save} blocked={blocked} />
+    </>
   )
+}
+function Course({ go, initialQuestion, state, save, blocked }: Props & {
+  state: AcademyState
+  save: (next: AcademyState) => boolean
+  blocked: boolean
+}) {
+  const [coach, setCoach] = useState(() =>
+    initialQuestion ? beginAcademy({ answers: {} }, [initialQuestion], true).round : undefined,
+  )
+  const [view, change] = useState<View>(coach ? 'practice' : 'home')
   const [report, show] = useState<Round>()
   const [lab, selectLab] = useState(0)
   const summary = summarizeAcademy(state)
   const feedback = useRef<HTMLDivElement>(null)
-  const r = state.round
+  const r = coach ?? state.round
   const question = r && findQuestion(r.ids[r.cursor])
   const focus =
     question ??
@@ -63,44 +64,47 @@ export function Academy({ go, initialQuestion }: Props) {
     academyQuestions.find((q) => !state.answers[q.id].correct) ??
     academyQuestions[0]
   const [active, setActive] = useState(focus.item.unit)
-  function save(next: AcademyState) {
-    set(next)
-    try {
-      localStorage.setItem(academyKey, JSON.stringify(next))
-      warn(false)
-    } catch {
-      warn(true)
-    }
-  }
   function navigate(page: View) {
+    if (page === 'home') setCoach(undefined)
     change(page)
     window.scrollTo(0, 0)
   }
   function start(item: AcademyCase) {
+    if (state.round && !window.confirm('开始新案例将替换当前轮次，保留已答记录。继续吗？')) return
+    const next = beginAcademy(state, caseQuestions(item).map((q) => q.id))
+    if (!save(next)) return
     setActive(item.unit)
-    save(
-      beginAcademy(
-        state,
-        caseQuestions(item).map((q) => q.id),
-      ),
-    )
     navigate('practice')
   }
   function retry(ids: string[]) {
-    save(beginAcademy(state, ids, true))
+    if (coach) setCoach(beginAcademy({ answers: {} }, ids, true).round)
+    else {
+      if (state.round && !window.confirm('重练将替换当前轮次，保留已答记录。继续吗？')) return
+      if (!save(beginAcademy(state, ids, true))) return
+    }
     navigate('practice')
   }
   function choose(choice: number) {
-    const next = markAcademy(state, choice)
-    if (next === state) return
-    save(next)
+    if (coach) {
+      const result = answerCoach(state, coach, choice)
+      if (!result || !save(result.progress)) return
+      setCoach(result.round)
+    } else {
+      const next = markAcademy(state, choice)
+      if (next === state || !save(next)) return
+    }
     window.requestAnimationFrame(() => feedback.current?.scrollIntoView?.({ block: 'nearest' }))
   }
   function advance() {
     if (!r) return
+    if (coach) {
+      show(coach)
+      navigate('results')
+      return
+    }
     const next = advanceAcademy(state)
+    if (!save(next)) return
     if (!next.round) show(r)
-    save(next)
     navigate(next.round ? 'practice' : 'results')
   }
   function openLab(unit: number) {
@@ -249,7 +253,7 @@ export function Academy({ go, initialQuestion }: Props) {
       <section className="card stack ac-question" key={q.id}>
         <div className="between">
           <span>
-            {r.retry ? (initialQuestion ? '教练选题' : '错题重练') : units[item.unit].name} · {r.cursor + 1} /{' '}
+            {r.retry ? (coach ? '教练选题' : '错题重练') : units[item.unit].name} · {r.cursor + 1} /{' '}
             {r.ids.length}
           </span>
           <button className="link" onClick={() => navigate('home')}>
@@ -371,12 +375,7 @@ export function Academy({ go, initialQuestion }: Props) {
     )
   }
   return (
-    <div className="academy stack">
-      {warning && (
-        <p className="neg" role="alert">
-          此浏览器未能保存进度。离开本页后，新增练习记录可能丢失。
-        </p>
-      )}
+    <div className="academy stack" inert={blocked}>
       {view === 'home' ? (
         home()
       ) : view === 'practice' ? (
